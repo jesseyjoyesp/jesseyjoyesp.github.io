@@ -96,7 +96,7 @@
                     <div class="artist-content">
                         <h3><a href="joy.html">Joy Huerta</a></h3>
                         <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
-                        <a href="joy.html" aria-label="Ver nuevos proyectos de Joy">Ver nuevos proyectos</a>
+                        <a href="joy.html" aria-label="Ver proyectos de Joy">Ver proyectos</a>
                     </div>
                 </article>
                 <article class="artist-card">
@@ -106,7 +106,7 @@
                     <div class="artist-content">
                         <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
                         <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
-                        <a href="jesse.html" aria-label="Ver nuevos proyectos de Jesse and the Supernovas">Ver nuevos proyectos</a>
+                        <a href="jesse.html" aria-label="Ver proyectos de Jesse and the Supernovas">Ver proyectos</a>
                     </div>
                 </article>
             </div>
@@ -151,21 +151,22 @@
         <!-- INSCRIPCIÓN -->
         <section id="discografia" class="section discography" aria-labelledby="discography-title">
             <div class="discography-heading">
-                <div><p class="eyebrow">2006–2025</p><h2 id="discography-title">Discografía de Jesse &amp; Joy</h2></div>
+                <div><p class="eyebrow">Álbumes de estudio</p><h2 id="discography-title">Discografía de Jesse &amp; Joy</h2></div>
                 <div class="timeline-controls" hidden>
                     <button type="button" data-timeline="previous" aria-controls="release-timeline" aria-label="Álbum anterior">‹</button>
+                    <label class="visually-hidden" for="timeline-year">Ir a un año</label>
+                    <select id="timeline-year" aria-controls="release-timeline">
+                        <option value="2006">2006</option>
+                        <option value="2009">2009</option>
+                        <option value="2011">2011</option>
+                        <option value="2015">2015</option>
+                        <option value="2020">2020</option>
+                        <option value="2022">2022</option>
+                        <option value="2025">2025</option>
+                    </select>
                     <button type="button" data-timeline="next" aria-controls="release-timeline" aria-label="Álbum siguiente">›</button>
                 </div>
             </div>
-            <nav class="timeline-years" aria-label="Elegir año" hidden>
-                <button type="button" data-year="2006" aria-controls="release-timeline">2006</button>
-                <button type="button" data-year="2009" aria-controls="release-timeline">2009</button>
-                <button type="button" data-year="2011" aria-controls="release-timeline">2011</button>
-                <button type="button" data-year="2015" aria-controls="release-timeline">2015</button>
-                <button type="button" data-year="2020" aria-controls="release-timeline">2020</button>
-                <button type="button" data-year="2022" aria-controls="release-timeline">2022</button>
-                <button type="button" data-year="2025" aria-controls="release-timeline">2025</button>
-            </nav>
             <div class="timeline-window" id="release-timeline" tabindex="0" aria-label="Álbumes de estudio por año">
                 <ol class="release-timeline">
                     <li data-album-year="2006">
