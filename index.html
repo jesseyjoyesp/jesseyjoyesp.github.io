@@ -25,7 +25,7 @@
             <a href="#proyectos">Nuevos caminos</a>
             <a href="#conciertos">Conciertos</a>
             <a href="#experiencias">Experiencias</a>
-            <a href="#unete" class="nav-button" data-open="fan-dialog">Únete al club</a>
+            <a href="#unete" class="nav-button">Únete al club</a>
         </nav>
     </header>
 
@@ -91,17 +91,17 @@
         <section id="noticias" class="section club-guide">
             <h2>Así se vive el club</h2>
             <div class="club-topics">
-                <details name="club-topics" open>
+                <details open>
                     <summary>Novedades y lanzamientos</summary>
                     <p>Nuevas canciones, discos y proyectos de Jesse y Joy, desde sus lanzamientos en solitario hasta lo que hacen juntos.</p>
                     <a href="#proyectos">Explorar Nuevos caminos</a>
                 </details>
-                <details name="club-topics">
+                <details>
                     <summary>Giras y conciertos</summary>
                     <p>Fechas en España, avisos de preventa y quedadas para encontrarnos antes o después de los conciertos.</p>
                     <a href="#conciertos">Ir a Conciertos</a>
                 </details>
-                <details name="club-topics">
+                <details>
                     <summary>Comunidad y dinámicas</summary>
                     <p>Proyectos de fans, sorteos, contenido del club y actividades para conocer a gente que comparte tu pasión por su música.</p>
                     <a href="#experiencias">Ir a Experiencias</a>
@@ -121,7 +121,7 @@
                     <div class="artist-content">
                         <h3><a href="joy.html">Joy Huerta</a></h3>
                         <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
-                        <div class="project-actions"><a href="joy.html">Ver proyectos de Joy</a><a class="play-link" href="https://www.youtube.com/watch?v=JdPkgNa9gT0" data-open="video-dialog" data-video="JdPkgNa9gT0" data-title="Eres Mi Religión · Maná y Joy">Ver vídeo</a></div>
+                        <a href="joy.html">Ver proyectos de Joy</a>
                     </div>
                 </article>
                 <article class="artist-card">
@@ -131,7 +131,7 @@
                     <div class="artist-content">
                         <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
                         <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
-                        <div class="project-actions"><a href="jesse.html">Ver canciones y vídeos de Jesse</a><a class="play-link" href="https://www.youtube.com/watch?v=s3-tdnq-vXg" data-open="video-dialog" data-video="s3-tdnq-vXg" data-title="Jesse and the Supernovas · TMH Live Concert">Ver concierto</a></div>
+                        <a href="jesse.html">Ver canciones y vídeos de Jesse</a>
                     </div>
                 </article>
             </div>
@@ -247,35 +247,6 @@
         </p>
 
     </footer>
-
-    <dialog class="site-dialog" id="fan-dialog" aria-labelledby="fan-title">
-        <div class="dialog-content">
-            <button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button>
-            <h2 id="fan-title">Tu carnet de fan</h2>
-            <p>Personaliza un carnet digital. Para solicitar el alta en el club, contacta con el equipo en sus redes.</p>
-            <form id="fan-card-form">
-                <label for="fan-nickname">Nombre o apodo</label>
-                <input id="fan-nickname" name="nickname" maxlength="45" required>
-                <button class="primary-button" type="submit">Crear carnet</button>
-            </form>
-            <div class="fan-card" hidden>
-                <img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230">
-                <strong data-fan-name></strong>
-                <span>Carnet digital de fan</span>
-            </div>
-            <p role="status" class="fan-status"></p>
-            <a href="#unete" data-close>Ver las redes del club</a>
-        </div>
-    </dialog>
-
-    <dialog class="site-dialog video-dialog" id="video-dialog" aria-labelledby="video-title">
-        <div class="dialog-content">
-            <button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button>
-            <h2 id="video-title"></h2>
-            <div data-player></div>
-            <a data-youtube>Ver en YouTube</a>
-        </div>
-    </dialog>
 
     <script src="js/script.js"></script>
 
