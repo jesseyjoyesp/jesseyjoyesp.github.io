@@ -2,253 +2,101 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Jesse & Joy España. Un espacio para los fans del dúo mexicano en España. Noticias, conciertos y experiencias.">
-
-    <title>Jesse & Joy España | Comunidad de Fans</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Un Besito Más España, el club de fans de Jesse &amp; Joy. Música, conciertos y comunidad.">
+    <title>Un Besito Más España · Jesse &amp; Joy</title>
     <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script src="js/script.js" defer></script>
 </head>
-
 <body>
-
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="header">
-        <a href="#inicio" class="logo"><img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230"></a>
-
-        <nav class="navigation" aria-label="Navegación principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#nosotros">Nosotros</a>
-            <a href="#noticias">Qué ofrece el club</a>
-            <a href="#proyectos">Nuevos caminos</a>
-            <a href="#conciertos">Conciertos</a>
-            <a href="#experiencias">Experiencias</a>
-            <a href="#unete" class="nav-button">Únete al club</a>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+        <a class="brand" href="#inicio"><img src="images/logo.svg" width="680" height="230" alt="Un Besito Más España"></a>
+        <nav aria-label="Navegación principal">
+            <a href="#lanzamientos">Lanzamientos</a><a href="#noticias">Noticias</a><a href="#gira">Gira</a><a href="#historia">Historia</a>
         </nav>
+        <a class="button primary header-join" href="#unete" data-dialog="fan-dialog">Unirse al club</a>
     </header>
-
-
-    <!-- PORTADA -->
-    <main id="contenido" tabindex="-1">
-
-        <section id="inicio" class="hero">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    FAN CLUB DE JESSE & JOY · ESPAÑA
-                </p>
-
-                <h1>
-                    La música nos une.
-                    <span>Las historias nos conectan.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Somos Un Besito Más España, una comunidad
-                    creada por y para los fans de Jesse & Joy.
-                    Un lugar para compartir canciones,
-                    experiencias y momentos inolvidables.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#unete" class="primary-button">
-                        Únete a nuestra comunidad
-                    </a>
-
-                    <a href="#nosotros" class="secondary-button">
-                        Conócenos
-                    </a>
+    <main id="contenido">
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <img class="hero-image" src="images/jessejoy-vina.jpg" alt="Jesse y Joy actuando en el escenario" width="768" height="512" fetchpriority="high">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow">Club de fans · España</p>
+                    <h1 id="hero-title">Jesse <i>&amp;</i> Joy</h1>
+                    <p>La música nos une. Las historias nos conectan.</p>
+                    <a class="button ghost" href="#lanzamientos">Explorar la música</a>
                 </div>
-
-            </div>
-
-            <figure class="photo photo--duo">
-                <img src="images/jessejoy-vina.jpg" alt="Joy canta junto a Jesse, que toca la guitarra en el escenario" width="768" height="512" fetchpriority="high">
-            </figure>
-
-        </section>
-
-
-        <!-- SOBRE NOSOTROS -->
-        <section id="nosotros" class="section about">
-            <div class="community-intro">
-                <div>
-                    <p class="eyebrow">El club</p>
-                    <h2>Un lugar para cantar juntos</h2>
-                </div>
-                <div>
-                    <p>Somos Un Besito Más España, el club de fans de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
-                    <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- NOTICIAS -->
-        <section id="noticias" class="section club-guide">
-            <h2>Así se vive el club</h2>
-            <div class="club-topics">
-                <details open>
-                    <summary>Novedades y lanzamientos</summary>
-                    <p>Nuevas canciones, discos y proyectos de Jesse y Joy, desde sus lanzamientos en solitario hasta lo que hacen juntos.</p>
-                    <a href="#proyectos">Explorar Nuevos caminos</a>
-                </details>
-                <details>
-                    <summary>Giras y conciertos</summary>
-                    <p>Fechas en España, avisos de preventa y quedadas para encontrarnos antes o después de los conciertos.</p>
-                    <a href="#conciertos">Ir a Conciertos</a>
-                </details>
-                <details>
-                    <summary>Comunidad y dinámicas</summary>
-                    <p>Proyectos de fans, sorteos, contenido del club y actividades para conocer a gente que comparte tu pasión por su música.</p>
-                    <a href="#experiencias">Ir a Experiencias</a>
-                </details>
-            </div>
-        </section>
-
-
-        <section id="proyectos" class="section projects">
-            <h2>Nuevos caminos</h2>
-            <p>De Broadway al estudio, descubre los proyectos de Jesse y Joy más allá del dúo.</p>
-            <div class="projects-grid">
-                <article class="artist-card">
-                    <figure class="photo photo--joy">
-                        <a href="joy.html" aria-label="Proyectos de Joy Huerta"><img src="images/joy.jfif" alt="Joy Huerta toca la guitarra en directo" width="480" height="640" loading="lazy" decoding="async"></a>
-                    </figure>
-                    <div class="artist-content">
-                        <h3><a href="joy.html">Joy Huerta</a></h3>
-                        <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
-                        <a href="joy.html">Ver proyectos de Joy</a>
+                <aside class="countdown" aria-label="Próximo concierto anunciado">
+                    <p class="eyebrow">Próxima cita</p>
+                    <strong data-countdown-title>Joy en el Auditorio Nacional</strong>
+                    <p><time data-countdown datetime="2026-12-06T18:00:00-06:00">6 dic 2026 · 18:00</time> · hora de Ciudad de México</p>
+                    <div class="clock" aria-label="Tiempo restante">
+                        <span><b data-unit>00</b>Días</span><span><b data-unit>00</b>Horas</span><span><b data-unit>00</b>Min</span><span><b data-unit>00</b>Seg</span>
                     </div>
-                </article>
-                <article class="artist-card">
-                    <figure class="photo photo--jesse">
-                        <a href="jesse.html" aria-label="Proyectos de Jesse and the Supernovas"><img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta sentado con una guitarra eléctrica" width="1920" height="1080" loading="lazy" decoding="async"></a>
-                    </figure>
-                    <div class="artist-content">
-                        <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
-                        <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
-                        <a href="jesse.html">Ver canciones y vídeos de Jesse</a>
-                    </div>
-                </article>
+                    <p data-countdown-status hidden>La cuenta atrás ha terminado. Consulta las próximas fechas.</p>
+                    <a href="#gira">Ver agenda</a>
+                </aside>
             </div>
         </section>
-
-        <!-- CONCIERTOS -->
-        <section id="conciertos" class="section concerts">
-            <p class="eyebrow">MÚSICA EN DIRECTO</p>
-
-            <h2>Nos vemos en los conciertos.</h2>
-
-            <p>
-                Aquí compartiremos información sobre próximos
-                conciertos, fechas, ciudades y encuentros de fans
-                en España.
-            </p>
-        </section>
-
-
-        <!-- EXPERIENCIAS -->
-        <section id="experiencias" class="section experiences">
-            <p class="eyebrow">HISTORIAS QUE NOS UNEN</p>
-
-            <h2>Cada fan tiene una historia.</h2>
-
-            <p>
-                Hay canciones que nos acompañan, conciertos que
-                nunca olvidamos y momentos que queremos guardar
-                para siempre.
-            </p>
-
-            <p>
-                Este espacio está dedicado a las experiencias
-                de nuestra comunidad.
-            </p>
-
-            <div class="experience-placeholder">
-                <span>♥</span>
-                <h3>Tu historia también forma parte de esta familia.</h3>
-                <p>Próximamente compartiremos aquí vuestras experiencias.</p>
+        <section id="lanzamientos" class="section releases" aria-labelledby="release-title">
+            <div class="section-heading"><p class="eyebrow">La música</p><h2 id="release-title">Últimos proyectos</h2></div>
+            <div class="release-grid">
+                <article class="release"><img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta con su guitarra" width="1920" height="1080" loading="lazy"><div class="release-copy"><p class="eyebrow">Jesse and the Supernovas · Sencillo</p><h3>SPÍRITUS</h3><div class="actions"><a class="button light" href="https://music.apple.com/us/album/sp%C3%ADritus-single/6825119295">Escuchar</a><a href="jesse.html">Proyecto de Jesse</a></div></div></article>
+                <article class="release"><img class="joy-image" src="images/joy.jfif" alt="Joy Huerta toca la guitarra en directo" width="480" height="640" loading="lazy"><div class="release-copy"><p class="eyebrow">Joy Huerta · Broadway</p><h3>Real Women Have Curves</h3><div class="actions"><a class="button light" href="https://www.realwomenhavecurvesbroadway.com/espanol">Escuchar el musical</a><a href="joy.html">Proyectos de Joy</a></div></div></article>
+                <article class="release"><img src="images/jesse-y-joy-2024.jpg" alt="Jesse y Joy en concierto" width="1200" height="1200" loading="lazy"><div class="release-copy"><p class="eyebrow">Jesse &amp; Joy · Documental</p><h3>Lo que nunca dijimos</h3><div class="actions"><a class="button light" href="https://www.youtube.com/watch?v=ZgD2iI6R1yc" data-dialog="trailer-dialog">Ver tráiler</a></div></div></article>
             </div>
         </section>
-
-
-        <!-- INSCRIPCIÓN -->
-        <section id="unete" class="section join">
-            <h2>Forma parte de Un Besito Más España</h2>
-            <p>El club comparte novedades, avisos de conciertos y actividades de fans por correo. Si quieres saber cómo unirte, contacta con el equipo desde sus redes.</p>
-            <div class="social-links" aria-label="Redes del club">
-                <a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a>
-                <a href="https://www.tiktok.com/@jesseyjoyes">TikTok</a>
-                <a href="https://www.facebook.com/jesseyjoyesp/">Facebook</a>
+        <section id="noticias" class="section news" aria-labelledby="news-title">
+            <div class="section-heading"><p class="eyebrow">Al día</p><h2 id="news-title">Novedades</h2></div>
+            <div class="filters" aria-label="Filtrar noticias">
+                <button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="musica" aria-pressed="false">Música</button><button type="button" data-filter="entrevistas" aria-pressed="false">Entrevistas</button><button type="button" data-filter="comunidad" aria-pressed="false">Comunidad</button>
             </div>
-            <details class="join-preview">
-                <summary>Ver el formulario en preparación</summary>
-                <p class="form-notice">Este formulario es una vista previa y aún no envía solicitudes.</p>
-
-                <form id="join-form">
-
-                    <label for="name">Nombre</label>
-                    <input type="text" id="name" name="name"
-                           placeholder="Tu nombre" required>
-
-                    <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email"
-                           placeholder="Tu correo electrónico" required>
-
-                    <label for="city">Ciudad</label>
-                    <input type="text" id="city" name="city"
-                           placeholder="¿Desde dónde nos sigues?" required>
-
-                    <label for="story">Cuéntanos tu historia</label>
-                    <textarea id="story" name="story"
-                              placeholder="¿Cómo conociste a Jesse & Joy?"></textarea>
-
-                    <label class="privacy">
-                        <input type="checkbox" required>
-                        He leído y acepto la política de privacidad.
-                    </label>
-
-                    <button type="submit" class="primary-button">
-                        Probar formulario
-                    </button>
-
-                </form>
-
-            </details>
+            <div class="news-grid">
+                <article class="news-card featured" data-category="musica"><img src="images/jesse%20and%20the%20supernovas.webp" alt="" width="1920" height="1080" loading="lazy"><div><p class="eyebrow">Música · 18 nov 2026</p><h3>Jesse estrena «SPÍRITUS»</h3><p>El segundo sencillo de <cite>SOMBRERO</cite>.</p><a href="https://music.apple.com/us/album/sp%C3%ADritus-single/6825119295" data-dialog="news-spiritus">Leer noticia</a></div></article>
+                <article class="news-card" data-category="entrevistas"><div><p class="eyebrow">Entrevistas</p><h3>Joy cuenta cómo llegó a Broadway</h3><a href="https://www.newyorktheatreguide.com/theatre-news/interviews/joy-huerta-brings-herself-to-the-music-of-real-women-have-curves" data-dialog="news-joy">Leer noticia</a></div></article>
+                <article class="news-card" data-category="musica"><div><p class="eyebrow">Música</p><h3>El proceso creativo de «Génesis»</h3><a href="jesse.html#inside" data-dialog="news-genesis">Leer noticia</a></div></article>
+                <article class="news-card" data-category="comunidad"><div><p class="eyebrow">Comunidad</p><h3>Así se vive el club</h3><a href="#unete" data-dialog="news-club">Leer noticia</a></div></article>
+            </div>
+            <p class="sr-only" role="status" id="news-status"></p>
         </section>
-
+        <section id="gira" class="section tour" aria-labelledby="tour-title">
+            <div class="section-heading"><p class="eyebrow">En directo</p><h2 id="tour-title">Próximas fechas</h2><p>Selección de fechas anunciadas. Estado consultado el 28 de noviembre de 2026. Confirma la disponibilidad en la taquilla oficial.</p></div>
+            <div class="tour-list">
+                <article data-event="2026-12-06T18:00:00-06:00" data-event-title="Joy en el Auditorio Nacional" data-event-label="6 dic 2026 · 18:00"><time datetime="2026-12-06"><b>06</b> dic 2026</time><div><h3>Ciudad de México</h3><p>Auditorio Nacional · Joy en directo</p></div><span class="ticket-state">Poca disponibilidad</span><a class="button outline" href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-06-12-2026/event/3D00653488A814E6">Ver entradas <span class="sr-only">del 6 de diciembre</span></a></article>
+                <article data-event="2027-02-14T19:00:00-06:00" data-event-title="El Despecho Tour en el Auditorio Nacional" data-event-label="14 feb 2027 · 19:00"><time datetime="2027-02-14"><b>14</b> feb 2027</time><div><h3>Ciudad de México</h3><p>Auditorio Nacional · El Despecho Tour</p></div><span class="ticket-state">Consultar disponibilidad</span><a class="button outline" href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-14-02-2027/event/3D006550C8B7B593">Ver entradas <span class="sr-only">del 14 de febrero</span></a></article>
+            </div>
+            <p class="tour-note">Para enterarte de nuevas fechas en España y de las quedadas del club, <a href="#unete">síguenos en redes</a>.</p>
+        </section>
+        <section id="historia" class="section history" aria-labelledby="history-title">
+            <div class="section-heading"><p class="eyebrow">La historia</p><h2 id="history-title">Canciones que nos trajeron aquí</h2></div>
+            <div class="era-nav" aria-label="Explorar la línea de tiempo">
+                <a href="#era-debut" data-era="era-debut" aria-current="true">2006</a><a href="#era-grammy" data-era="era-grammy">2017</a><a href="#era-broadway" data-era="era-broadway">2025</a><a href="#era-supernovas" data-era="era-supernovas">2026</a>
+            </div>
+            <article class="era" id="era-debut"><img src="images/jesse-joy.avif" alt="Jesse y Joy en concierto" width="1200" height="675" loading="lazy"><div><p class="eyebrow">2006 · El debut</p><h3>Esta es mi vida</h3><p>El primer álbum presentó al dúo con canciones como «Espacio sideral» y «Llegaste tú».</p><a href="https://www.auditorio.com.mx/assets/files/prensa/boletines/jesse-and-joy/auditorio-nacional-jesse-and-joy-jesse-and-joy-regresan-al-auditorio-nacional-con-su-tour-2019-tras-dos-anios-de-ausencia-2019.pdf">Leer sobre los inicios</a></div></article>
+            <article class="era" id="era-grammy"><img src="images/jesse-y-joy-2024.jpg" alt="Jesse y Joy en concierto" width="1200" height="1200" loading="lazy"><div><p class="eyebrow">2017 · El Grammy</p><h3>Un besito más</h3><p>El disco que da nombre a nuestro club ganó el Grammy a mejor álbum de pop latino.</p><a href="https://www.grammy.com/artists/jesse-joy/20124/">Ver el reconocimiento</a></div></article>
+            <article class="era" id="era-broadway"><img class="joy-image" src="images/joy.jfif" alt="Joy Huerta en directo" width="480" height="640" loading="lazy"><div><p class="eyebrow">2025 · Broadway</p><h3>Joy compone para el teatro</h3><p>Joy y Benjamin Velez firmaron la música y las letras de <cite>Real Women Have Curves</cite>, cuya partitura fue nominada al Tony.</p><a href="joy.html#broadway">Explorar el musical</a></div></article>
+            <article class="era" id="era-supernovas"><img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta con una guitarra" width="1920" height="1080" loading="lazy"><div><p class="eyebrow">2026 · Nuevos caminos</p><h3>Jesse and the Supernovas</h3><p>«Génesis», «Interestelar» y «SPÍRITUS» abren el camino a <cite>SOMBRERO</cite>.</p><a href="jesse.html">Explorar el proyecto</a></div></article>
+        </section>
     </main>
-
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="footer">
-
-        <h2>JESSE & JOY ESPAÑA</h2>
-
-        <p>Una pasión que nos une.</p>
-
-        <div class="social-links" aria-label="Redes del club">
-            <a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a>
-            <a href="https://www.tiktok.com/@jesseyjoyes">TikTok</a>
-            <a href="https://www.facebook.com/jesseyjoyesp/">Facebook</a>
+    <footer id="unete" class="footer">
+        <div>
+            <h2>Nos vemos en la próxima canción.</h2><p>Un Besito Más España reúne a fans de Jesse &amp; Joy en España y Europa. Compartimos novedades, preventas, quedadas y proyectos de fans.</p>
+            <p class="socials"><a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a><a href="https://www.tiktok.com/@jesseyjoyes">TikTok</a><a href="https://www.facebook.com/jesseyjoyesp/">Facebook</a></p>
+            <a class="button light" href="https://www.instagram.com/jesseyjoyesp/" data-dialog="fan-dialog">Crear mi carnet de fan</a>
         </div>
-
-        <p class="copyright">
-            © 2026 Jesse & Joy España · Comunidad de fans independiente.
-        </p>
-
-        <p class="disclaimer">
-            Esta comunidad no representa oficialmente a los artistas
-            ni a su equipo de representación.
-        </p>
-
+        <div>
+            <h3>Newsletter</h3><p>Prueba la suscripción en esta vista previa. El correo se guarda en este navegador y el envío todavía no está conectado.</p>
+            <form id="newsletter"><label for="newsletter-email">Correo electrónico</label><div class="form-row"><input type="email" id="newsletter-email" name="email" autocomplete="email" required><button class="button primary" type="submit" disabled>Suscribirme</button></div><p class="form-status" role="status"></p></form>
+        </div>
+        <p class="legal">© 2026 Un Besito Más España · Comunidad de fans independiente, sin representación oficial de los artistas.</p>
     </footer>
-
-    <script src="js/script.js"></script>
-
+    <dialog id="fan-dialog" aria-labelledby="fan-title"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="fan-title">Tu carnet de fan</h2><p>Crea un carnet digital para ti. Para solicitar el alta en el club, contacta con el equipo por redes.</p><form id="fan-form"><label for="fan-name">Nombre o apodo</label><input id="fan-name" name="name" maxlength="45" required><button class="button primary" type="submit">Crear carnet</button></form><div class="fan-card" hidden><img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230"><p>Carnet digital de fan</p><strong data-fan-name></strong></div><p class="form-status" role="status"></p><a href="https://www.instagram.com/jesseyjoyesp/">Contactar con el club</a></div></dialog>
+    <dialog id="trailer-dialog" aria-labelledby="trailer-title"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="trailer-title">Lo que nunca dijimos</h2><div data-player data-video="ZgD2iI6R1yc"></div><a href="https://www.youtube.com/watch?v=ZgD2iI6R1yc">Ver tráiler en YouTube</a></div></dialog>
+    <dialog id="news-spiritus" aria-labelledby="headline-spiritus"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="headline-spiritus">Jesse estrena «SPÍRITUS»</h2><p>Publicado el 18 de noviembre de 2026, es el segundo sencillo de <cite>SOMBRERO</cite>. En la página de Jesse encontrarás el vídeo con letra y las canciones anteriores.</p><a href="jesse.html#lanzamiento">Ver el lanzamiento</a></div></dialog>
+    <dialog id="news-joy" aria-labelledby="headline-joy"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="headline-joy">Joy cuenta cómo llegó a Broadway</h2><p>En su entrevista con New York Theatre Guide, Joy habla de cómo escribió para distintos personajes y de su debut como compositora en Broadway.</p><a href="https://www.newyorktheatreguide.com/theatre-news/interviews/joy-huerta-brings-herself-to-the-music-of-real-women-have-curves">Leer la entrevista en inglés</a></div></dialog>
+    <dialog id="news-genesis" aria-labelledby="headline-genesis"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="headline-genesis">El proceso creativo de «Génesis»</h2><p>El primer episodio de <cite>Inside Sombrero</cite> acompaña la pieza instrumental que abrió esta etapa de Jesse.</p><a href="jesse.html#inside">Ver Inside Sombrero</a></div></dialog>
+    <dialog id="news-club" aria-labelledby="headline-club"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Cerrar">×</button><h2 id="headline-club">Así se vive el club</h2><p>El equipo comparte lanzamientos, fechas, preventas y planes entre fans. También organiza proyectos, dinámicas y sorteos de la comunidad.</p><a href="#unete" data-close>Ver las redes del club</a></div></dialog>
 </body>
 </html>
