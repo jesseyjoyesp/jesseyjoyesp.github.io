@@ -73,14 +73,19 @@ img { display: block; max-width: 100%; height: auto; }
 .primary-button:focus-visible, .navigation .nav-button:focus-visible { outline-color: var(--accent); }
 
 .hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 7rem);
-    padding: clamp(2.75rem, 6vw, 6rem) var(--gutter);
-    background: var(--deep);
+    align-content: end;
+    gap: 1.25rem;
+    min-height: clamp(36rem, 52vw, 49rem);
+    padding: clamp(2rem, 6vw, 6rem) var(--gutter) 1rem;
+    background: #160e22;
     color: var(--paper);
 }
+
+.hero-content { max-width: 36rem; padding-bottom: clamp(1rem, 4vw, 3rem); }
+.hero .hero-content, .hero .photo-caption { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(2.75rem, 6.1vw, 6.25rem); letter-spacing: -.045em; }
 .hero h1 span { display: block; margin-top: .12em; color: #f0bac8; font-style: italic; }
 .eyebrow { margin-bottom: 1rem; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .09em; }
@@ -94,7 +99,26 @@ img { display: block; max-width: 100%; height: auto; }
 
 .photo { min-width: 0; background: var(--rose); color: var(--ink); }
 .photo img { width: 100%; }
-.photo--duo { width: min(100%, 28rem); justify-self: center; }
+.photo--duo { background: transparent; color: inherit; }
+.photo--duo img, .photo--duo::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.photo--duo img { object-fit: cover; object-position: 50% 34%; }
+.photo--duo::after {
+    content: "";
+    background: linear-gradient(90deg, #160e22f5 0%, #160e22e8 30%, #160e22a8 49%, #160e2212 72%),
+                linear-gradient(0deg, #160e22d9, transparent 35%);
+    pointer-events: none;
+}
+.hero .photo-caption { justify-content: flex-end; padding: 0; }
+.hero .photo-credit summary { color: var(--paper); }
+.hero .photo-credit-body { max-width: 19rem; color: var(--paper); }
+.artist-card .photo img { aspect-ratio: 16 / 10; object-fit: cover; }
+.photo--joy img { object-position: 50% 29%; }
+.artist-card .photo-caption { justify-content: flex-end; }
 .photo-caption {
     display: flex;
     flex-wrap: wrap;
@@ -123,18 +147,6 @@ img { display: block; max-width: 100%; height: auto; }
     gap: .15rem;
 }
 .photo-credit:not([open]) .photo-credit-body { display: none; }
-.photo-date { display: grid; }
-.photo-date > span { grid-area: 1 / 1; }
-.photo-author { visibility: hidden; }
-@media (hover: hover) and (pointer: fine) {
-    .photo-caption:has(.photo-credit:not([open]) > summary:hover) .photo-date > :first-child {
-        visibility: hidden;
-    }
-    .photo-caption:has(.photo-credit:not([open]) > summary:hover) .photo-author {
-        visibility: visible;
-    }
-}
-
 .section { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
 .section > p:not(.eyebrow) { max-width: 65ch; margin-top: .9rem; color: var(--muted); }
 .about, .experiences { background: var(--white); }
@@ -167,8 +179,15 @@ img { display: block; max-width: 100%; height: auto; }
 .copyright, .disclaimer { color: #ebd4dc; font-size: .875rem; }
 
 @media (max-width: 52rem) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
-    .photo--duo { justify-self: start; }
+    .hero {
+        min-height: 0;
+        padding-top: clamp(14rem, 47vw, 23rem);
+    }
+    .photo--duo img, .photo--duo::after { height: clamp(24rem, 64vw, 36rem); }
+    .photo--duo img { object-position: 54% 23%; }
+    .photo--duo::after {
+        background: linear-gradient(0deg, #160e22 2%, #160e22c9 30%, #160e2233 68%, transparent);
+    }
     .cards { grid-template-columns: minmax(0, 1fr); }
 }
 
