@@ -228,8 +228,8 @@ img { display: block; max-width: 100%; height: auto; }
     background: var(--rose);
     border-radius: 1.2rem;
 }
-.join-panel h2 { max-width: 15ch; }
-.join-panel h2 + p, .join-contact h3 + p { margin-top: .9rem; }
+.join-panel h2 { max-width: 20ch; }
+.join-panel h2 + p, .join-panel .join-extra, .join-contact h3 + p { margin-top: .9rem; }
 .join-contact { padding: clamp(1.1rem, 3vw, 1.9rem); border: 1px solid var(--line); border-radius: .9rem; background: var(--white); }
 .join-contact .primary-button { margin-top: 1.1rem; }
 @media (min-width: 48rem) {
