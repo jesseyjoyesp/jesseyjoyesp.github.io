@@ -8,6 +8,7 @@
 
     <title>Jesse & Joy España | Comunidad de Fans</title>
 
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -15,15 +16,12 @@
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
-        <a href="#inicio" class="logo">
-            JESSE <span>&</span> JOY
-            <small>UN BESITO MÁS ESPAÑA</small>
-        </a>
+        <a href="#inicio" class="logo"><img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230"></a>
 
         <nav class="navigation" aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
-            <a href="#noticias">Noticias</a>
+            <a href="#noticias">Qué ofrece el club</a>
             <a href="#proyectos">Nuevos caminos</a>
             <a href="#conciertos">Conciertos</a>
             <a href="#experiencias">Experiencias</a>
@@ -76,60 +74,38 @@
 
         <!-- SOBRE NOSOTROS -->
         <section id="nosotros" class="section about">
-            <p class="eyebrow">QUIÉNES SOMOS</p>
-
-            <h2>Mucho más que música.</h2>
-
-            <p>
-                Somos una comunidad de fans de Jesse & Joy en España.
-                Un lugar donde compartir nuestra pasión por su música,
-                conocer a otros fans y crear recuerdos juntos.
-            </p>
-
-            <p>
-                Nos unen sus canciones, sus historias y todo lo que
-                su música significa para cada uno de nosotros.
-            </p>
+            <div class="community-intro">
+                <div>
+                    <p class="eyebrow">El club</p>
+                    <h2>Un lugar para cantar juntos</h2>
+                </div>
+                <div>
+                    <p>Somos Un Besito Más España, el club de fans de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
+                    <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
+                </div>
+            </div>
         </section>
 
 
         <!-- NOTICIAS -->
-        <section id="noticias" class="section">
-            <p class="eyebrow">NO TE PIERDAS NADA</p>
-
-            <h2>Últimas novedades</h2>
-
-            <div class="cards">
-                <article class="card">
-                    <span class="card-tag">NOVEDADES</span>
-                    <h3>Noticias de Jesse & Joy</h3>
-                    <p>
-                        Descubre las últimas noticias y novedades
-                        del dúo.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <span class="card-tag">COMUNIDAD</span>
-                    <h3>La familia de fans</h3>
-                    <p>
-                        Conoce las actividades y novedades
-                        de nuestra comunidad.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <span class="card-tag">ACTUALIDAD</span>
-                    <h3>Síguenos en Instagram</h3>
-                    <p>
-                        No te pierdas nuestras publicaciones
-                        y comunicaciones.
-                    </p>
-                    <a href="https://www.instagram.com/jesseyjoyesp/"
-                       target="_blank" rel="noopener noreferrer">
-                        Visitar Instagram
-                    </a>
-                </article>
+        <section id="noticias" class="section club-guide">
+            <h2>Así se vive el club</h2>
+            <div class="club-topics">
+                <details open>
+                    <summary>Novedades y lanzamientos</summary>
+                    <p>Nuevas canciones, discos y proyectos de Jesse y Joy, desde sus lanzamientos en solitario hasta lo que hacen juntos.</p>
+                    <a href="#proyectos">Explorar Nuevos caminos</a>
+                </details>
+                <details>
+                    <summary>Giras y conciertos</summary>
+                    <p>Fechas en España, avisos de preventa y quedadas para encontrarnos antes o después de los conciertos.</p>
+                    <a href="#conciertos">Ir a Conciertos</a>
+                </details>
+                <details>
+                    <summary>Comunidad y dinámicas</summary>
+                    <p>Proyectos de fans, sorteos, contenido del club y actividades para conocer a gente que comparte tu pasión por su música.</p>
+                    <a href="#experiencias">Ir a Experiencias</a>
+                </details>
             </div>
         </section>
 
@@ -202,49 +178,47 @@
 
         <!-- INSCRIPCIÓN -->
         <section id="unete" class="section join">
-            <p class="eyebrow">FORMA PARTE DE NOSOTROS</p>
+            <h2>Forma parte de Un Besito Más España</h2>
+            <p>El club comparte novedades, avisos de conciertos y actividades de fans por correo. Si quieres saber cómo unirte, contacta con el equipo desde sus redes.</p>
+            <div class="social-links" aria-label="Redes del club">
+                <a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a>
+                <a href="https://www.tiktok.com/@jesseyjoyes">TikTok</a>
+                <a href="https://www.facebook.com/jesseyjoyesp/">Facebook</a>
+            </div>
+            <details class="join-preview">
+                <summary>Ver el formulario en preparación</summary>
+                <p class="form-notice">Este formulario es una vista previa y aún no envía solicitudes.</p>
 
-            <h2>¡Queremos conocerte!</h2>
+                <form id="join-form">
 
-            <p>
-                ¿Eres fan de Jesse & Joy?
-                Nos encantará conocerte y darte la bienvenida
-                a nuestra comunidad en España.
-            </p>
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Tu nombre" required>
 
-            <form id="join-form">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Tu correo electrónico" required>
 
-                <label for="name">Nombre</label>
-                <input type="text" id="name" name="name"
-                       placeholder="Tu nombre" required>
+                    <label for="city">Ciudad</label>
+                    <input type="text" id="city" name="city"
+                           placeholder="¿Desde dónde nos sigues?" required>
 
-                <label for="email">Correo electrónico</label>
-                <input type="email" id="email" name="email"
-                       placeholder="Tu correo electrónico" required>
+                    <label for="story">Cuéntanos tu historia</label>
+                    <textarea id="story" name="story"
+                              placeholder="¿Cómo conociste a Jesse & Joy?"></textarea>
 
-                <label for="city">Ciudad</label>
-                <input type="text" id="city" name="city"
-                       placeholder="¿Desde dónde nos sigues?" required>
+                    <label class="privacy">
+                        <input type="checkbox" required>
+                        He leído y acepto la política de privacidad.
+                    </label>
 
-                <label for="story">Cuéntanos tu historia</label>
-                <textarea id="story" name="story"
-                          placeholder="¿Cómo conociste a Jesse & Joy?"></textarea>
+                    <button type="submit" class="primary-button">
+                        Probar formulario
+                    </button>
 
-                <label class="privacy">
-                    <input type="checkbox" required>
-                    He leído y acepto la política de privacidad.
-                </label>
+                </form>
 
-                <button type="submit" class="primary-button">
-                    Enviar solicitud
-                </button>
-
-            </form>
-
-            <p class="form-notice">
-                Las solicitudes estarán sujetas a revisión
-                por parte del equipo del fan club.
-            </p>
+            </details>
         </section>
 
     </main>
@@ -257,10 +231,11 @@
 
         <p>Una pasión que nos une.</p>
 
-        <a href="https://www.instagram.com/jesseyjoyesp/"
-           target="_blank" rel="noopener noreferrer">
-            Instagram
-        </a>
+        <div class="social-links" aria-label="Redes del club">
+            <a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a>
+            <a href="https://www.tiktok.com/@jesseyjoyes">TikTok</a>
+            <a href="https://www.facebook.com/jesseyjoyesp/">Facebook</a>
+        </div>
 
         <p class="copyright">
             © 2026 Jesse & Joy España · Comunidad de fans independiente.

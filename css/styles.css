@@ -1,12 +1,12 @@
 
 :root {
-    --paper: #fbf6ef;
-    --white: #fffdf9;
+    --paper: #fff8fa;
+    --white: #fff;
     --ink: #271a1e;
     --muted: #65565c;
-    --accent: #8a3046;
-    --deep: #371723;
-    --rose: #f1dce1;
+    --accent: #942954;
+    --deep: #241129;
+    --rose: #f6e6ef;
     --line: #d9c6ca;
     --gutter: clamp(1.25rem, 6vw, 6rem);
     --display: Georgia, serif;
@@ -21,7 +21,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
 a { color: var(--accent); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .13em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-nav a, .primary-button { touch-action: manipulation; }
+nav a, summary, .primary-button { touch-action: manipulation; }
 img { display: block; max-width: 100%; height: auto; }
 
 .visually-hidden, .skip-link:not(:focus) {
@@ -78,7 +78,7 @@ img { display: block; max-width: 100%; height: auto; }
     display: grid;
     align-content: end;
     gap: 1.25rem;
-    min-height: clamp(36rem, 52vw, 49rem);
+    min-height: clamp(34rem, 50vw, 46rem);
     padding: clamp(2rem, 6vw, 6rem) var(--gutter) 2rem;
     background: #160e22;
     color: var(--paper);
@@ -198,3 +198,39 @@ img { display: block; max-width: 100%; height: auto; }
     .artist-hero, .music-grid, .video-grid { grid-template-columns: minmax(0, 1fr); }
     .artist-hero img { max-height: 24rem; }
 }
+
+/* Comunidad */
+.community-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(1rem, 7vw, 6rem); }
+.community-intro p + p { margin-top: .8rem; }
+.community-intro > div + div { color: var(--muted); max-width: 54ch; }
+.club-guide { background: var(--paper); }
+.club-topics { max-width: 64rem; margin-top: 1.75rem; border-top: 1px solid var(--line); }
+.club-topics details { border-bottom: 1px solid var(--line); padding: .5rem 0 1.1rem; }
+.club-topics summary, .join-preview summary {
+    min-height: 44px;
+    padding: .55rem .3rem;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 700;
+    cursor: pointer;
+}
+.club-topics summary:hover, .join-preview summary:hover { color: var(--accent); }
+.club-topics details > p { max-width: 58ch; padding-inline: 1.35rem .4rem; color: var(--muted); }
+.club-topics details > a { display: inline-block; margin: .55rem 1.35rem 0; font-weight: 650; }
+.artist-card { border-radius: 1rem; }
+.artist-card .photo, .artist-card .photo img { border-radius: 1rem 1rem 0 0; }
+.artist-content h3 a { text-decoration-thickness: .06em; }
+.artist-links a { padding: .2rem .75rem; border: 1px solid #efd3e37d; border-radius: 99rem; text-decoration: none; }
+.artist-links a:hover { background: #ffffff1a; }
+.music-grid .card { border-radius: 1rem; }
+.video-grid iframe { border-radius: .75rem; min-height: 200px; }
+.join-preview { max-width: 38rem; margin-top: 1.6rem; padding: .6rem 1rem 1rem; border: 1px solid var(--line); border-radius: 1rem; }
+.join-preview .form-notice { margin-top: .45rem; color: var(--muted); }
+.social-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.social-links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: .2rem .85rem; border: 1px solid currentColor; border-radius: 99rem; font-weight: 650; text-decoration: none; }
+.social-links a:hover { text-decoration: underline; }
+@media (max-width: 45rem) {
+    .community-intro { grid-template-columns: minmax(0, 1fr); }
+}
+
+.logo { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.logo img { width: clamp(9rem, 17vw, 12rem); height: auto; }
