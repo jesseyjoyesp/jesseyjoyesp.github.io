@@ -18,14 +18,13 @@
     <header class="header">
         <a href="#inicio" class="logo"><img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230"></a>
 
-        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menú</button>
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menú principal" hidden><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav id="site-navigation" class="navigation" aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#discografia">Discografía</a>
             <a href="#proyectos">Nuevos caminos</a>
             <a href="#conciertos">Conciertos</a>
-            <a href="#experiencias">Experiencias</a>
             <a href="#unete" class="nav-button">Únete al club</a>
         </nav>
     </header>
@@ -92,12 +91,12 @@
             <div class="projects-grid">
                 <article class="artist-card">
                     <figure class="photo photo--joy">
-                        <a href="joy.html" aria-label="Proyectos de Joy Huerta"><img src="images/joy.jfif" alt="Joy Huerta toca la guitarra en directo" width="480" height="640" loading="lazy" decoding="async"></a>
+                        <a href="joy.html" aria-label="Proyectos de Joy Huerta"><img src="images/joy-huerta.webp" alt="Joy Huerta" width="1800" height="1200" loading="lazy" decoding="async"></a>
                     </figure>
                     <div class="artist-content">
                         <h3><a href="joy.html">Joy Huerta</a></h3>
                         <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
-                        <a href="joy.html">Ver proyectos de Joy</a>
+                        <a href="joy.html" aria-label="Ver nuevos proyectos de Joy">Ver nuevos proyectos</a>
                     </div>
                 </article>
                 <article class="artist-card">
@@ -107,49 +106,78 @@
                     <div class="artist-content">
                         <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
                         <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
-                        <a href="jesse.html">Ver canciones y vídeos de Jesse</a>
+                        <a href="jesse.html" aria-label="Ver nuevos proyectos de Jesse and the Supernovas">Ver nuevos proyectos</a>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- CONCIERTOS -->
-        <section id="conciertos" class="section concerts">
-            <p class="eyebrow">MÚSICA EN DIRECTO</p>
-
-            <h2>Nos vemos en los conciertos.</h2>
-
-            <p>
-                Aquí compartiremos información sobre próximos
-                conciertos, fechas, ciudades y encuentros de fans
-                en España.
-            </p>
+        <section id="conciertos" class="section concerts" aria-labelledby="concerts-title">
+            <p class="eyebrow">Música en directo</p>
+            <h2 id="concerts-title">Próximos conciertos</h2>
+            <p>Consulta quién actúa en cada fecha y dónde encontrar las entradas.</p>
+            <ol class="concert-list">
+                <li class="concert">
+                    <time datetime="2026-12-04">4 dic 2026</time>
+                    <div>
+                        <h3>Jesse &amp; Joy</h3>
+                        <p>Ciudad Juárez, México · Gimnasio Universitario UACJ · El Despecho Tour</p>
+                    </div>
+                    <a href="https://jesseyjoy.com/tour-jesse-y-joy">Ver agenda oficial<span class="visually-hidden"> · Ciudad Juárez, México, 4 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2026-12-05">5 dic 2026</time>
+                    <div>
+                        <h3>Jesse &amp; Joy</h3>
+                        <p>Chihuahua, México · Palenque Feria Santa Rita · El Despecho Tour</p>
+                    </div>
+                    <a href="https://www.supertaquilla.com.mx/events/179212?language=es">Ver entradas<span class="visually-hidden"> · Chihuahua, México, 5 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2026-12-06">6 dic 2026</time>
+                    <div>
+                        <h3>Joy Huerta · Jesse &amp; Joy</h3>
+                        <p>Ciudad de México · Auditorio Nacional · ¿Con quién se queda el reno?</p>
+                    </div>
+                    <a href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-06-12-2026/event/3D00653488A814E6">Ver entradas<span class="visually-hidden"> · Ciudad de México, 6 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2026-12-10">10 dic 2026</time>
+                    <div>
+                        <h3>Jesse and the Supernovas</h3>
+                        <p>Ciudad de México · Arena CDMX · Titanes de la Radio</p>
+                    </div>
+                    <a href="https://los40.com.mx/especiales/TitanesDeLaRadioElConciertoCDMX/">Cómo conseguir pases<span class="visually-hidden"> · Ciudad de México, 10 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2026-12-11">11 dic 2026</time>
+                    <div>
+                        <h3>Joy Huerta · Jesse &amp; Joy</h3>
+                        <p>Monterrey, México · Arena Monterrey · ¿Con quién se queda el reno?</p>
+                    </div>
+                    <a href="https://www.superboletos.com/landing-evento/Ezm7zY2HZxRJCKf1GGTJhw">Ver entradas<span class="visually-hidden"> · Monterrey, México, 11 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2026-12-12">12 dic 2026</time>
+                    <div>
+                        <h3>Joy Huerta · Jesse &amp; Joy</h3>
+                        <p>Guadalajara, México · Arena Guadalajara · ¿Con quién se queda el reno?</p>
+                    </div>
+                    <a href="https://www.superboletos.com/landing-evento/hlbXQax5HVeCz1O3LPAK2Q">Ver entradas<span class="visually-hidden"> · Guadalajara, México, 12 dic 2026</span></a>
+                </li>
+                <li class="concert">
+                    <time datetime="2027-02-14">14 feb 2027</time>
+                    <div>
+                        <h3>Joy Huerta · Jesse &amp; Joy</h3>
+                        <p>Ciudad de México · Auditorio Nacional · El Despecho Tour</p>
+                    </div>
+                    <a href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-14-02-2027/event/3D006550C8B7B593">Ver entradas<span class="visually-hidden"> · Ciudad de México, 14 feb 2027</span></a>
+                </li>
+            </ol>
+            <p class="concert-more"><a href="https://jesseyjoy.com/tour-jesse-y-joy">Más fechas en la agenda de Jesse &amp; Joy</a></p>
         </section>
 
-
-        <!-- EXPERIENCIAS -->
-        <section id="experiencias" class="section experiences">
-            <p class="eyebrow">HISTORIAS QUE NOS UNEN</p>
-
-            <h2>Cada fan tiene una historia.</h2>
-
-            <p>
-                Hay canciones que nos acompañan, conciertos que
-                nunca olvidamos y momentos que queremos guardar
-                para siempre.
-            </p>
-
-            <p>
-                Este espacio está dedicado a las experiencias
-                de nuestra comunidad.
-            </p>
-
-            <div class="experience-placeholder">
-                <span>♥</span>
-                <h3>Tu historia también forma parte de esta familia.</h3>
-                <p>Próximamente compartiremos aquí vuestras experiencias.</p>
-            </div>
-        </section>
 
 
         <!-- INSCRIPCIÓN -->
