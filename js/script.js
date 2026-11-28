@@ -1,40 +1,57 @@
-function setupJoinForm() {
-    const form = document.getElementById('join-form');
-    const result = document.querySelector('.join-message');
-    const message = document.getElementById('fan-message');
-    const status = document.querySelector('.join-status');
-    form.querySelector('button[type=submit]').disabled = false;
 
-    form.addEventListener('submit', event => {
+async function setupJoinForm() {
+    const form = document.getElementById('join-form');
+    const submit = form.querySelector('button[type=submit]');
+    const status = document.querySelector('.join-status');
+    const endpoint = form.getAttribute('action');
+    if (!/^https?:$/.test(location.protocol)) {
+        status.textContent = 'Abre la vista web para enviar una solicitud.';
+        return;
+    }
+
+    form.addEventListener('submit', async event => {
         event.preventDefault();
-        const name = form.elements.nickname.value.trim();
-        const country = form.elements.country.value.trim();
-        if (!name) {
-            status.textContent = 'Escribe tu nombre o apodo.';
-            form.elements.nickname.focus();
+        if (submit.disabled) return;
+        const fields = new FormData(form);
+        const payload = {
+            firstName: fields.get('firstName').trim(),
+            lastName: fields.get('lastName').trim(),
+            email: fields.get('email').trim(),
+            country: fields.get('country').trim(),
+            newsletter: fields.has('newsletter')
+        };
+        if (!payload.firstName || !payload.lastName || !payload.country) {
+            status.textContent = 'Completa tu nombre, apellidos y país.';
             return;
         }
-        message.value = '¡Hola! Soy ' + name + (country ? ' y os sigo desde ' + country : '') +
-            '. Me gustaría unirme a Un Besito Más España. ¿Podéis indicarme cómo? ¡Gracias!';
-        result.hidden = false;
-        status.textContent = 'Copia el mensaje y envíalo por Instagram.';
-    });
-
-    form.addEventListener('input', () => {
-        result.hidden = true;
-        status.textContent = '';
-    });
-
-    document.querySelector('[data-copy-join]').addEventListener('click', async () => {
+        submit.disabled = true;
+        status.textContent = 'Enviando solicitud…';
         try {
-            await navigator.clipboard.writeText(message.value);
-            status.textContent = 'Mensaje copiado. Ya puedes pegarlo en el chat de Instagram.';
+            const response = await fetch(endpoint, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                status.textContent = response.status === 429 ? 'Espera un poco antes de volver a intentarlo.'
+                    : 'No se pudo enviar la solicitud. Inténtalo más tarde.';
+                return;
+            }
+            form.reset();
+            status.textContent = 'Solicitud recibida. Revisa tu bandeja de entrada y confirma la suscripción para recibir la bienvenida.';
         } catch {
-            message.focus();
-            message.select();
-            status.textContent = 'El mensaje está seleccionado. Cópialo y pégalo en Instagram.';
+            status.textContent = 'No se pudo conectar con el club. Inténtalo más tarde.';
+        } finally {
+            submit.disabled = false;
         }
     });
+
+    try {
+        const response = await fetch(endpoint, { cache: 'no-store' });
+        const enabled = response.ok && (await response.json()).enabled === true;
+        submit.disabled = !enabled;
+        if (!enabled) status.textContent = 'El envío de solicitudes aún no está habilitado.';
+    } catch {
+        status.textContent = 'El envío de solicitudes aún no está habilitado.';
+    }
 }
 
 function setupTimeline() {
@@ -48,6 +65,24 @@ function setupTimeline() {
     let visible = false;
     let lastInteraction = 0;
     controls.hidden = false;
+    const years = document.querySelector('.timeline-years');
+    const yearButtons = [...years.querySelectorAll('[data-year]')];
+    years.hidden = false;
+    const behavior = () => reducedMotion.matches ? 'auto' : 'smooth';
+    const starts = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+    const updateYear = () => {
+        const positions = starts();
+        const active = positions.reduce((nearest, position, index) => Math.abs(position - viewport.scrollLeft) < Math.abs(positions[nearest] - viewport.scrollLeft) ? index : nearest, 0);
+        yearButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+    };
+    years.addEventListener('click', event => {
+        const index = yearButtons.indexOf(event.target.closest('button'));
+        if (index < 0) return;
+        lastInteraction = Date.now();
+        viewport.scrollTo({ left: starts()[index], behavior: behavior() });
+    });
+    viewport.addEventListener('scroll', updateYear, { passive: true });
+    updateYear();
 
     const updateToggle = () => {
         toggle.textContent = paused ? 'Reanudar' : 'Pausar';
@@ -58,11 +93,11 @@ function setupTimeline() {
         const max = viewport.scrollWidth - viewport.clientWidth;
         if (max < 2) return;
         const left = viewport.scrollLeft;
-        const starts = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+        const positions = starts();
         const target = direction > 0
-            ? (left >= max - 3 ? 0 : Math.min(max, starts.find(start => start > left + 3) ?? max))
-            : (left <= 3 ? max : starts.findLast(start => start < left - 3) ?? 0);
-        viewport.scrollTo({ left: target, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+            ? (left >= max - 3 ? 0 : Math.min(max, positions.find(start => start > left + 3) ?? max))
+            : (left <= 3 ? max : positions.findLast(start => start < left - 3) ?? 0);
+        viewport.scrollTo({ left: target, behavior: behavior() });
     }
 
     controls.addEventListener('click', event => {
