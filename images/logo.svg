@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 680 230">
+  <g fill="none" stroke="#A77B62"
+     stroke-width="8" stroke-linecap="round">
+    <path d="M75 48 Q35 115 75 182"/>
+    <path d="M105 65 Q75 115 105 165"/>
+    <path d="M135 82 Q115 115 135 148"/>
+    <path d="M605 48 Q645 115 605 182"/>
+    <path d="M575 65 Q605 115 575 165"/>
+    <path d="M545 82 Q565 115 545 148"/>
+  </g>
+  <path d="M340 23 C314 -5 272 27 296 55
+           L340 91 L384 55 C408 27 366 -5 340 23Z"
+        fill="#D99B83"/>
+  <text x="340" y="137" text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="49" font-weight="bold"
+        letter-spacing="1" fill="#292521">
+    UN BESITO MÁS
+  </text>
+  <path d="M190 157 H490" stroke="#A77B62"
+        stroke-width="2"/>
+  <text x="340" y="192" text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="23" letter-spacing="12"
+        fill="#A77B62">ESPAÑA</text>
+</svg>
