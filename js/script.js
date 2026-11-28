@@ -117,6 +117,50 @@ function setupTimeline() {
     }, 4200);
 }
 
+
+function setupConcertCalendar() {
+    const preview = document.querySelector('[data-next-concerts]');
+    const calendar = document.querySelector('.concert-calendar');
+    if (!preview && !calendar) return;
+
+    const now = new Date();
+    const datesByZone = new Map();
+    const isUpcoming = row => {
+        const zone = row.dataset.timezone;
+        if (!datesByZone.has(zone)) {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(now);
+            const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+            datesByZone.set(zone, [date.year, date.month, date.day].join('-'));
+        }
+        return row.querySelector('time').dateTime >= datesByZone.get(zone);
+    };
+
+    if (calendar) {
+        for (const year of calendar.querySelectorAll('.concert-year')) {
+            const rows = [...year.querySelectorAll('.concert')];
+            for (const row of rows) row.hidden = !isUpcoming(row);
+            year.hidden = rows.every(row => row.hidden);
+        }
+        calendar.querySelector('[data-no-concerts]').hidden = Boolean(calendar.querySelector('.concert:not([hidden])'));
+    }
+
+    if (preview) {
+        fetch('conciertos.html').then(async response => {
+            if (!response.ok) throw Error('Calendar unavailable');
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const rows = [...page.querySelectorAll('.concert-calendar .concert')];
+            if (!rows.length) throw Error('Calendar empty');
+            const upcoming = rows.filter(isUpcoming).slice(0, 3);
+            preview.replaceChildren(...upcoming);
+        }).catch(() => {
+            for (const row of preview.querySelectorAll('.concert')) row.hidden = !isUpcoming(row);
+        });
+    }
+}
+
+setupConcertCalendar();
 setupMobileMenu();
 setupJoinForm();
 setupTimeline();

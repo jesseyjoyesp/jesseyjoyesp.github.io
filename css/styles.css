@@ -346,3 +346,12 @@ img { display: block; max-width: 100%; height: auto; }
 
 .footer .social-icons a { justify-content: center; width: 44px; padding: 0; }
 .footer .social-icons a:hover { background: #f0bac822; }
+
+.concert[hidden] { display: none; }
+.concert-more { margin-top: 1.2rem; }
+.concert-calendar h1 { font-size: clamp(2.3rem, 6vw, 4.75rem); margin-top: .75rem; }
+.concert-calendar h1 + p { margin-top: .75rem; }
+.concert-back { display: inline-flex; min-height: 44px; align-items: center; }
+.concert-year { margin-top: 2rem; }
+.concert-year h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+.concert-year .concert-list { margin-top: .75rem; }
