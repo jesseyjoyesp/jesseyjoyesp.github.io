@@ -1,12 +1,12 @@
 # jesseyjoyesp
 Página web de la comunidad de fans de Jesse &amp; Joy en España.
 
-## Solicitudes de alta y correo
+## Enviar solicitudes de alta por correo
 
-La portada espera un servicio en `/api/join`. Si la web se sirve desde GitHub Pages, que es estático, cambia el atributo `action` de `#join-form` por la URL HTTPS completa del Worker. En el Worker, configura `SITE_ORIGIN` con el origen exacto de la web, sin ruta ni barra final. El formulario permanece deshabilitado si la API no está disponible o el envío está desactivado.
+1. En Brevo, verifica un remitente y crea una clave de API con permiso para enviar correo transaccional.
+2. Despliega el Worker de la carpeta `api` en Cloudflare. Desde esa carpeta, ejecuta `npx wrangler deploy`. Configura `BREVO_API_KEY`, `CLUB_INBOX` y `SENDER_EMAIL` como secretos del Worker con `npx wrangler secret put NOMBRE` o desde su panel. El destinatario de prueba se configura en `CLUB_INBOX`.
+3. Configura `SITE_ORIGIN` con el origen exacto de la web, sin ruta ni barra final. Establece `JOIN_ENABLED` en `true`. Si cambias estas variables en el archivo de configuración, vuelve a desplegar el Worker.
+4. Si usas GitHub Pages, sustituye el atributo `action` del formulario en `index.html` por la URL HTTPS del Worker seguida de `/api/join`. Si el Worker ya atiende esa ruta en el dominio de la web, deja la ruta relativa.
+5. Abre la web desde el origen configurado, envía una solicitud con datos de prueba y comprueba que el aviso llega al buzón del club. El formulario solo confirma el envío cuando Brevo acepta el aviso.
 
-El Worker de `api/join-worker.mjs` está preparado para Brevo. Configura `BREVO_API_KEY`, `CLUB_INBOX` y `SENDER_EMAIL` como secretos del servidor. El remitente debe estar verificado en Brevo. Configura también `SITE_ORIGIN`, `BREVO_LIST_ID`, `BREVO_DOI_TEMPLATE_ID` y, opcionalmente, `CONFIRM_REDIRECT_URL`. La plantilla de confirmación de Brevo debe incluir el enlace DOI. La lista debe tener un atributo de texto `COUNTRY`, además de `FIRSTNAME` y `LASTNAME`.
-
-En Brevo, configura una automatización de bienvenida al incorporarse a esa lista tras confirmar el correo. Incluye en el mensaje el enlace de invitación vigente de WhatsApp y el enlace de baja de la newsletter. Mantén la invitación dentro del correo. Activa esa automatización y después establece `JOIN_ENABLED` en `true`.
-
-El envío del formulario solicita la confirmación por correo y avisa al buzón del club. Si falla el aviso interno después de iniciarse la confirmación, el Worker registra el fallo sin datos personales para evitar que el solicitante repita el envío. Comprueba ambos correos y la incorporación a la lista con una solicitud de prueba antes de abrir el formulario.
+El servicio envía un correo al club con el nombre, los apellidos, el correo y el país. Al responder al aviso, la respuesta se dirige al correo del solicitante. El formulario queda deshabilitado si el servicio de envío no está configurado.

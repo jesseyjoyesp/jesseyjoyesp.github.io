@@ -17,8 +17,7 @@ async function setupJoinForm() {
             firstName: fields.get('firstName').trim(),
             lastName: fields.get('lastName').trim(),
             email: fields.get('email').trim(),
-            country: fields.get('country').trim(),
-            newsletter: fields.has('newsletter')
+            country: fields.get('country').trim()
         };
         if (!payload.firstName || !payload.lastName || !payload.country) {
             status.textContent = 'Completa tu nombre, apellidos y país.';
@@ -36,7 +35,7 @@ async function setupJoinForm() {
                 return;
             }
             form.reset();
-            status.textContent = 'Solicitud recibida. Revisa tu bandeja de entrada y confirma la suscripción para recibir la bienvenida.';
+            status.textContent = 'Solicitud enviada al equipo del club.';
         } catch {
             status.textContent = 'No se pudo conectar con el club. Inténtalo más tarde.';
         } finally {
@@ -57,13 +56,11 @@ async function setupJoinForm() {
 function setupTimeline() {
     const viewport = document.getElementById('release-timeline');
     const controls = document.querySelector('.timeline-controls');
-    const toggle = controls.querySelector('[data-timeline="toggle"]');
     const cards = [...viewport.querySelectorAll('li')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const hoverDevice = matchMedia('(hover: hover)');
     let paused = reducedMotion.matches;
     let visible = false;
-    let lastInteraction = 0;
     controls.hidden = false;
     const years = document.querySelector('.timeline-years');
     const yearButtons = [...years.querySelectorAll('[data-year]')];
@@ -78,16 +75,11 @@ function setupTimeline() {
     years.addEventListener('click', event => {
         const index = yearButtons.indexOf(event.target.closest('button'));
         if (index < 0) return;
-        lastInteraction = Date.now();
+        paused = true;
         viewport.scrollTo({ left: starts()[index], behavior: behavior() });
     });
     viewport.addEventListener('scroll', updateYear, { passive: true });
     updateYear();
-
-    const updateToggle = () => {
-        toggle.textContent = paused ? 'Reanudar' : 'Pausar';
-        toggle.setAttribute('aria-label', paused ? 'Reanudar avance automático' : 'Pausar avance automático');
-    };
 
     function move(direction) {
         const max = viewport.scrollWidth - viewport.clientWidth;
@@ -103,28 +95,21 @@ function setupTimeline() {
     controls.addEventListener('click', event => {
         const action = event.target.closest('button')?.dataset.timeline;
         if (!action) return;
-        lastInteraction = Date.now();
-        if (action === 'toggle') {
-            paused = !paused;
-            updateToggle();
-        } else {
-            move(action === 'next' ? 1 : -1);
-        }
+        paused = true;
+        move(action === 'next' ? 1 : -1);
     });
     for (const event of ['pointerdown', 'wheel', 'keydown']) {
-        viewport.addEventListener(event, () => { lastInteraction = Date.now(); }, { passive: true });
+        viewport.addEventListener(event, () => { paused = true; }, { passive: true });
     }
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) paused = true;
-        updateToggle();
     });
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .25 });
     observer.observe(viewport);
     setInterval(() => {
         if (!paused && visible && !document.hidden && !viewport.matches(':focus-within') &&
-            !(hoverDevice.matches && viewport.matches(':hover')) && Date.now() - lastInteraction > 5000) move(1);
+            !(hoverDevice.matches && viewport.matches(':hover'))) move(1);
     }, 4200);
-    updateToggle();
 }
 
 setupJoinForm();

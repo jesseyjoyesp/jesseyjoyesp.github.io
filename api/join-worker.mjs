@@ -4,12 +4,11 @@ const apiBase = 'https://api.brevo.com/v3';
 
 function validConfig(env) {
     return env.JOIN_ENABLED === 'true' && Boolean(env.BREVO_API_KEY && env.SITE_ORIGIN && env.JOIN_LIMIT) &&
-        emailPattern.test(env.CLUB_INBOX || '') && emailPattern.test(env.SENDER_EMAIL || '') &&
-        [env.BREVO_LIST_ID, env.BREVO_DOI_TEMPLATE_ID].every(id => /^[1-9]\d*$/.test(id || ''));
+        emailPattern.test(env.CLUB_INBOX || '') && emailPattern.test(env.SENDER_EMAIL || '');
 }
 
 function validate(input) {
-    if (!input || input.newsletter !== true) return null;
+    if (!input || typeof input !== 'object') return null;
     const limits = { firstName: 60, lastName: 90, email: 254, country: 60 };
     const values = {};
     for (const [field, limit] of Object.entries(limits)) {
@@ -69,34 +68,21 @@ export default {
             const recipient = await env.JOIN_LIMIT.limit({ key: 'email:' + emailKey });
             if (!recipient.success) return reply(429, { error: 'rate_limit' });
 
-            const confirmed = await brevo(env, '/contacts/doubleOptinConfirmation', {
-                email: input.email,
-                includeListIds: [Number(env.BREVO_LIST_ID)],
-                templateId: Number(env.BREVO_DOI_TEMPLATE_ID),
-                redirectionUrl: env.CONFIRM_REDIRECT_URL || env.SITE_ORIGIN,
-                attributes: { FIRSTNAME: input.firstName, LASTNAME: input.lastName, COUNTRY: input.country }
+            const notice = await brevo(env, '/smtp/email', {
+                sender: { email: env.SENDER_EMAIL, name: 'Un Besito Más España' },
+                to: [{ email: env.CLUB_INBOX }],
+                replyTo: { email: input.email },
+                subject: 'Nueva solicitud para unirse al club',
+                textContent: [
+                    'Alguien quiere unirse a Un Besito Más España.',
+                    'Nombre: ' + input.firstName + ' ' + input.lastName,
+                    'Correo: ' + input.email,
+                    'País: ' + input.country
+                ].join('\n')
             });
-            if (!confirmed.ok) {
-                console.error('Brevo confirmation failed', confirmed.status);
+            if (!notice.ok) {
+                console.error('Club notification failed', notice.status);
                 return reply(502, { error: 'provider' });
-            }
-
-            try {
-                const notice = await brevo(env, '/smtp/email', {
-                    sender: { email: env.SENDER_EMAIL, name: 'Un Besito Más España' },
-                    to: [{ email: env.CLUB_INBOX }],
-                    subject: 'Nueva solicitud para unirse al club',
-                    textContent: [
-                        'Alguien quiere unirse a Un Besito Más España.',
-                        'Nombre: ' + input.firstName + ' ' + input.lastName,
-                        'Correo: ' + input.email,
-                        'País: ' + input.country,
-                        'La suscripción se activará cuando confirme su correo.'
-                    ].join('\n')
-                });
-                if (!notice.ok) console.error('Club notification failed', notice.status);
-            } catch {
-                console.error('Club notification request failed');
             }
             return reply(202, { accepted: true });
         } catch {

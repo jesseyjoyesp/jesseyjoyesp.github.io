@@ -248,7 +248,8 @@ img { display: block; max-width: 100%; height: auto; }
 .timeline-controls button:hover, .timeline-years button:hover { background: #ffffff20; }
 .timeline-years { margin-top: 1.15rem; padding: .85rem .25rem; border-block: 1px solid #ebc7dc55; }
 .timeline-years button[aria-pressed=true] { background: #f6ddeb; color: var(--ink); border-color: #f6ddeb; }
-.timeline-window { overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 1.25rem; }
+.timeline-window { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; margin-top: 1.25rem; }
+.timeline-window::-webkit-scrollbar { display: none; }
 .release-timeline {
     position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 1rem;
     padding: 0 0 .65rem; margin: 0; list-style: none;
@@ -269,7 +270,6 @@ img { display: block; max-width: 100%; height: auto; }
 .join-contact button:disabled { opacity: .6; cursor: default; }
 .join-name { display: grid; gap: .65rem; }
 .join-name label { display: block; margin-bottom: .35rem; }
-#join-form .join-consent { display: flex; align-items: baseline; gap: .4rem; font-weight: 400; font-size: .875rem; }
 .join-status:not(:empty) { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
 @media (min-width: 42rem) {
     .release-timeline li { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); }
