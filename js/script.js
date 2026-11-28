@@ -1,60 +1,65 @@
+function setupMobileMenu() {
+    const button = document.querySelector('.menu-toggle');
+    const navigation = document.getElementById('site-navigation');
+    if (!button || !navigation) return;
+    const close = () => button.setAttribute('aria-expanded', 'false');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+    navigation.addEventListener('click', event => {
+        if (event.target.closest('a')) close();
+    });
+    navigation.parentElement.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+            close();
+            button.focus();
+        }
+    });
+}
 
-async function setupJoinForm() {
-    const form = document.getElementById('join-form');
+function setupJoinForm() {
+    const form = document.querySelector('#join-form');
+    if (!form) return;
+    const action = form.dataset.formspree;
+    if (!action?.startsWith('https://formspree.io/f/') || !/^[a-z0-9]+$/i.test(action.slice('https://formspree.io/f/'.length))) return;
+    const fields = form.querySelector('fieldset');
     const submit = form.querySelector('button[type=submit]');
     const status = document.querySelector('.join-status');
-    const endpoint = form.getAttribute('action');
-    if (!/^https?:$/.test(location.protocol)) {
-        status.textContent = 'Abre la vista web para enviar una solicitud.';
-        return;
-    }
-
+    form.action = action;
+    fields.disabled = false;
+    status.textContent = '';
+    document.querySelector('[data-join-fallback]').hidden = true;
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (submit.disabled) return;
-        const fields = new FormData(form);
-        const payload = {
-            firstName: fields.get('firstName').trim(),
-            lastName: fields.get('lastName').trim(),
-            email: fields.get('email').trim(),
-            country: fields.get('country').trim()
-        };
-        if (!payload.firstName || !payload.lastName || !payload.country) {
-            status.textContent = 'Completa tu nombre, apellidos y país.';
-            return;
+        const values = new FormData(form);
+        for (const [key, value] of values) {
+            if (!value.trim()) {
+                status.textContent = 'Completa todos los campos.';
+                return;
+            }
+            values.set(key, value.trim());
         }
         submit.disabled = true;
         status.textContent = 'Enviando solicitud…';
         try {
-            const response = await fetch(endpoint, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-            });
-            if (!response.ok) {
-                status.textContent = response.status === 429 ? 'Espera un poco antes de volver a intentarlo.'
-                    : 'No se pudo enviar la solicitud. Inténtalo más tarde.';
-                return;
-            }
+            const response = await fetch(action, { method: 'POST', headers: { Accept: 'application/json' }, body: values });
+            if (!response.ok) throw Error('submission failed');
             form.reset();
             status.textContent = 'Solicitud enviada al equipo del club.';
         } catch {
-            status.textContent = 'No se pudo conectar con el club. Inténtalo más tarde.';
+            status.textContent = 'No se pudo enviar la solicitud. Inténtalo de nuevo en unos minutos.';
+            document.querySelector('[data-join-fallback]').hidden = false;
         } finally {
             submit.disabled = false;
         }
     });
-
-    try {
-        const response = await fetch(endpoint, { cache: 'no-store' });
-        const enabled = response.ok && (await response.json()).enabled === true;
-        submit.disabled = !enabled;
-        if (!enabled) status.textContent = 'El envío de solicitudes aún no está habilitado.';
-    } catch {
-        status.textContent = 'El envío de solicitudes aún no está habilitado.';
-    }
 }
 
 function setupTimeline() {
     const viewport = document.getElementById('release-timeline');
+    if (!viewport) return;
     const controls = document.querySelector('.timeline-controls');
     const cards = [...viewport.querySelectorAll('li')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -112,5 +117,6 @@ function setupTimeline() {
     }, 4200);
 }
 
+setupMobileMenu();
 setupJoinForm();
 setupTimeline();

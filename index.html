@@ -18,7 +18,8 @@
     <header class="header">
         <a href="#inicio" class="logo"><img src="images/logo.svg" alt="Un Besito Más España" width="680" height="230"></a>
 
-        <nav class="navigation" aria-label="Navegación principal">
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menú</button>
+        <nav id="site-navigation" class="navigation" aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#discografia">Discografía</a>
@@ -260,19 +261,22 @@
                     <p>Noticias, dinámicas y proyectos para vivir la música de Jesse &amp; Joy juntos.</p>
                 </div>
                 <div class="join-contact">
-                    <form id="join-form" method="post" action="/api/join">
-                        <div class="join-name">
-                            <div><label for="fan-name">Nombre</label><input id="fan-name" name="firstName" autocomplete="given-name" maxlength="60" required></div>
-                            <div><label for="fan-last-name">Apellidos</label><input id="fan-last-name" name="lastName" autocomplete="family-name" maxlength="90" required></div>
-                        </div>
-                        <label for="fan-email">Correo electrónico</label>
-                        <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-                        <label for="fan-country">País</label>
-                        <input id="fan-country" name="country" autocomplete="country-name" maxlength="60" required>
-                        <button class="primary-button" type="submit" disabled>Enviar solicitud</button>
+                    <h3>Solicita tu alta</h3>
+                    <form id="join-form" method="post" data-formspree="https://formspree.io/f/xwlojqjw">
+                        <fieldset disabled>
+                            <div class="join-name">
+                                <div><label for="fan-name">Nombre</label><input id="fan-name" name="Nombre" autocomplete="given-name" maxlength="60" required></div>
+                                <div><label for="fan-last-name">Apellidos</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90" required></div>
+                            </div>
+                            <label for="fan-email">Correo electrónico</label>
+                            <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                            <label for="fan-country">País</label>
+                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60" required>
+                            <button class="primary-button" type="submit">Enviar solicitud</button>
+                        </fieldset>
                     </form>
-                    <p class="join-status" role="status"></p>
-                    <noscript><p>Activa JavaScript para enviar la solicitud.</p></noscript>
+                    <p class="join-status" role="status">El envío desde la web está pendiente de activación.</p>
+                    <a data-join-fallback href="https://www.instagram.com/jesseyjoyesp/">Contactar por Instagram</a>
                 </div>
             </div>
         </section>
