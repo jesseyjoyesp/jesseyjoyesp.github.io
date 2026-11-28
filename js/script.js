@@ -67,21 +67,18 @@ function setupTimeline() {
     let paused = reducedMotion.matches;
     let visible = false;
     controls.hidden = false;
-    const years = document.querySelector('.timeline-years');
-    const yearButtons = [...years.querySelectorAll('[data-year]')];
-    years.hidden = false;
+    const year = document.getElementById('timeline-year');
     const behavior = () => reducedMotion.matches ? 'auto' : 'smooth';
     const starts = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
     const updateYear = () => {
         const positions = starts();
-        const active = positions.reduce((nearest, position, index) => Math.abs(position - viewport.scrollLeft) < Math.abs(positions[nearest] - viewport.scrollLeft) ? index : nearest, 0);
-        yearButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+        const active = positions.reduce((nearest, position, index) =>
+            Math.abs(position - viewport.scrollLeft) < Math.abs(positions[nearest] - viewport.scrollLeft) ? index : nearest, 0);
+        year.value = cards[active].dataset.albumYear;
     };
-    years.addEventListener('click', event => {
-        const index = yearButtons.indexOf(event.target.closest('button'));
-        if (index < 0) return;
+    year.addEventListener('change', () => {
         paused = true;
-        viewport.scrollTo({ left: starts()[index], behavior: behavior() });
+        viewport.scrollTo({ left: starts()[year.selectedIndex], behavior: behavior() });
     });
     viewport.addEventListener('scroll', updateYear, { passive: true });
     updateYear();
@@ -113,10 +110,54 @@ function setupTimeline() {
     observer.observe(viewport);
     setInterval(() => {
         if (!paused && visible && !document.hidden && !viewport.matches(':focus-within') &&
-            !(hoverDevice.matches && viewport.matches(':hover'))) move(1);
+            !(hoverDevice.matches && viewport.querySelector('a:hover')) && !year.matches(':focus')) move(1);
     }, 4200);
 }
 
+
+function setupConcertCalendar() {
+    const preview = document.querySelector('[data-next-concerts]');
+    const calendar = document.querySelector('.concert-calendar');
+    if (!preview && !calendar) return;
+
+    const now = new Date();
+    const datesByZone = new Map();
+    const isUpcoming = row => {
+        const zone = row.dataset.timezone;
+        if (!datesByZone.has(zone)) {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(now);
+            const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+            datesByZone.set(zone, [date.year, date.month, date.day].join('-'));
+        }
+        return row.querySelector('time').dateTime >= datesByZone.get(zone);
+    };
+
+    if (calendar) {
+        for (const year of calendar.querySelectorAll('.concert-year')) {
+            const rows = [...year.querySelectorAll('.concert')];
+            for (const row of rows) row.hidden = !isUpcoming(row);
+            year.hidden = rows.every(row => row.hidden);
+        }
+        calendar.querySelector('[data-no-concerts]').hidden = Boolean(calendar.querySelector('.concert:not([hidden])'));
+    }
+
+    if (preview) {
+        fetch('conciertos.html').then(async response => {
+            if (!response.ok) throw Error('Calendar unavailable');
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const rows = [...page.querySelectorAll('.concert-calendar .concert')];
+            if (!rows.length) throw Error('Calendar empty');
+            const upcoming = rows.filter(isUpcoming).slice(0, 3);
+            preview.replaceChildren(...upcoming);
+        }).catch(() => {
+            for (const row of preview.querySelectorAll('.concert')) row.hidden = !isUpcoming(row);
+        });
+    }
+}
+
+setupConcertCalendar();
 setupMobileMenu();
 setupJoinForm();
 setupTimeline();

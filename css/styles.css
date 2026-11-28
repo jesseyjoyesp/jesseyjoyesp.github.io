@@ -118,7 +118,8 @@ img { display: block; max-width: 100%; height: auto; }
 .section { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
 .section > p:not(.eyebrow) { max-width: 65ch; margin-top: .9rem; color: var(--muted); }
 .about, .experiences { background: var(--white); }
-.projects, .concerts { background: var(--rose); }
+.projects { background: var(--rose); }
+.concerts { background: #f3f0ea; }
 .cards, .projects-grid { display: grid; gap: clamp(1rem, 2.5vw, 2rem); margin-top: 1.75rem; }
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -128,9 +129,6 @@ img { display: block; max-width: 100%; height: auto; }
 .card p, .artist-content p { margin-top: .75rem; color: var(--muted); }
 .card a, .artist-content a { display: inline-block; margin-top: .9rem; font-weight: 650; }
 
-.experience-placeholder { margin-top: 1.5rem; padding: 1.75rem; border-left: 4px solid var(--accent); background: var(--paper); }
-.experience-placeholder span { color: var(--accent); }
-.experience-placeholder p { margin-top: .65rem; }
 
 .form-notice { font-size: .875rem; }
 
@@ -234,14 +232,12 @@ img { display: block; max-width: 100%; height: auto; }
 .discography { background: var(--deep); color: var(--paper); }
 .discography-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
 .discography-heading .eyebrow { color: #edbed1; }
-.timeline-controls:not([hidden]), .timeline-years:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem; }
-.timeline-controls button, .timeline-years button {
-    min-height: 44px; padding: .35rem .85rem; border: 1px solid #ebc7dc80; border-radius: 99rem;
+.timeline-controls:not([hidden]) { display: inline-flex; align-items: center; gap: .25rem; padding: .2rem; border-radius: 99rem; background: #ffffff16; }
+.timeline-controls button, .timeline-controls select {
+    min-height: 44px; padding: .35rem .7rem; border: 0; border-radius: 99rem;
     background: transparent; color: var(--paper); font: inherit; cursor: pointer;
 }
-.timeline-controls button:hover, .timeline-years button:hover { background: #ffffff20; }
-.timeline-years { margin-top: 1.15rem; padding: .85rem .25rem; border-block: 1px solid #ebc7dc55; }
-.timeline-years button[aria-pressed=true] { background: #f6ddeb; color: var(--ink); border-color: #f6ddeb; }
+.timeline-controls button:hover, .timeline-controls select:hover { background: #ffffff20; }
 .timeline-window { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; margin-top: 1.25rem; }
 .timeline-window::-webkit-scrollbar { display: none; }
 .release-timeline {
@@ -304,8 +300,6 @@ img { display: block; max-width: 100%; height: auto; }
     .photo--duo img, .photo--duo::after { height: clamp(20rem, 81vw, 27rem); }
     .section { padding-block: clamp(2.6rem, 9vw, 4rem); }
     .discography-heading { align-items: start; }
-    .timeline-years:not([hidden]) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .timeline-years button { flex: none; }
     .release-timeline li { justify-items: start; }
     .album-cover { width: min(100%, 15rem); }
     .join-contact .primary-button { width: 100%; }
@@ -326,3 +320,39 @@ img { display: block; max-width: 100%; height: auto; }
     .artist-hero { grid-template-columns: minmax(0, 1fr); }
     .artist-links a { min-height: 44px; }
 }
+
+.artist-content h3 a { text-decoration: none; }
+.artist-content h3 a:hover { color: var(--accent); }
+.menu-icon { display: grid; gap: 4px; width: 1.25rem; }
+.menu-icon span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
+.menu-toggle[aria-expanded=true] .menu-icon span:first-child { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded=true] .menu-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded=true] .menu-icon span:last-child { transform: translateY(-6px) rotate(-45deg); }
+.concert-list { display: grid; gap: .65rem; list-style: none; margin: 1.35rem 0 0; padding: 0; }
+.concert { display: grid; align-items: center; gap: .3rem 1rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--white); }
+.concert time { color: var(--accent); font-weight: 750; white-space: nowrap; }
+.concert h3 { font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+.concert p { margin-top: .2rem; color: var(--muted); }
+.concert a, .concert-more a { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font-weight: 650; }
+@media (min-width: 46rem) {
+    .concert { grid-template-columns: 7rem minmax(0, 1fr) auto; }
+}
+@media (max-width: 42rem) {
+    .menu-toggle:not([hidden]) { min-width: 44px; width: 44px; padding: 0; }
+}
+
+.footer .social-icons a { justify-content: center; width: 44px; padding: 0; }
+.footer .social-icons a:hover { background: #f0bac822; }
+
+.concert[hidden] { display: none; }
+.concert-more { margin-top: 1.2rem; }
+.concert-calendar h1 { font-size: clamp(2.3rem, 6vw, 4.75rem); margin-top: .75rem; }
+.concert-calendar h1 + p { margin-top: .75rem; }
+.concert-back { display: inline-flex; min-height: 44px; align-items: center; }
+.concert-year { margin-top: 2rem; }
+.concert-year h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+.concert-year .concert-list { margin-top: .75rem; }
+
+.timeline-controls button { min-width: 44px; font-size: 1.3rem; line-height: 1; }
+.timeline-controls select { font-weight: 750; font-variant-numeric: tabular-nums; }
+.timeline-controls option { background: var(--deep); color: var(--paper); }
