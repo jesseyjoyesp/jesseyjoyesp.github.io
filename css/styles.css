@@ -444,3 +444,92 @@ a {
         padding: 60px 6%;
     }
 }
+
+
+/* NUEVOS CAMINOS MUSICALES */
+
+.projects {
+    background: #F4EDE5;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.artist-card {
+    min-height: 460px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 35px;
+    color: #FFFFFF;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+.artist-card:hover {
+    transform: translateY(-5px);
+}
+
+.joy-card {
+    background: linear-gradient(
+        145deg, #B68D79, #4D3631
+    );
+}
+
+.jesse-card {
+    background: linear-gradient(
+        145deg, #843D4C, #201D1B
+    );
+}
+
+.artist-content {
+    position: relative;
+    z-index: 1;
+}
+
+.artist-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #F1D5C5;
+}
+
+.artist-card h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.artist-card p {
+    font-size: 15px;
+    max-width: 400px;
+    margin-bottom: 25px;
+    color: #F4EDE5;
+}
+
+.artist-card a,
+.artist-content > span:last-child {
+    font-size: 13px;
+    color: #F1D5C5;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 850px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-card {
+        min-height: 380px;
+        padding: 25px;
+    }
+}
+
