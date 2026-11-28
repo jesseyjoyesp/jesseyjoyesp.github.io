@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Jesse & Joy España. Un espacio para los fans del dúo mexicano en España. Noticias, conciertos y experiencias.">
+
+    <title>Jesse & Joy España | Comunidad de Fans</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header class="header">
+        <a href="#inicio" class="logo">
+            JESSE <span>&</span> JOY
+            <small>ESPAÑA · FAN COMMUNITY</small>
+        </a>
+
+        <nav class="navigation">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#noticias">Noticias</a>
+            <a href="#conciertos">Conciertos</a>
+            <a href="#experiencias">Experiencias</a>
+            <a href="#unete" class="nav-button">Únete al club</a>
+        </nav>
+    </header>
+
+
+    <!-- PORTADA -->
+    <main>
+
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">BIENVENIDOS A NUESTRA COMUNIDAD</p>
+
+                <h1>
+                    Una pasión que
+                    <span>nos une.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Un espacio creado por y para los fans de Jesse & Joy
+                    en España. Porque hay canciones que se convierten
+                    en parte de nuestra historia.
+                </p>
+
+                <a href="#unete" class="primary-button">
+                    Forma parte de la comunidad
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <span>JESSE & JOY</span>
+                <span>ESPAÑA</span>
+            </div>
+        </section>
+
+
+        <!-- SOBRE NOSOTROS -->
+        <section id="nosotros" class="section about">
+            <p class="eyebrow">QUIÉNES SOMOS</p>
+
+            <h2>Mucho más que música.</h2>
+
+            <p>
+                Somos una comunidad de fans de Jesse & Joy en España.
+                Un lugar donde compartir nuestra pasión por su música,
+                conocer a otros fans y crear recuerdos juntos.
+            </p>
+
+            <p>
+                Nos unen sus canciones, sus historias y todo lo que
+                su música significa para cada uno de nosotros.
+            </p>
+        </section>
+
+
+        <!-- NOTICIAS -->
+        <section id="noticias" class="section">
+            <p class="eyebrow">NO TE PIERDAS NADA</p>
+
+            <h2>Últimas novedades</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <span class="card-tag">NOVEDADES</span>
+                    <h3>Noticias de Jesse & Joy</h3>
+                    <p>
+                        Descubre las últimas noticias y novedades
+                        del dúo.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="card-tag">COMUNIDAD</span>
+                    <h3>La familia de fans</h3>
+                    <p>
+                        Conoce las actividades y novedades
+                        de nuestra comunidad.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="card-tag">ACTUALIDAD</span>
+                    <h3>Síguenos en Instagram</h3>
+                    <p>
+                        No te pierdas nuestras publicaciones
+                        y comunicaciones.
+                    </p>
+                    <a href="https://www.instagram.com/jesseyjoyesp/"
+                       target="_blank" rel="noopener noreferrer">
+                        Visitar Instagram →
+                    </a>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- CONCIERTOS -->
+        <section id="conciertos" class="section concerts">
+            <p class="eyebrow">MÚSICA EN DIRECTO</p>
+
+            <h2>Nos vemos en los conciertos.</h2>
+
+            <p>
+                Aquí compartiremos información sobre próximos
+                conciertos, fechas, ciudades y encuentros de fans
+                en España.
+            </p>
+        </section>
+
+
+        <!-- EXPERIENCIAS -->
+        <section id="experiencias" class="section experiences">
+            <p class="eyebrow">HISTORIAS QUE NOS UNEN</p>
+
+            <h2>Cada fan tiene una historia.</h2>
+
+            <p>
+                Hay canciones que nos acompañan, conciertos que
+                nunca olvidamos y momentos que queremos guardar
+                para siempre.
+            </p>
+
+            <p>
+                Este espacio está dedicado a las experiencias
+                de nuestra comunidad.
+            </p>
+
+            <div class="experience-placeholder">
+                <span>♥</span>
+                <h3>Tu historia también forma parte de esta familia.</h3>
+                <p>Próximamente compartiremos aquí vuestras experiencias.</p>
+            </div>
+        </section>
+
+
+        <!-- INSCRIPCIÓN -->
+        <section id="unete" class="section join">
+            <p class="eyebrow">FORMA PARTE DE NOSOTROS</p>
+
+            <h2>¡Queremos conocerte!</h2>
+
+            <p>
+                ¿Eres fan de Jesse & Joy?
+                Nos encantará conocerte y darte la bienvenida
+                a nuestra comunidad en España.
+            </p>
+
+            <form id="join-form">
+
+                <label for="name">Nombre</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Tu nombre" required>
+
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Tu correo electrónico" required>
+
+                <label for="city">Ciudad</label>
+                <input type="text" id="city" name="city"
+                       placeholder="¿Desde dónde nos sigues?" required>
+
+                <label for="story">Cuéntanos tu historia</label>
+                <textarea id="story" name="story"
+                          placeholder="¿Cómo conociste a Jesse & Joy?"></textarea>
+
+                <label class="privacy">
+                    <input type="checkbox" required>
+                    He leído y acepto la política de privacidad.
+                </label>
+
+                <button type="submit" class="primary-button">
+                    Enviar solicitud
+                </button>
+
+            </form>
+
+            <p class="form-notice">
+                Las solicitudes estarán sujetas a revisión
+                por parte del equipo del fan club.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <h2>JESSE & JOY ESPAÑA</h2>
+
+        <p>Una pasión que nos une.</p>
+
+        <a href="https://www.instagram.com/jesseyjoyesp/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram
+        </a>
+
+        <p class="copyright">
+            © 2026 Jesse & Joy España · Comunidad de fans independiente.
+        </p>
+
+        <p class="disclaimer">
+            Esta comunidad no representa oficialmente a los artistas
+            ni a su equipo de representación.
+        </p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
