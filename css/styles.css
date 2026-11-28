@@ -343,3 +343,6 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 42rem) {
     .menu-toggle:not([hidden]) { min-width: 44px; width: 44px; padding: 0; }
 }
+
+.footer .social-icons a { justify-content: center; width: 44px; padding: 0; }
+.footer .social-icons a:hover { background: #f0bac822; }
