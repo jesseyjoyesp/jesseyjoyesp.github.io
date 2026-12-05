@@ -118,34 +118,96 @@
         }
         @media (min-width: 52.01rem) {
             #inicio.hero {
-                align-items: center;
                 align-content: center;
-                grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
-                gap: clamp(1.25rem, 3vw, 3.5rem);
-                min-height: 0;
+                grid-template-columns: minmax(0, 1fr);
+                min-height: clamp(32rem, 43vw, 37rem);
                 padding-block: clamp(2.5rem, 5vw, 5rem);
             }
-            #inicio .hero-content { padding-bottom: 0; }
-            #inicio h1 { font-size: clamp(2.6rem, 5.5vw, 5.65rem); }
+            #inicio .hero-content { max-width: min(45%, 36rem); padding-bottom: 0; }
+            #inicio h1 { font-size: clamp(2.6rem, 5.3vw, 5.5rem); }
             #inicio .photo--duo {
-                position: relative;
-                width: min(100%, 768px);
+                position: absolute;
+                inset: 0 max(0px, calc((100% - 93rem) / 2)) 0 auto;
+                display: grid;
+                align-items: center;
+                width: min(68%, 768px);
                 margin: 0;
-                justify-self: center;
             }
             #inicio .photo--duo img {
                 position: static;
                 display: block;
                 width: 100%;
                 height: auto;
-                object-fit: contain;
+                mask-image: linear-gradient(90deg, transparent, #000 29% 92%, transparent),
+                            linear-gradient(0deg, transparent, #000 18% 89%, transparent);
+                mask-composite: intersect;
             }
-            #inicio .photo--duo::after {
-                background: linear-gradient(90deg, #160e22 0%, transparent 14% 94%, #160e22 100%),
-                            linear-gradient(0deg, #160e22 0%, transparent 12% 94%, #160e22 100%);
-                pointer-events: none;
-            }
+            #inicio .photo--duo::after { content: none; }
         }
+        .song-quiz {
+            background: radial-gradient(ellipse at 92% 10%, #f8d7e2, transparent 56%), #fbf1ed;
+            color: #28182e;
+        }
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+            align-items: start;
+            gap: clamp(1.5rem, 4vw, 4rem);
+            max-width: 74rem;
+            margin: 0 auto;
+        }
+        .quiz-intro h2 {
+            font-size: clamp(2.25rem, 5vw, 4.65rem);
+            line-height: 1;
+            letter-spacing: -.05em;
+            text-wrap: balance;
+        }
+        .quiz-intro p { margin-top: 1rem; max-width: 34ch; }
+        .quiz-card {
+            padding: clamp(1.15rem, 3vw, 2rem);
+            border: 1px solid #e8cdd8;
+            border-radius: 1.3rem;
+            background: #fffaf8;
+            min-width: 0;
+        }
+        .quiz-card [hidden] { display: none; }
+        .quiz-step { color: #833159; font-weight: 750; font-size: .86rem; }
+        .quiz-card h3 { margin: .45rem 0 1rem; font-size: clamp(1.3rem, 2.5vw, 1.9rem); }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+        .quiz-options button {
+            min-height: 3rem;
+            padding: .65rem .8rem;
+            border: 1px solid #e4c4d2;
+            border-radius: .65rem;
+            background: #fff;
+            color: #28182e;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .quiz-options button:hover, .quiz-options button[aria-pressed="true"] { background: #f7e6ee; }
+        .quiz-card button:focus-visible, .quiz-card a:focus-visible { outline: 2px solid #833159; outline-offset: 3px; }
+        .quiz-back {
+            min-height: 44px;
+            padding: .25rem 0;
+            border: 0;
+            background: transparent;
+            color: #833159;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .quiz-result-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+        .quiz-cover { width: clamp(5.5rem, 13vw, 8rem); aspect-ratio: 1; object-fit: cover; border-radius: .65rem; }
+        .quiz-result-top > div { flex: 1 1 12rem; }
+        .quiz-result-top h3 { margin-bottom: .35rem; }
+        .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+        .quiz-result iframe { display: block; width: 100%; margin-top: .75rem; border: 0; border-radius: .75rem; }
+        .quiz-result iframe[hidden] { display: none; }
+        .quiz-stream-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+        @media (max-width: 52rem) { .quiz-layout { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 28rem) { .quiz-options { grid-template-columns: minmax(0, 1fr); } }
     </style>
 </head>
 
@@ -217,6 +279,42 @@
                 <div>
                     <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
                     <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="tu-cancion" class="section song-quiz" aria-labelledby="quiz-title">
+            <div class="quiz-layout">
+                <div class="quiz-intro">
+                    <h2 id="quiz-title">¿Qué canción de Jesse &amp; Joy eres hoy?</h2>
+                    <p>Responde tres preguntas y descubre qué canción encaja con tu día.</p>
+                </div>
+                <div class="quiz-card">
+                    <noscript>Activa JavaScript para jugar.</noscript>
+                    <div class="quiz-question" hidden>
+                        <p class="quiz-step" data-quiz-step></p>
+                        <h3 id="quiz-question" tabindex="-1"></h3>
+                        <div class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+                        <button class="quiz-back" type="button" data-quiz-back hidden>Volver a la pregunta anterior</button>
+                    </div>
+                    <div class="quiz-result" hidden>
+                        <div class="quiz-result-top">
+                            <img class="quiz-cover" width="128" height="128" alt="">
+                            <div>
+                                <p class="quiz-step">Tu canción de hoy</p>
+                                <h3 id="quiz-song" tabindex="-1"></h3>
+                                <p data-quiz-detail></p>
+                            </div>
+                        </div>
+                        <div class="quiz-actions">
+                            <button class="primary-button" type="button" data-quiz-play aria-expanded="false" aria-controls="quiz-player">Escuchar muestra</button>
+                            <a class="secondary-button" data-quiz-lyrics target="_blank" rel="noopener">Ver la letra</a>
+                        </div>
+                        <iframe id="quiz-player" title="Reproductor de Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" hidden></iframe>
+                        <a class="quiz-stream-link" data-quiz-stream target="_blank" rel="noopener">Abrir en Spotify</a>
+                        <button class="quiz-back" type="button" data-quiz-restart>Volver a jugar</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -473,6 +571,148 @@
             window.addEventListener('resize', schedulePhoto);
             motion.addEventListener('change', schedulePhoto);
             schedulePhoto();
+        })();
+    </script>
+    <script>
+        (() => {
+            const section = document.querySelector('#tu-cancion');
+            const songs = {
+                adventure: {
+                    title: 'Espacio sideral',
+                    detail: 'Hoy te pide el cuerpo salir de la rutina y dejar que la imaginación vaya un poco más lejos.',
+                    art: 'https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81',
+                    track: '3OIoy3TNU7CL5PTaHOGmbR',
+                    lyrics: 'https://www.youtube.com/watch?v=sEnMJAGgYz8'
+                },
+                comfort: {
+                    title: 'Chocolate',
+                    detail: 'Hoy te sientan bien las cosas sencillas: una sobremesa larga, una risa y alguien con quien compartirlas.',
+                    art: 'https://i.scdn.co/image/ab67616d00001e02ce1d1ab5424e9bdad188290c',
+                    track: '6jFGOd8AWCpvJD4bv4AONY',
+                    lyrics: 'https://www.youtube.com/watch?v=XtL3ZCaVpQs'
+                },
+                change: {
+                    title: '¡Corre!',
+                    detail: 'Hoy necesitas hacerte sitio, cerrar una puerta y dar el siguiente paso a tu ritmo.',
+                    art: 'https://i.scdn.co/image/ab67616d00001e0207136d15893af10ea3b80c25',
+                    track: '5kIcrM3QVD4BQPFMszQnU1',
+                    lyrics: 'https://www.youtube.com/watch?v=P2hM9CLAMu4'
+                },
+                reflection: {
+                    title: 'Ecos de amor',
+                    detail: 'Hoy te acompaña la nostalgia. Hay recuerdos a los que apetece volver, aunque solo sea durante una canción.',
+                    art: 'https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59',
+                    track: '324Z1eQ3zkNGFsbECd0nT3',
+                    lyrics: 'https://www.youtube.com/watch?v=qCZNxmo6pxs'
+                }
+            };
+            const questions = [
+                ['¿Con qué ánimo te has despertado?', [
+                    ['Con ganas de hacer algo inesperado', 'adventure'],
+                    ['Con ganas de estar con mi gente', 'comfort'],
+                    ['Con ganas de pasar página', 'change'],
+                    ['Un poco nostálgico', 'reflection']
+                ]],
+                ['¿Qué plan elegirías esta tarde?', [
+                    ['Revisitar fotos y recuerdos', 'reflection'],
+                    ['Salir sin un destino fijo', 'adventure'],
+                    ['Dar un paseo para aclararme', 'change'],
+                    ['Una merienda con alguien querido', 'comfort']
+                ]],
+                ['¿Qué te gustaría sentir al terminar la canción?', [
+                    ['El valor de empezar de nuevo', 'change'],
+                    ['Que puedo dejar volar la imaginación', 'adventure'],
+                    ['Un abrazo en forma de canción', 'comfort'],
+                    ['Que alguien entiende lo que extraño', 'reflection']
+                ]]
+            ];
+            const questionPanel = section.querySelector('.quiz-question');
+            const result = section.querySelector('.quiz-result');
+            const questionHeading = section.querySelector('#quiz-question');
+            const stepLabel = section.querySelector('[data-quiz-step]');
+            const options = section.querySelector('.quiz-options');
+            const back = section.querySelector('[data-quiz-back]');
+            const cover = section.querySelector('.quiz-cover');
+            const title = section.querySelector('#quiz-song');
+            const detail = section.querySelector('[data-quiz-detail]');
+            const play = section.querySelector('[data-quiz-play]');
+            const player = section.querySelector('#quiz-player');
+            const lyrics = section.querySelector('[data-quiz-lyrics]');
+            const stream = section.querySelector('[data-quiz-stream]');
+            const restart = section.querySelector('[data-quiz-restart]');
+            let step = 0;
+            let answers = [];
+            let song;
+
+            function renderQuestion(moveFocus = true) {
+                const [question, choices] = questions[step];
+                questionPanel.hidden = false;
+                result.hidden = true;
+                stepLabel.textContent = 'Pregunta ' + (step + 1) + ' de ' + questions.length;
+                questionHeading.textContent = question;
+                back.hidden = step === 0;
+                options.replaceChildren(...choices.map(([label, mood]) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.textContent = label;
+                    button.setAttribute('aria-pressed', String(answers[step] === mood));
+                    button.addEventListener('click', () => {
+                        answers[step] = mood;
+                        step++;
+                        if (step === questions.length) showResult();
+                        else renderQuestion();
+                    });
+                    return button;
+                }));
+                if (moveFocus) questionHeading.focus();
+            }
+
+            function showResult() {
+                const scores = new Map();
+                for (const mood of answers) scores.set(mood, (scores.get(mood) || 0) + 1);
+                const winner = answers.reduce((best, mood) => scores.get(mood) >= scores.get(best) ? mood : best);
+                song = songs[winner];
+                cover.src = song.art;
+                cover.alt = 'Portada asociada a ' + song.title;
+                title.textContent = song.title;
+                detail.textContent = song.detail;
+                lyrics.href = song.lyrics;
+                stream.href = 'https://open.spotify.com/track/' + song.track;
+                questionPanel.hidden = true;
+                result.hidden = false;
+                title.focus();
+            }
+
+            function closePlayer() {
+                player.hidden = true;
+                player.removeAttribute('src');
+                play.setAttribute('aria-expanded', 'false');
+            }
+
+            back.addEventListener('click', () => {
+                step--;
+                renderQuestion();
+            });
+            play.addEventListener('click', () => {
+                if (!player.hidden) {
+                    closePlayer();
+                    play.textContent = 'Escuchar muestra';
+                    return;
+                }
+                player.title = 'Reproductor de Spotify: ' + song.title;
+                player.src = 'https://open.spotify.com/embed/track/' + song.track;
+                player.hidden = false;
+                play.textContent = 'Ocultar reproductor';
+                play.setAttribute('aria-expanded', 'true');
+            });
+            restart.addEventListener('click', () => {
+                closePlayer();
+                play.textContent = 'Escuchar muestra';
+                answers = [];
+                step = 0;
+                renderQuestion();
+            });
+            renderQuestion(false);
         })();
     </script>
 </body>
