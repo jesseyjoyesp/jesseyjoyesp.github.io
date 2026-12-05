@@ -1,0 +1,30 @@
+/* Keep the same compact header across tablet and mobile widths. */
+@media (min-width: 42.001rem) and (max-width: 60rem) {
+    .header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .65rem 1rem;
+        padding-block: .75rem;
+    }
+    .header .navigation { grid-column: 1 / -1; gap: .15rem .75rem; }
+    .menu-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--ink);
+        background: var(--white);
+        cursor: pointer;
+    }
+    .menu-toggle[aria-expanded=false]:not([hidden]) + .navigation { display: none; }
+    .menu-toggle[aria-expanded=true] + .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .header .navigation .nav-button { justify-self: start; }
+}

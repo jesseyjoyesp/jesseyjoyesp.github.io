@@ -10,6 +10,7 @@
 
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="navegacion.css">
     <style>
         #conciertos {
             --concert-ink: #171319;
@@ -261,7 +262,10 @@
             .weekly-inner img { grid-row: 1; width: min(45%, 9rem); }
         }
         @media (max-width: 27rem) {
-            #inicio .hero-buttons { gap: .55rem 1rem; }
+            #inicio.hero { padding-top: clamp(11rem, 50vw, 14rem); }
+            #inicio h1 { font-size: clamp(1.95rem, 8.6vw, 2.4rem); text-wrap: balance; }
+            #inicio .hero-description { margin-top: .75rem; }
+            #inicio .hero-buttons { gap: .4rem 1rem; margin-top: .8rem; }
             #conciertos .concert { grid-template-columns: minmax(0, 1fr); }
             #conciertos .concert a { grid-column: 1; }
         }
@@ -293,7 +297,7 @@
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
-        <a href="#inicio" class="logo"><img src="images/logo.svg" alt="Un Besito Más España" width="520" height="160"></a>
+        <a href="#inicio" class="logo"><img src="logo-club.svg" alt="Un Besito Más España" width="520" height="160"></a>
 
         <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menú principal" hidden><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav id="site-navigation" class="navigation" aria-label="Navegación principal">

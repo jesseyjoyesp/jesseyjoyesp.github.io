@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-labelledby="name">
+  <title id="name">Un Besito Más España</title>
+  <path fill="#9B2B5A" d="M70 142C61 136 10 102 10 61c0-24 17-41 38-41 11 0 20 5 26 14 7-9 16-14 27-14 21 0 37 17 37 39 0 40-51 77-62 84a5 5 0 0 1-6-1Z"/>
+  <path fill="#FFF4F8" d="M82 49c0-3 2-5 5-5 2 0 3 1 4 3 5 8 12 11 19 13a5 5 0 0 1-2 10c-6-1-11-4-16-7v33c0 9-8 16-18 16-8 0-14-4-14-10 0-8 8-14 17-14l5 1Z"/>
+  <text x="160" y="80" textLength="346" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" fill="#28172A">Un Besito Más</text>
+  <text x="162" y="125" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="4" fill="#9B2B5A">ESPAÑA</text>
+</svg>
