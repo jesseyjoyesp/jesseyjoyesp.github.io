@@ -110,12 +110,27 @@
                     linear-gradient(0deg, #171319, #17131900 50%);
             }
         }
-        @media (max-width: 40rem) {
-            .calendar-hero { min-height: 18rem; padding-block: 1.6rem 1.1rem; }
-            .calendar-hero-photo { object-position: 69% 45%; }
-            .calendar-hero::after {
-                background: linear-gradient(0deg, #171319 0%, #171319ed 33%, #171319b3 70%, #1713191a);
+        @media (width < 48rem) {
+            .calendar-hero {
+                min-height: 0;
+                padding: 0 0 1.25rem;
+                background: var(--calendar-night);
             }
+            .calendar-hero-photo {
+                position: relative;
+                inset: auto;
+                z-index: 0;
+                height: auto;
+                aspect-ratio: 16 / 10;
+                max-height: 21rem;
+                object-position: center 45%;
+                mask-image: linear-gradient(#000 84%, transparent);
+            }
+            .calendar-hero::after { content: none; }
+            .calendar-hero-inner {
+                padding-inline: var(--calendar-gutter);
+            }
+            .calendar-hero .concert-back { font-size: .875rem; }
             .calendar-hero .photo-credit { margin-top: .6rem; }
         }
         .calendar-filter-bar { margin-bottom: 1.5rem; }
