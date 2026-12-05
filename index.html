@@ -350,7 +350,7 @@
             <div class="quiz-layout">
                 <div class="quiz-intro">
                     <h2 id="quiz-title">¿Qué canción de Jesse &amp; Joy eres hoy?</h2>
-                    <p>Responde tres preguntas y descubre cuál de las 94 pistas de sus siete álbumes de estudio encaja con tu día.</p>
+                    <p>Responde tres preguntas y descubre cuál de las 64 canciones elegidas de sus siete álbumes de estudio encaja con tu día.</p>
                 </div>
                 <div class="quiz-card">
                     <noscript>Activa JavaScript para jugar.</noscript>
@@ -717,7 +717,7 @@
                     ["330402288","a","Electricidad"],
                     ["330402320","p","Adiós"],
                     ["330402424","c","Chocolate","comfort"],
-                    ["330402460","r","Si te vas"],
+                    ["330402460","p","Si te vas"],
                     ["330402569","a","Nuevo día"],
                     ["330402589","c","Nada es mejor"],
                     ["330402662","r","Una y otra vez"],
@@ -815,7 +815,26 @@
                 change: 'Una canción para tomar aire, soltar lo que pesa y seguir adelante.',
                 reflection: 'Una canción para acompañar los recuerdos y lo que te queda por decir.'
             };
-            const choicesByMood = new Map(Object.values(moodKeys).map(mood => [mood, []]));
+            // Las letras corresponden a aventura, cariño, pasar página y recuerdos.
+            const answerCodes = { adventure: 'a', comfort: 'c', change: 'p', reflection: 'r' };
+            const songsByCombination = {
+                aaa: 'adventure', aac: '483049778', aap: '330402288', aar: '1619359504',
+                aca: '1056389309', apa: '1510347685', ara: '1510347681', caa: '1814188679',
+                cpa: '1510347686', cra: '1056389319', paa: '483049565', pca: '1619360015',
+                pra: '167779541', raa: '330402569', rca: '1619359987', rpa: '167779703',
+                acc: '167779548', apc: '1619360175', arc: '167779685', cac: '483049770',
+                cca: '330402795', ccc: 'comfort', ccp: '1510347693', ccr: '1056390002',
+                cpc: '1510347689', crc: '1814188930', pac: '1814188689', pcc: '1510347687',
+                prc: '1619359709', rac: '167779504', rcc: '1056389320', rpc: '330402589',
+                acp: '1814189022', app: '330402320', arp: '330402460', cap: '1056389304',
+                cpp: '483049566', crp: '1056389311', pap: '483049777', pcp: '1619359815',
+                ppa: '1814188677', ppc: '1510348033', ppp: 'change', ppr: '167779673',
+                prp: '1814188938', rap: '483049775', rcp: '483049771', rpp: '1619359692',
+                acr: '483049773', apr: '330402751', arr: '167779692', car: '330403105',
+                cpr: '1510347683', crr: '1510347684', par: '1619359997', pcr: '1056389315',
+                prr: '1056389999', rar: '1619359999', rcr: '1056389998', rpr: '1814188921',
+                rra: '1814188688', rrc: '167779762', rrp: '1814188682', rrr: 'reflection',
+            };
             for (const [album, albumId, art, tracks] of albums) {
                 for (const [trackId, moodCode, title, legacyKey] of tracks) {
                     const mood = moodKeys[moodCode];
@@ -831,7 +850,6 @@
                         provider: 'Apple Music',
                         ...songs[legacyKey]
                     };
-                    choicesByMood.get(mood).push(key);
                 }
             }
             const questions = [
@@ -883,7 +901,6 @@
             const resultLabel = result.querySelector('.quiz-step');
             let song;
             let songKey;
-            const previousByMood = new Map();
 
             function renderQuestion(moveFocus = true) {
                 const [question, choices] = questions[step];
@@ -909,14 +926,8 @@
             }
 
             function showResult() {
-                const scores = new Map();
-                for (const mood of answers) scores.set(mood, (scores.get(mood) || 0) + 1);
-                const winner = answers.reduce((best, mood) => scores.get(mood) >= scores.get(best) ? mood : best);
-
-                const choices = choicesByMood.get(winner).filter(key => key !== previousByMood.get(winner));
-                const trackKey = choices[Math.floor(Math.random() * choices.length)];
-                previousByMood.set(winner, trackKey);
-                showSong(trackKey);
+                const combination = answers.map(answer => answerCodes[answer]).join('');
+                showSong(songsByCombination[combination]);
             }
 
             function showSong(key, shared = false) {
