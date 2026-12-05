@@ -116,6 +116,36 @@
                 opacity: var(--concert-photo-visibility, 1);
             }
         }
+        @media (min-width: 52.01rem) {
+            #inicio.hero {
+                align-items: center;
+                align-content: center;
+                grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+                gap: clamp(1.25rem, 3vw, 3.5rem);
+                min-height: 0;
+                padding-block: clamp(2.5rem, 5vw, 5rem);
+            }
+            #inicio .hero-content { padding-bottom: 0; }
+            #inicio h1 { font-size: clamp(2.6rem, 5.5vw, 5.65rem); }
+            #inicio .photo--duo {
+                position: relative;
+                width: min(100%, 768px);
+                margin: 0;
+                justify-self: center;
+            }
+            #inicio .photo--duo img {
+                position: static;
+                display: block;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+            #inicio .photo--duo::after {
+                background: linear-gradient(90deg, #160e22 0%, transparent 14% 94%, #160e22 100%),
+                            linear-gradient(0deg, #160e22 0%, transparent 12% 94%, #160e22 100%);
+                pointer-events: none;
+            }
+        }
     </style>
 </head>
 
@@ -145,7 +175,7 @@
             <div class="hero-content">
 
                 <p class="eyebrow">
-                    CLUB DE FANS OFICIAL DE JESSE &amp; JOY EN ESPAÑA
+                    UN BESITO MÁS ESPAÑA
                 </p>
 
                 <h1>
@@ -154,7 +184,7 @@
                 </h1>
 
                 <p class="hero-description">
-                    Somos Un Besito Más España. Compartimos canciones,
+                    Somos el club de fans oficial de Jesse &amp; Joy en España. Compartimos canciones,
                     conciertos y experiencias con fans de toda España.
                 </p>
 
