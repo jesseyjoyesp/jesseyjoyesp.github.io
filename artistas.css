@@ -40,6 +40,7 @@
 .project-page .artist-hero :is(.eyebrow, .artist-links a) { color: var(--project-accent); }
 .project-page .artist-hero .intro { color: var(--project-ink); }
 .project-page .artist-links a { border-color: var(--project-line); }
+.project-page--supernovas .artist-links a { background: #101210c9; }
 .project-page .artist-links a:hover { background: var(--project-card); }
 .project-page .artist-hero img {
     position: absolute;
@@ -56,7 +57,9 @@
 .project-page .artist-hero--joy img { object-position: 58% 30%; }
 .project-page .artist-hero--jesse img { object-position: 53% 32%; }
 .project-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-block: .5rem 1rem;
     padding: .8rem 1.15rem;
     border-radius: .55rem;
@@ -121,6 +124,7 @@
         margin-top: -1.5rem;
     }
     .project-page .artist-hero h1 { text-wrap: wrap; }
+    .project-page .artist-links { gap: .45rem .65rem; }
     .project-page .artist-hero img {
         position: relative;
         grid-row: 1;

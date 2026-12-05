@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Consulta las próximas fechas de Jesse &amp; Joy, Joy Huerta y Jesse and the Supernovas. Filtra por país y artista y encuentra las entradas.">
+    <meta name="description" content="Consulta las fechas, ciudades y entradas de El Amor de México, la gira de Joy Huerta, y los conciertos de Jesse and the Supernovas. Filtra por país y artista.">
 
-    <title>Conciertos de Jesse &amp; Joy y Joy Huerta | Un Besito Más España</title>
+    <title>Conciertos de Joy Huerta y Jesse and the Supernovas | Fechas</title>
 
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
@@ -48,7 +48,8 @@
             width: min(100%, 74rem);
             margin-inline: auto;
         }
-        .calendar-hero .concert-back { color: #ffd3ad; }
+        .calendar-hero a { color: #ffd3ad; }
+        .calendar-hero h1 + p { max-width: 39ch; margin-top: .75rem; }
         .calendar-hero h1 {
             color: inherit;
             font-size: clamp(3rem, 9.5vw, 7rem);
@@ -114,7 +115,8 @@
         }
         .calendar-filter-bar { margin-bottom: 1.5rem; }
         .calendar-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; }
-        .calendar-filters label { flex: 1 1 13rem; display: grid; gap: .25rem; font-weight: 650; }
+        .calendar-filters label { flex: 1 1 13rem; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .25rem; font-weight: 650; }
+        .calendar-filters select { width: 100%; }
         .calendar-filters select, .calendar-filters button {
             height: 2.85rem;
             padding: 0 .7rem;
@@ -125,6 +127,9 @@
             font: inherit;
         }
         .calendar-filters button { color: #171319; background: #ffd3ad; cursor: pointer; }
+        @media (max-width: 32rem) {
+            .calendar-filters label { flex-basis: 100%; }
+        }
         .calendar-filter-count { margin-top: .65rem; color: #ead9cf; }
         .calendar-source { color: #ead9cf; }
     </style>
@@ -133,8 +138,8 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Un Besito Más España">
     <meta property="og:url" content="https://jesseyjoyesp.github.io/conciertos.html">
-    <meta property="og:title" content="Conciertos de Jesse &amp; Joy y Joy Huerta | Un Besito Más España">
-    <meta property="og:description" content="Consulta las próximas fechas de Jesse &amp; Joy, Joy Huerta y Jesse and the Supernovas. Filtra por país y artista y encuentra las entradas.">
+    <meta property="og:title" content="Agenda de Joy Huerta y Jesse and the Supernovas">
+    <meta property="og:description" content="Próximas fechas de El Amor de México, la gira de Joy Huerta, y conciertos de Jesse and the Supernovas.">
     <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-agenda.jpg">
     <meta property="og:image:alt" content="Agenda de conciertos · Un Besito Más España">
     <meta name="twitter:card" content="summary_large_image">
@@ -165,7 +170,7 @@
             <div class="calendar-hero-inner">
                 <a class="concert-back" href="index.html#conciertos">Volver a los próximos conciertos</a>
                 <h1 id="calendar-title">Conciertos</h1>
-                <p>Próximas fechas de Joy Huerta y Jesse and the Supernovas.</p>
+                <p>Fechas, recintos y entradas para la gira <cite>El Amor de México</cite> de <a href="joy.html">Joy Huerta</a> y los conciertos de <a href="jesse.html">Jesse and the Supernovas</a>.</p>
                 <p class="photo-credit">Festival de Viña del Mar · 2026</p>
             </div>
         </header>

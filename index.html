@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Un Besito Más España, club de fans oficial de Jesse &amp; Joy en España. Música, conciertos y comunidad.">
+    <meta name="description" content="Un Besito Más España es el club de fans oficial de Jesse &amp; Joy en España. Consulta la agenda de conciertos, explora su discografía y únete a la comunidad.">
 
-    <title>Jesse & Joy España | Comunidad de Fans</title>
+    <title>Jesse &amp; Joy España | Club de fans Un Besito Más</title>
 
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
@@ -260,6 +260,11 @@
             .weekly-inner { grid-template-columns: minmax(0, 1fr); }
             .weekly-inner img { grid-row: 1; width: min(45%, 9rem); }
         }
+        @media (max-width: 27rem) {
+            #inicio .hero-buttons { gap: .55rem 1rem; }
+            #conciertos .concert { grid-template-columns: minmax(0, 1fr); }
+            #conciertos .concert a { grid-column: 1; }
+        }
     </style>
     <link rel="canonical" href="https://jesseyjoyesp.github.io/">
     <meta property="og:type" content="website">
@@ -267,10 +272,20 @@
     <meta property="og:site_name" content="Un Besito Más España">
     <meta property="og:url" content="https://jesseyjoyesp.github.io/">
     <meta property="og:title" content="Un Besito Más España | Club de fans de Jesse &amp; Joy">
-    <meta property="og:description" content="Participa en dinámicas, recibe noticias en exclusiva y conoce a otros fans de Jesse &amp; Joy.">
+    <meta property="og:description" content="Consulta la agenda de conciertos, explora la discografía y conoce a otros fans de Jesse &amp; Joy en España.">
     <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-club.jpg">
     <meta property="og:image:alt" content="Un Besito Más España · Club de fans de Jesse &amp; Joy">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Un Besito Más España",
+      "alternateName": "Jesse & Joy España",
+      "url": "https://jesseyjoyesp.github.io/",
+      "inLanguage": "es"
+    }
+    </script>
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
 </head>
 
@@ -336,7 +351,7 @@
             <div class="community-intro">
                 <div>
                     <p class="eyebrow">El club</p>
-                    <h2>Un lugar para cantar juntos</h2>
+                    <h2>Club de fans de Jesse &amp; Joy en España</h2>
                 </div>
                 <div>
                     <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
@@ -414,7 +429,7 @@
             <div class="concert-home-content">
             <p class="eyebrow">Música en directo</p>
             <h2 id="concerts-title">Próximos conciertos</h2>
-            <p>Consulta quién actúa en cada fecha y dónde encontrar las entradas.</p>
+            <p>Consulta quién actúa en cada fecha y dónde encontrar entradas. La agenda incluye la gira <cite>El Amor de México</cite> de Joy Huerta y los conciertos de Jesse and the Supernovas.</p>
             <ol class="concert-list" data-next-concerts>
                 <li class="concert" data-timezone="America/Mexico_City">
                     <time datetime="2026-12-06">6 dic 2026</time>
@@ -441,7 +456,7 @@
                     <a href="https://www.superboletos.com/landing-evento/Ezm7zY2HZxRJCKf1GGTJhw">Ver entradas<span class="visually-hidden"> · Monterrey, México, 11 dic 2026</span></a>
                 </li>
             </ol>
-            <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver todas las fechas</a></p>
+            <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver la agenda completa de conciertos</a></p>
             </div>
             <p class="concert-credit">Foto: <a href="https://movistararena.co/en/gallery/jesse-joy-gallery/">Movistar Arena Bogotá · 2025</a></p>
         </section>
@@ -639,6 +654,7 @@
             const photo = frame.querySelector('.concert-background img');
             const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
             let scheduled = false;
+            let nearViewport = !('IntersectionObserver' in window);
 
             function updatePhoto() {
                 scheduled = false;
@@ -652,7 +668,7 @@
             }
 
             function schedulePhoto() {
-                if (!motion.matches || scheduled) return;
+                if (!motion.matches || !nearViewport || scheduled) return;
                 scheduled = true;
                 window.requestAnimationFrame(updatePhoto);
             }
@@ -660,6 +676,12 @@
             window.addEventListener('scroll', schedulePhoto, { passive: true });
             window.addEventListener('resize', schedulePhoto);
             motion.addEventListener('change', schedulePhoto);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => {
+                    nearViewport = entry.isIntersecting;
+                    schedulePhoto();
+                }, { rootMargin: '100px 0px' }).observe(frame);
+            }
             schedulePhoto();
         })();
     </script>
