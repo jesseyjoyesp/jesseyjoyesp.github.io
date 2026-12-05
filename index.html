@@ -239,39 +239,12 @@
         .quiz-share-status { margin-top: .5rem; color: #74314e; }
         .quiz-share-status:empty { display: none; }
         .quiz-share-url { width: 100%; padding: .5rem; margin-top: .35rem; font: inherit; }
-        .club-live { background: #fffaf6; color: #28182e; }
-        .club-live h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.02; }
-        .club-live .club-heading { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: end; justify-content: space-between; }
-        .club-live .club-heading p { max-width: 46ch; margin-top: .65rem; }
-        .club-moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 1.5rem 0 0; }
-        .club-moment {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: start;
-            gap: .4rem;
-            padding: clamp(1rem, 2vw, 1.5rem);
-            border: 1px solid #e8cdd8;
-            border-radius: .9rem;
-            background: linear-gradient(145deg, #f8e3ed, #fff8f4);
-        }
-        .club-moment:nth-child(2) { background: linear-gradient(145deg, #f4e3d8, #fff8f4); }
-        .club-moment h3 { font-size: clamp(1.25rem, 3vw, 1.8rem); }
-        .club-moment time { color: #783857; font-size: .85rem; font-weight: 750; }
-        .club-moment > div { width: 100%; }
-        .club-moment iframe { width: 100%; min-height: 24rem; border: 0; border-radius: .6rem; background: #fff; }
-        .club-moment .club-original { font-size: .84rem; }
-        .club-moment > button { margin-top: .35rem; }
-        .club-live .secondary-button { color: #833159; }
         #conciertos .concert time { font-size: clamp(1rem, 1.6vw, 1.17rem); }
         #conciertos .concert h3 { font-size: clamp(1.2rem, 2vw, 1.52rem); }
         @media (min-width: 52.01rem) {
             #inicio.hero { min-height: clamp(29.5rem, 39vw, 34rem); padding-block: clamp(2.25rem, 4vw, 3.75rem); }
             #inicio .hero-content { max-width: min(52%, 39rem); }
             #inicio h1 { font-size: clamp(2.6rem, 4.7vw, 5.05rem); text-wrap: balance; }
-        }
-        @media (max-width: 48rem) {
-            .club-moments { grid-template-columns: minmax(0, 1fr); }
         }
     </style>
 </head>
@@ -343,7 +316,6 @@
                 <div>
                     <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
                     <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
-                    <p><a class="secondary-button" href="#club-en-directo">Ver recuerdos del club</a></p>
                 </div>
             </div>
         </section>
@@ -557,39 +529,6 @@
             </div>
         </section>
 
-
-        <section id="club-en-directo" class="section club-live" aria-labelledby="club-live-title">
-            <div class="club-heading">
-                <div>
-                    <h2 id="club-live-title">El club en directo</h2>
-                    <p>Recuerdos y actuaciones compartidos por Un Besito Más España.</p>
-                </div>
-                <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Ver el Instagram del club</a>
-            </div>
-            <div class="club-moments">
-                <article class="club-moment">
-                    <time datetime="2026-08-31">Madrid · 2026</time>
-                    <h3>Un recuerdo desde Sol</h3>
-                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-madrid" data-club-embed="https://www.instagram.com/p/DctGaRVIH2P/embed/">Ver foto</button>
-                    <div id="club-madrid" hidden></div>
-                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/p/DctGaRVIH2P/">Publicación original</a>
-                </article>
-                <article class="club-moment">
-                    <time datetime="2026-09-30">Septiembre de 2026</time>
-                    <h3>Joy con mariachis</h3>
-                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-joy" data-club-embed="https://www.instagram.com/p/Dd7G7CSoUoA/embed/">Ver vídeo</button>
-                    <div id="club-joy" hidden></div>
-                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/reel/Dd7G7CSoUoA/">Publicación original</a>
-                </article>
-                <article class="club-moment">
-                    <time datetime="2026-12-01">Diciembre de 2026</time>
-                    <h3>Navidad con los Supernovas</h3>
-                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-jesse" data-club-embed="https://www.instagram.com/p/DganXH1IE03/embed/">Ver vídeo</button>
-                    <div id="club-jesse" hidden></div>
-                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/reel/DganXH1IE03/">Publicación original</a>
-                </article>
-            </div>
-        </section>
 
         <section id="unete" class="section join" aria-labelledby="join-title">
             <div class="join-panel">
@@ -907,26 +846,6 @@
             }
             highlightCities();
             new MutationObserver(highlightCities).observe(list, { childList: true });
-
-            for (const button of document.querySelectorAll('[data-club-embed]')) {
-                const panel = document.getElementById(button.getAttribute('aria-controls'));
-                const label = button.textContent;
-                button.addEventListener('click', () => {
-                    const open = panel.hidden;
-                    panel.hidden = !open;
-                    button.setAttribute('aria-expanded', String(open));
-                    button.textContent = open ? 'Cerrar publicación' : label;
-                    if (!open) {
-                        panel.replaceChildren();
-                        return;
-                    }
-                    const frame = document.createElement('iframe');
-                    frame.title = button.closest('article').querySelector('h3').textContent + ' en Instagram';
-                    frame.src = button.dataset.clubEmbed;
-                    frame.loading = 'lazy';
-                    panel.replaceChildren(frame);
-                });
-            }
         })();
     </script>
 </body>
