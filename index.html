@@ -212,6 +212,67 @@
         .quiz-stream-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
         @media (max-width: 52rem) { .quiz-layout { grid-template-columns: minmax(0, 1fr); } }
         @media (max-width: 28rem) { .quiz-options { grid-template-columns: minmax(0, 1fr); } }
+        main > .section:not(.concerts) {
+            --gutter: max(clamp(1.25rem, 5vw, 4.5rem), calc((100% - 74rem) / 2));
+            padding-block: clamp(2.75rem, 5.5vw, 5rem);
+        }
+        #nosotros { background: #fffaf6; }
+        #discografia { background: #fcf1ec; color: #28182e; }
+        #discografia .eyebrow, #discografia .album-info time { color: #833159; }
+        #discografia .album-info { color: #28182e; }
+        #discografia .album-info .secondary-button { color: #833159; }
+        #discografia .timeline-controls button, #discografia .timeline-controls select {
+            background: #fffaf6;
+            color: #28182e;
+            border-color: #b3809b;
+        }
+        #discografia .timeline-window { scrollbar-color: #a55078 #f3dbe4; }
+        #proyectos { background: #f7e6ed; }
+        #proyectos .artist-card img { aspect-ratio: 5 / 2.8; }
+        .quiz-result-top {
+            padding: clamp(.85rem, 2vw, 1.15rem);
+            border-radius: .9rem;
+            background: #f7e7ee;
+        }
+        .quiz-result-top .quiz-cover { width: clamp(7rem, 16vw, 11rem); }
+        .quiz-result-top h3 { font-size: clamp(1.65rem, 3.2vw, 2.6rem); }
+        .quiz-share-status { margin-top: .5rem; color: #74314e; }
+        .quiz-share-status:empty { display: none; }
+        .quiz-share-url { width: 100%; padding: .5rem; margin-top: .35rem; font: inherit; }
+        .club-live { background: #fffaf6; color: #28182e; }
+        .club-live h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.02; }
+        .club-live .club-heading { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: end; justify-content: space-between; }
+        .club-live .club-heading p { max-width: 46ch; margin-top: .65rem; }
+        .club-moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 1.5rem 0 0; }
+        .club-moment {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: .4rem;
+            padding: clamp(1rem, 2vw, 1.5rem);
+            border: 1px solid #e8cdd8;
+            border-radius: .9rem;
+            background: linear-gradient(145deg, #f8e3ed, #fff8f4);
+        }
+        .club-moment:nth-child(2) { background: linear-gradient(145deg, #f4e3d8, #fff8f4); }
+        .club-moment h3 { font-size: clamp(1.25rem, 3vw, 1.8rem); }
+        .club-moment time { color: #783857; font-size: .85rem; font-weight: 750; }
+        .club-moment > div { width: 100%; }
+        .club-moment iframe { width: 100%; min-height: 24rem; border: 0; border-radius: .6rem; background: #fff; }
+        .club-moment .club-original { font-size: .84rem; }
+        .club-moment > button { margin-top: .35rem; }
+        .club-live .secondary-button { color: #833159; }
+        #conciertos .concert time { font-size: clamp(1rem, 1.6vw, 1.17rem); }
+        #conciertos .concert h3 { font-size: clamp(1.2rem, 2vw, 1.52rem); }
+        @media (min-width: 52.01rem) {
+            #inicio.hero { min-height: clamp(29.5rem, 39vw, 34rem); padding-block: clamp(2.25rem, 4vw, 3.75rem); }
+            #inicio .hero-content { max-width: min(52%, 39rem); }
+            #inicio h1 { font-size: clamp(2.6rem, 4.7vw, 5.05rem); text-wrap: balance; }
+        }
+        @media (max-width: 48rem) {
+            .club-moments { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
 </head>
 
@@ -225,9 +286,10 @@
         <nav id="site-navigation" class="navigation" aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
+            <a href="#tu-cancion">Tu canción</a>
+            <a href="#conciertos">Conciertos</a>
             <a href="#discografia">Discografía</a>
             <a href="#proyectos">Nuevos caminos</a>
-            <a href="#conciertos">Conciertos</a>
             <a href="#unete" class="nav-button">Únete al club</a>
         </nav>
     </header>
@@ -256,11 +318,11 @@
 
                 <div class="hero-buttons">
                     <a href="#unete" class="primary-button">
-                        Únete a nuestra comunidad
+                        Únete al club
                     </a>
 
-                    <a href="#nosotros" class="secondary-button">
-                        Conócenos
+                    <a href="#conciertos" class="secondary-button">
+                        Ver conciertos
                     </a>
                 </div>
 
@@ -272,8 +334,6 @@
 
         </section>
 
-
-        <!-- SOBRE NOSOTROS -->
         <section id="nosotros" class="section about">
             <div class="community-intro">
                 <div>
@@ -283,10 +343,10 @@
                 <div>
                     <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
                     <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
+                    <p><a class="secondary-button" href="#club-en-directo">Ver recuerdos del club</a></p>
                 </div>
             </div>
         </section>
-
 
         <section id="tu-cancion" class="section song-quiz" aria-labelledby="quiz-title">
             <div class="quiz-layout">
@@ -313,8 +373,11 @@
                         </div>
                         <div class="quiz-actions">
                             <button class="primary-button" type="button" data-quiz-play aria-expanded="false" aria-controls="quiz-player">Escuchar muestra</button>
+                            <button class="secondary-button quiz-lyrics-button" type="button" data-quiz-share>Compartir mi canción</button>
                             <button class="secondary-button quiz-lyrics-button" type="button" data-quiz-lyrics aria-expanded="false" aria-controls="quiz-lyrics-panel">Ver la letra</button>
                         </div>
+                        <p class="quiz-share-status" data-quiz-share-status role="status"></p>
+                        <input class="quiz-share-url" data-quiz-share-url type="url" aria-label="Enlace al resultado" readonly hidden>
                         <iframe id="quiz-player" title="Reproductor de Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" hidden></iframe>
                         <div id="quiz-lyrics-panel" class="quiz-lyrics-panel" hidden>
                             <p>Sigue la letra en pantalla. El vídeo se abre sin sonido.</p>
@@ -327,35 +390,6 @@
             </div>
         </section>
 
-
-<section id="proyectos" class="section projects">
-            <h2>Nuevos caminos</h2>
-            <p>De Broadway al estudio, descubre los proyectos de Jesse y Joy más allá del dúo.</p>
-            <div class="projects-grid">
-                <article class="artist-card">
-                    <figure class="photo photo--joy">
-                        <a href="joy.html" aria-label="Proyectos de Joy Huerta"><img src="images/joy-huerta.webp" alt="Joy Huerta" width="1800" height="1200" loading="lazy" decoding="async"></a>
-                    </figure>
-                    <div class="artist-content">
-                        <h3><a href="joy.html">Joy Huerta</a></h3>
-                        <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
-                        <a href="joy.html" aria-label="Ver proyectos de Joy">Ver proyectos</a>
-                    </div>
-                </article>
-                <article class="artist-card">
-                    <figure class="photo photo--jesse">
-                        <a href="jesse.html" aria-label="Proyectos de Jesse and the Supernovas"><img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta sentado con una guitarra eléctrica" width="1920" height="1080" loading="lazy" decoding="async"></a>
-                    </figure>
-                    <div class="artist-content">
-                        <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
-                        <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
-                        <a href="jesse.html" aria-label="Ver proyectos de Jesse and the Supernovas">Ver proyectos</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- CONCIERTOS -->
         <section id="conciertos" class="section concerts" aria-labelledby="concerts-title">
             <div class="concert-background" aria-hidden="true">
                 <img src="https://elcorazondebogota.com/wp-content/uploads/2025/09/jesse-joy-13-1024x576.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async">
@@ -395,9 +429,6 @@
             <p class="concert-credit">Foto: <a href="https://movistararena.co/en/gallery/jesse-joy-gallery/">Movistar Arena Bogotá · 2025</a></p>
         </section>
 
-
-
-        <!-- INSCRIPCIÓN -->
         <section id="discografia" class="section discography" aria-labelledby="discography-title">
             <div class="discography-heading">
                 <div><p class="eyebrow">Álbumes de estudio</p><h2 id="discography-title">Discografía de Jesse &amp; Joy</h2></div>
@@ -499,6 +530,67 @@
             </div>
         </section>
 
+        <section id="proyectos" class="section projects">
+            <h2>Nuevos caminos</h2>
+            <p>De Broadway al estudio, descubre los proyectos de Jesse y Joy más allá del dúo.</p>
+            <div class="projects-grid">
+                <article class="artist-card">
+                    <figure class="photo photo--joy">
+                        <a href="joy.html" aria-label="Proyectos de Joy Huerta"><img src="images/joy-huerta.webp" alt="Joy Huerta" width="1800" height="1200" loading="lazy" decoding="async"></a>
+                    </figure>
+                    <div class="artist-content">
+                        <h3><a href="joy.html">Joy Huerta</a></h3>
+                        <p>Joy coescribió con Benjamin Velez la música y las letras de <cite>Real Women Have Curves</cite>, que debutó en Broadway en 2025. La partitura recibió una nominación al Tony.</p>
+                        <a href="joy.html" aria-label="Ver proyectos de Joy">Ver proyectos</a>
+                    </div>
+                </article>
+                <article class="artist-card">
+                    <figure class="photo photo--jesse">
+                        <a href="jesse.html" aria-label="Proyectos de Jesse and the Supernovas"><img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta sentado con una guitarra eléctrica" width="1920" height="1080" loading="lazy" decoding="async"></a>
+                    </figure>
+                    <div class="artist-content">
+                        <h3><a href="jesse.html">Jesse and the Supernovas</a></h3>
+                        <p>En su nuevo proyecto, Jesse compuso y produjo «Génesis», una pieza instrumental de <cite>Sombrero</cite>. También dirigió su vídeo oficial, publicado en octubre de 2026.</p>
+                        <a href="jesse.html" aria-label="Ver proyectos de Jesse and the Supernovas">Ver proyectos</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section id="club-en-directo" class="section club-live" aria-labelledby="club-live-title">
+            <div class="club-heading">
+                <div>
+                    <h2 id="club-live-title">El club en directo</h2>
+                    <p>Recuerdos y actuaciones compartidos por Un Besito Más España.</p>
+                </div>
+                <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Ver el Instagram del club</a>
+            </div>
+            <div class="club-moments">
+                <article class="club-moment">
+                    <time datetime="2026-08-31">Madrid · 2026</time>
+                    <h3>Un recuerdo desde Sol</h3>
+                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-madrid" data-club-embed="https://www.instagram.com/p/DctGaRVIH2P/embed/">Ver foto</button>
+                    <div id="club-madrid" hidden></div>
+                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/p/DctGaRVIH2P/">Publicación original</a>
+                </article>
+                <article class="club-moment">
+                    <time datetime="2026-09-30">Septiembre de 2026</time>
+                    <h3>Joy con mariachis</h3>
+                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-joy" data-club-embed="https://www.instagram.com/p/Dd7G7CSoUoA/embed/">Ver vídeo</button>
+                    <div id="club-joy" hidden></div>
+                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/reel/Dd7G7CSoUoA/">Publicación original</a>
+                </article>
+                <article class="club-moment">
+                    <time datetime="2026-12-01">Diciembre de 2026</time>
+                    <h3>Navidad con los Supernovas</h3>
+                    <button class="primary-button" type="button" aria-expanded="false" aria-controls="club-jesse" data-club-embed="https://www.instagram.com/p/DganXH1IE03/embed/">Ver vídeo</button>
+                    <div id="club-jesse" hidden></div>
+                    <a class="club-original" href="https://www.instagram.com/jesseyjoyesp/reel/DganXH1IE03/">Publicación original</a>
+                </article>
+            </div>
+        </section>
+
         <section id="unete" class="section join" aria-labelledby="join-title">
             <div class="join-panel">
                 <div>
@@ -564,8 +656,8 @@
                 const viewport = window.innerHeight;
                 const progress = (viewport - bounds.top) / (viewport + bounds.height);
                 const position = Math.min(1, Math.max(0, progress));
-                const reveal = Math.min(1, position * 5, (1 - position) * 5);
-                photo.style.setProperty('--concert-photo-offset', ((position - 0.5) * 14) + '%');
+                const reveal = 0.8 + 0.2 * Math.min(1, position * 5, (1 - position) * 5);
+                photo.style.setProperty('--concert-photo-offset', ((position - 0.5) * 7) + '%');
                 photo.style.setProperty('--concert-photo-visibility', reveal);
             }
 
@@ -652,7 +744,13 @@
             const restart = section.querySelector('[data-quiz-restart]');
             let step = 0;
             let answers = [];
+
+            const share = section.querySelector('[data-quiz-share]');
+            const shareStatus = section.querySelector('[data-quiz-share-status]');
+            const shareUrl = section.querySelector('[data-quiz-share-url]');
+            const resultLabel = result.querySelector('.quiz-step');
             let song;
+            let songKey;
 
             function renderQuestion(moveFocus = true) {
                 const [question, choices] = questions[step];
@@ -681,7 +779,17 @@
                 const scores = new Map();
                 for (const mood of answers) scores.set(mood, (scores.get(mood) || 0) + 1);
                 const winner = answers.reduce((best, mood) => scores.get(mood) >= scores.get(best) ? mood : best);
-                song = songs[winner];
+
+                showSong(winner);
+            }
+
+            function showSong(key, shared = false) {
+                songKey = key;
+                song = songs[key];
+                resultLabel.textContent = shared ? 'Una canción compartida contigo' : 'Tu canción de hoy';
+                restart.textContent = shared ? 'Hacer el test' : 'Volver a jugar';
+                shareStatus.textContent = '';
+                shareUrl.hidden = true;
                 cover.src = song.art;
                 cover.alt = 'Portada asociada a ' + song.title;
                 title.textContent = song.title;
@@ -689,7 +797,7 @@
                 stream.href = 'https://open.spotify.com/track/' + song.track;
                 questionPanel.hidden = true;
                 result.hidden = false;
-                title.focus();
+                if (!shared) title.focus();
             }
 
             function closePlayer() {
@@ -735,14 +843,90 @@
                 play.textContent = 'Ocultar reproductor';
                 play.setAttribute('aria-expanded', 'true');
             });
+
+            share.addEventListener('click', async () => {
+                const resultUrl = new URL(location.pathname, location.origin);
+                resultUrl.searchParams.set('cancion', songKey);
+                resultUrl.hash = 'tu-cancion';
+                const message = 'Mi canción de Jesse & Joy de hoy es «' + song.title + '».';
+                shareStatus.textContent = '';
+                shareUrl.hidden = true;
+                try {
+                    if (navigator.share) {
+                        await navigator.share({ title: song.title, text: message, url: resultUrl.href });
+                        return;
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') return;
+                }
+                try {
+                    await navigator.clipboard.writeText(resultUrl.href);
+                    shareStatus.textContent = 'Enlace copiado.';
+                } catch {
+                    shareStatus.textContent = 'Copia este enlace para compartir tu canción.';
+                    shareUrl.value = resultUrl.href;
+                    shareUrl.hidden = false;
+                    shareUrl.select();
+                }
+            });
+
             restart.addEventListener('click', () => {
                 closePlayer();
                 closeLyrics();
+
+                const url = new URL(location.href);
+                if (url.searchParams.has('cancion')) {
+                    url.searchParams.delete('cancion');
+                    history.replaceState(null, '', url);
+                }
                 answers = [];
                 step = 0;
                 renderQuestion();
             });
-            renderQuestion(false);
+
+            const sharedSong = new URLSearchParams(location.search).get('cancion');
+            if (Object.hasOwn(songs, sharedSong)) showSong(sharedSong, true);
+            else renderQuestion(false);
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const list = document.querySelector('[data-next-concerts]');
+            function highlightCities() {
+                for (const row of list.children) {
+                    const heading = row.querySelector('h3');
+                    const details = row.querySelector('p');
+                    if (!heading || !details || row.dataset.cityHeading || details.textContent.includes('El amor de México')) continue;
+                    const [city, ...rest] = details.textContent.split(' · ');
+                    if (rest.length < 2) continue;
+                    details.textContent = [...rest, heading.textContent].join(' · ');
+                    heading.textContent = city;
+                    row.dataset.cityHeading = 'true';
+                }
+            }
+            highlightCities();
+            new MutationObserver(highlightCities).observe(list, { childList: true });
+
+            for (const button of document.querySelectorAll('[data-club-embed]')) {
+                const panel = document.getElementById(button.getAttribute('aria-controls'));
+                const label = button.textContent;
+                button.addEventListener('click', () => {
+                    const open = panel.hidden;
+                    panel.hidden = !open;
+                    button.setAttribute('aria-expanded', String(open));
+                    button.textContent = open ? 'Cerrar publicación' : label;
+                    if (!open) {
+                        panel.replaceChildren();
+                        return;
+                    }
+                    const frame = document.createElement('iframe');
+                    frame.title = button.closest('article').querySelector('h3').textContent + ' en Instagram';
+                    frame.src = button.dataset.clubEmbed;
+                    frame.loading = 'lazy';
+                    panel.replaceChildren(frame);
+                });
+            }
         })();
     </script>
 </body>
