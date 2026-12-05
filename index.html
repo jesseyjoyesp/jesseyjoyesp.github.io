@@ -10,6 +10,53 @@
 
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .concert-scroll-photo {
+            position: relative;
+            display: grid;
+            justify-items: center;
+            height: clamp(17rem, 42vw, 26rem);
+            overflow: hidden;
+            margin: 0;
+            background: #171319;
+        }
+        .concert-scroll-photo img {
+            display: block;
+            width: min(100%, 768px);
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+        }
+        .concert-scroll-photo figcaption {
+            position: absolute;
+            inset: auto auto .85rem clamp(1rem, 4vw, 3rem);
+            padding: .3rem .6rem;
+            background: #171319e6;
+            color: #fff6ed;
+            font-size: .75rem;
+        }
+        @media (min-width: 48rem) {
+            .concert-scroll-photo img {
+                mask-image: linear-gradient(90deg, transparent, #000 16% 84%, transparent);
+            }
+        }
+        @supports (animation-timeline: view()) {
+            @media (prefers-reduced-motion: no-preference) {
+                .concert-scroll-photo img {
+                    position: absolute;
+                    top: -8%;
+                    height: 116%;
+                    animation: concert-photo-scroll linear both;
+                    animation-timeline: view();
+                    animation-range: entry 0% exit 100%;
+                }
+            }
+        }
+        @keyframes concert-photo-scroll {
+            from { translate: 0 -6%; }
+            to { translate: 0 6%; }
+        }
+    </style>
 </head>
 
 <body>
@@ -126,9 +173,29 @@
                     </div>
                     <a href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-06-12-2026/event/3D00653488A814E6">Ver entradas<span class="visually-hidden"> · Ciudad de México, 6 dic 2026</span></a>
                 </li>
+                <li class="concert" data-timezone="America/Mexico_City">
+                    <time datetime="2026-12-10">10 dic 2026</time>
+                    <div>
+                        <h3>Jesse and the Supernovas</h3>
+                        <p>Ciudad de México · Arena CDMX · Titanes de la Radio</p>
+                    </div>
+                    <a href="https://los40.com.mx/especiales/TitanesDeLaRadioElConciertoCDMX/">Cómo conseguir pases<span class="visually-hidden"> · Ciudad de México, 10 dic 2026</span></a>
+                </li>
+                <li class="concert" data-timezone="America/Monterrey">
+                    <time datetime="2026-12-11">11 dic 2026</time>
+                    <div>
+                        <h3>Joy Huerta · Jesse &amp; Joy</h3>
+                        <p>Monterrey, México · Arena Monterrey · ¿Con quién se queda el reno?</p>
+                    </div>
+                    <a href="https://www.superboletos.com/landing-evento/Ezm7zY2HZxRJCKf1GGTJhw">Ver entradas<span class="visually-hidden"> · Monterrey, México, 11 dic 2026</span></a>
+                </li>
             </ol>
             <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver todas las fechas</a></p>
         </section>
+        <figure class="concert-scroll-photo">
+            <img src="images/jessejoy-vina.jpg" alt="Joy canta junto a Jesse, que toca la guitarra, en el Festival de Viña del Mar" width="768" height="512" loading="lazy" decoding="async">
+            <figcaption>Festival de Viña del Mar · 2026</figcaption>
+        </figure>
 
 
 
