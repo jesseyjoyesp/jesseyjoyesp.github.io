@@ -205,6 +205,10 @@
         .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
         .quiz-result iframe { display: block; width: 100%; margin-top: .75rem; border: 0; border-radius: .75rem; }
         .quiz-result iframe[hidden] { display: none; }
+        .quiz-lyrics-button { padding: .25rem 0; border: 0; background: transparent; color: #833159; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+        .quiz-lyrics-panel { margin-top: .9rem; }
+        .quiz-lyrics-panel p { margin: 0; font-size: .9rem; }
+        .quiz-result .quiz-lyrics-panel iframe { height: auto; min-height: 200px; aspect-ratio: 16 / 9; background: #28182e; }
         .quiz-stream-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
         @media (max-width: 52rem) { .quiz-layout { grid-template-columns: minmax(0, 1fr); } }
         @media (max-width: 28rem) { .quiz-options { grid-template-columns: minmax(0, 1fr); } }
@@ -309,9 +313,13 @@
                         </div>
                         <div class="quiz-actions">
                             <button class="primary-button" type="button" data-quiz-play aria-expanded="false" aria-controls="quiz-player">Escuchar muestra</button>
-                            <a class="secondary-button" data-quiz-lyrics target="_blank" rel="noopener">Ver la letra</a>
+                            <button class="secondary-button quiz-lyrics-button" type="button" data-quiz-lyrics aria-expanded="false" aria-controls="quiz-lyrics-panel">Ver la letra</button>
                         </div>
                         <iframe id="quiz-player" title="Reproductor de Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" hidden></iframe>
+                        <div id="quiz-lyrics-panel" class="quiz-lyrics-panel" hidden>
+                            <p>Sigue la letra en pantalla. El vídeo se abre sin sonido.</p>
+                            <iframe id="quiz-lyrics-video" title="Vídeo con letra" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
                         <a class="quiz-stream-link" data-quiz-stream target="_blank" rel="noopener">Abrir en Spotify</a>
                         <button class="quiz-back" type="button" data-quiz-restart>Volver a jugar</button>
                     </div>
@@ -582,28 +590,28 @@
                     detail: 'Hoy te pide el cuerpo salir de la rutina y dejar que la imaginación vaya un poco más lejos.',
                     art: 'https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81',
                     track: '3OIoy3TNU7CL5PTaHOGmbR',
-                    lyrics: 'https://www.youtube.com/watch?v=sEnMJAGgYz8'
+                    lyricsVideo: 'sEnMJAGgYz8'
                 },
                 comfort: {
                     title: 'Chocolate',
                     detail: 'Hoy te sientan bien las cosas sencillas: una sobremesa larga, una risa y alguien con quien compartirlas.',
                     art: 'https://i.scdn.co/image/ab67616d00001e02ce1d1ab5424e9bdad188290c',
                     track: '6jFGOd8AWCpvJD4bv4AONY',
-                    lyrics: 'https://www.youtube.com/watch?v=XtL3ZCaVpQs'
+                    lyricsVideo: 'XtL3ZCaVpQs'
                 },
                 change: {
                     title: '¡Corre!',
                     detail: 'Hoy necesitas hacerte sitio, cerrar una puerta y dar el siguiente paso a tu ritmo.',
                     art: 'https://i.scdn.co/image/ab67616d00001e0207136d15893af10ea3b80c25',
                     track: '5kIcrM3QVD4BQPFMszQnU1',
-                    lyrics: 'https://www.youtube.com/watch?v=P2hM9CLAMu4'
+                    lyricsVideo: '7m2zyp0vFQc'
                 },
                 reflection: {
                     title: 'Ecos de amor',
                     detail: 'Hoy te acompaña la nostalgia. Hay recuerdos a los que apetece volver, aunque solo sea durante una canción.',
                     art: 'https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59',
                     track: '324Z1eQ3zkNGFsbECd0nT3',
-                    lyrics: 'https://www.youtube.com/watch?v=qCZNxmo6pxs'
+                    lyricsVideo: 'qCZNxmo6pxs'
                 }
             };
             const questions = [
@@ -638,6 +646,8 @@
             const play = section.querySelector('[data-quiz-play]');
             const player = section.querySelector('#quiz-player');
             const lyrics = section.querySelector('[data-quiz-lyrics]');
+            const lyricsPanel = section.querySelector('#quiz-lyrics-panel');
+            const lyricsVideo = section.querySelector('#quiz-lyrics-video');
             const stream = section.querySelector('[data-quiz-stream]');
             const restart = section.querySelector('[data-quiz-restart]');
             let step = 0;
@@ -676,7 +686,6 @@
                 cover.alt = 'Portada asociada a ' + song.title;
                 title.textContent = song.title;
                 detail.textContent = song.detail;
-                lyrics.href = song.lyrics;
                 stream.href = 'https://open.spotify.com/track/' + song.track;
                 questionPanel.hidden = true;
                 result.hidden = false;
@@ -687,7 +696,28 @@
                 player.hidden = true;
                 player.removeAttribute('src');
                 play.setAttribute('aria-expanded', 'false');
+                play.textContent = 'Escuchar muestra';
             }
+
+            function closeLyrics() {
+                lyricsPanel.hidden = true;
+                lyricsVideo.removeAttribute('src');
+                lyrics.setAttribute('aria-expanded', 'false');
+                lyrics.textContent = 'Ver la letra';
+            }
+
+            lyrics.addEventListener('click', () => {
+                if (!lyricsPanel.hidden) {
+                    closeLyrics();
+                    return;
+                }
+                closePlayer();
+                lyricsVideo.title = 'Letra de ' + song.title;
+                lyricsVideo.src = 'https://www.youtube-nocookie.com/embed/' + song.lyricsVideo + '?autoplay=1&mute=1&rel=0';
+                lyricsPanel.hidden = false;
+                lyrics.setAttribute('aria-expanded', 'true');
+                lyrics.textContent = 'Ocultar la letra';
+            });
 
             back.addEventListener('click', () => {
                 step--;
@@ -696,9 +726,9 @@
             play.addEventListener('click', () => {
                 if (!player.hidden) {
                     closePlayer();
-                    play.textContent = 'Escuchar muestra';
                     return;
                 }
+                closeLyrics();
                 player.title = 'Reproductor de Spotify: ' + song.title;
                 player.src = 'https://open.spotify.com/embed/track/' + song.track;
                 player.hidden = false;
@@ -707,7 +737,7 @@
             });
             restart.addEventListener('click', () => {
                 closePlayer();
-                play.textContent = 'Escuchar muestra';
+                closeLyrics();
                 answers = [];
                 step = 0;
                 renderQuestion();
