@@ -393,14 +393,15 @@
                 <div>
                     <h2 id="weekly-title">La canción de la semana</h2>
                     <p data-week-range></p>
-                    <h3 data-week-song>Espacio sideral</h3>
+                    <h3 data-week-song>Ecos de amor</h3>
+                    <p data-week-dedication>Para quienes hoy echan de menos ver a Jesse y Joy juntos sobre el escenario.</p>
                     <p>¿Qué canción pondrías la próxima semana?</p>
                     <div class="weekly-actions">
-                        <a class="primary-button" data-week-link href="https://open.spotify.com/track/3OIoy3TNU7CL5PTaHOGmbR">Escuchar en Spotify</a>
+                        <a class="primary-button" data-week-link href="https://open.spotify.com/track/324Z1eQ3zkNGFsbECd0nT3">Escuchar en Spotify</a>
                         <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Proponer en Instagram</a>
                     </div>
                 </div>
-                <img data-week-cover src="https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81" width="300" height="300" alt="Portada de Espacio sideral" loading="lazy" decoding="async">
+                <img data-week-cover src="https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59" width="300" height="300" alt="Portada asociada a Ecos de amor" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -879,7 +880,8 @@
             const weekMs = 7 * 86400000;
             const start = Date.UTC(2026, 10, 30);
             const weekIndex = Math.max(0, Math.floor((today - start) / weekMs));
-            const weekly = songs[weekOrder[weekIndex % weekOrder.length]];
+            const weekly = weekIndex === 0 ? songs.reflection : songs[weekOrder[weekIndex % weekOrder.length]];
+            document.querySelector('[data-week-dedication]').hidden = weekIndex !== 0;
             const weekDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
             const monday = start + weekIndex * weekMs;
             document.querySelector('[data-week-range]').textContent = 'Del ' + weekDate.format(monday) + ' al ' + weekDate.format(monday + 6 * 86400000);
