@@ -85,6 +85,29 @@
         .calendar-page .concert a,
         .calendar-page .concert-more a { color: #ffd3ad; }
         .calendar-page .concert p strong { color: #fff6ed; }
+        @media (min-width: 48rem) {
+            .calendar-hero {
+                min-height: min(32rem, 66.667vw);
+                background: #171319;
+            }
+            .calendar-hero-photo {
+                inset: 0 0 0 auto;
+                width: min(100%, 768px);
+                object-fit: contain;
+                object-position: right center;
+                mask-image: linear-gradient(90deg, transparent, #000 26%);
+            }
+            .calendar-hero::after {
+                background: linear-gradient(0deg, #171319, #17131900 55%);
+            }
+        }
+        @media (min-width: 64rem) {
+            .calendar-hero::after {
+                background:
+                    linear-gradient(90deg, #171319 12%, #17131980 36%, #17131900 65%),
+                    linear-gradient(0deg, #171319, #17131900 50%);
+            }
+        }
         @media (max-width: 40rem) {
             .calendar-hero { padding-bottom: 2rem; }
             .calendar-hero-photo { object-position: 69% 45%; }
