@@ -9,24 +9,64 @@
     padding-block-end: clamp(2.5rem, 6vw, 5rem);
 }
 .project-page--supernovas {
-    --project-bg: #181410;
-    --project-card: #211a15;
-    --project-ink: #fff2df;
-    --project-accent: #ffc784;
-    --project-line: #59412f;
+    --project-bg: #191c18;
+    --project-card: #242923;
+    --project-ink: #f5eee3;
+    --project-accent: #edbe8d;
+    --project-line: #454d41;
 }
 .project-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.project-page .artist-hero {
+    --hero-bg: #eee5e4;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(32rem, 49vw, 46rem);
+    padding: clamp(3rem, 7vw, 7rem) var(--gutter);
+    background: linear-gradient(180deg, var(--hero-bg) 65%, var(--project-bg));
+    color: var(--project-ink);
+}
+.project-page--supernovas .artist-hero { --hero-bg: #101210; }
+.project-page .artist-hero > div {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 38rem, 49vw);
+}
+.project-page .artist-hero h1 {
+    font-size: clamp(2.7rem, 6vw, 6rem);
+    text-wrap: balance;
+}
+.project-page .artist-hero :is(.eyebrow, .artist-links a) { color: var(--project-accent); }
+.project-page .artist-hero .intro { color: var(--project-ink); }
+.project-page .artist-links a { border-color: var(--project-line); }
+.project-page .artist-links a:hover { background: var(--project-card); }
+.project-page .artist-hero img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 66%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent 4%, #000 48%),
+        linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-composite: intersect;
+}
+.project-page .artist-hero--joy img { object-position: 58% 30%; }
+.project-page .artist-hero--jesse img { object-position: 53% 32%; }
 .project-button {
     display: inline-block;
     margin-block: .5rem 1rem;
     padding: .8rem 1.15rem;
     border-radius: .55rem;
-    background: #fff2df;
-    color: #28170f;
+    background: var(--project-accent);
+    color: #fffaf6;
     text-decoration: none;
     font-weight: 750;
 }
-.project-button:hover { background: #ffdeb4; }
+.project-page--supernovas .project-button { color: #231b13; }
+.project-button:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .project-section {
     max-width: 70rem;
     margin-inline: auto;
@@ -66,4 +106,26 @@
 .project-actions { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; }
 @media (max-width: 650px) {
     .project-grid, .project-grid--three, .project-feature { grid-template-columns: 1fr; }
+}
+@media (max-width: 48rem) {
+    .project-page .artist-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        min-height: 0;
+        padding: 0 0 2.5rem;
+    }
+    .project-page .artist-hero > div {
+        width: 100%;
+        padding-inline: var(--gutter);
+        margin-top: -1.5rem;
+    }
+    .project-page .artist-hero h1 { text-wrap: wrap; }
+    .project-page .artist-hero img {
+        position: relative;
+        grid-row: 1;
+        width: 100%;
+        height: clamp(15rem, 64vw, 25rem);
+        mask-image: linear-gradient(to bottom, #000 64%, transparent 100%);
+    }
 }
