@@ -7,6 +7,7 @@
     <title>Jesse and the Supernovas | Un Besito Más España</title>
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="artistas.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -21,78 +22,46 @@
             <a href="joy.html">Joy</a>
         </nav>
     </header>
-    <main id="contenido" tabindex="-1">
+    <main id="contenido" class="project-page project-page--supernovas" tabindex="-1">
         <section class="artist-hero artist-hero--jesse">
             <div>
                 <p class="eyebrow">NUEVOS CAMINOS</p>
                 <h1>Jesse and the Supernovas</h1>
                 <p class="intro">El proyecto de Jesse Huerta como compositor, productor e intérprete. Sus primeros lanzamientos abren el camino a <cite>SOMBRERO</cite>, su álbum debut.</p>
-                <nav class="artist-links" aria-label="En esta página"><a href="#lanzamiento">Último lanzamiento</a><a href="#canciones">Canciones</a><a href="#inside">Inside Sombrero</a><a href="#directo">En directo</a></nav>
+                <a class="project-button" href="conciertos.html?artista=supernovas#fechas">Ver agenda de Supernovas</a>
+                <nav class="artist-links" aria-label="En esta página"><a href="#lanzamiento">Lanzamiento</a><a href="#canciones">Canciones</a><a href="#inside">Detrás de las canciones</a><a href="#directo">En directo</a></nav>
             </div>
             <img src="images/jesse%20and%20the%20supernovas.webp" alt="Jesse Huerta sentado con una guitarra eléctrica" width="1920" height="1080">
         </section>
-        <section class="section release-highlight" id="lanzamiento">
-            <h2>Último lanzamiento</h2>
-            <p class="release-meta">Sencillo · <time datetime="2026-11-18">18 de noviembre de 2026</time></p>
-            <h3>SPÍRITUS</h3>
-            <p>Segundo sencillo de <cite>SOMBRERO</cite> y el más reciente del proyecto que hemos podido confirmar.</p>
-            <a class="primary-button" href="https://music.apple.com/us/album/sp%C3%ADritus-single/6825119295">Escuchar «SPÍRITUS» en Apple Music</a>
-            <div class="video-grid">
-                <article>
-                    <h3>SPÍRITUS · Vídeo con letra</h3>
-                    <iframe src="https://www.youtube-nocookie.com/embed/F2F63UmUWwY" title="SPÍRITUS · Vídeo con letra" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                    <a href="https://www.youtube.com/watch?v=F2F63UmUWwY">Ver «SPÍRITUS» en YouTube</a>
-                </article>
+        <section class="project-section" id="lanzamiento">
+            <h2>Lanzamiento destacado</h2>
+            <div class="project-feature">
+                <iframe src="https://www.youtube-nocookie.com/embed/F2F63UmUWwY" title="SPÍRITUS · Vídeo con letra" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <div>
+                    <p class="project-label">Sencillo · <time datetime="2026-11-18">18 de noviembre de 2026</time></p>
+                    <h3>SPÍRITUS</h3>
+                    <p>Segundo sencillo de <cite>SOMBRERO</cite>, el álbum debut del proyecto de Jesse Huerta.</p>
+                    <div class="project-actions"><a href="https://music.apple.com/us/album/sp%C3%ADritus-single/6825119295">Escuchar «SPÍRITUS»</a><a href="https://www.youtube.com/watch?v=F2F63UmUWwY">Ver el vídeo con letra en YouTube</a></div>
+                </div>
             </div>
         </section>
-        <section class="section" id="canciones">
+        <section class="project-section" id="canciones">
             <h2>Canciones y vídeos</h2>
-            <div class="video-grid">
-                <article>
-                    <h3>Interestelar</h3>
-                    <iframe src="https://www.youtube-nocookie.com/embed/sVbAoAw3A_w" title="Interestelar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                    <a href="https://www.youtube.com/watch?v=sVbAoAw3A_w">Ver en YouTube<span class="visually-hidden"> – Interestelar</span></a>
-                </article>
-                <article>
-                    <h3>Génesis</h3>
-                    <iframe src="https://www.youtube-nocookie.com/embed/NLo2PMTGXNI" title="Génesis" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                    <a href="https://www.youtube.com/watch?v=NLo2PMTGXNI">Ver en YouTube<span class="visually-hidden"> – Génesis</span></a>
-                </article>
-            </div>
-            <div class="music-grid">
-                <article class="card">
-                    <h3>Interestelar</h3>
-                    <p><time datetime="2026-10-21">21 de octubre de 2026</time> · Primer sencillo oficial de <cite>SOMBRERO</cite>.</p>
-                    <a href="https://lnk.dmsmusic.co/jesseandthesupernovas_interestelar">Escuchar «Interestelar»</a>
-                </article>
-                <article class="card">
-                    <h3>Génesis</h3>
-                    <p><time datetime="2026-10-07">7 de octubre de 2026</time> · Pieza instrumental escrita y producida por Jesse, que también dirigió el vídeo.</p>
-                    <a href="https://lnk.dmsmusic.co/jesseandthesupernovas_gnesis">Escuchar «Génesis»</a>
-                </article>
+            <div class="project-grid">
+                <article class="project-card"><h3>Interestelar</h3><p><time datetime="2026-10-21">21 de octubre de 2026</time> · Primer sencillo oficial de <cite>SOMBRERO</cite>.</p><iframe src="https://www.youtube-nocookie.com/embed/sVbAoAw3A_w" title="Interestelar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="project-actions"><a href="https://lnk.dmsmusic.co/jesseandthesupernovas_interestelar">Escuchar</a><a href="https://www.youtube.com/watch?v=sVbAoAw3A_w" aria-label="Ver Interestelar en YouTube">YouTube</a></div></article>
+                <article class="project-card"><h3>Génesis</h3><p><time datetime="2026-10-07">7 de octubre de 2026</time> · Instrumental escrito y producido por Jesse, que también dirigió el vídeo.</p><iframe src="https://www.youtube-nocookie.com/embed/NLo2PMTGXNI" title="Génesis" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="project-actions"><a href="https://lnk.dmsmusic.co/jesseandthesupernovas_gnesis">Escuchar</a><a href="https://www.youtube.com/watch?v=NLo2PMTGXNI" aria-label="Ver Génesis en YouTube">YouTube</a></div></article>
             </div>
         </section>
-        <section class="section release-highlight" id="inside">
-            <h2>Inside Sombrero</h2>
-            <p>La serie de Jesse sobre cómo nacen las canciones del álbum. En las publicaciones del canal puedes seguir sus novedades y adelantos.</p>
-            <a class="artist-section-link" href="https://www.youtube.com/@JesseAndTheSupernovas/posts">Ver las publicaciones de Jesse and the Supernovas en YouTube</a>
-            <div class="video-grid">
-                <article>
-                    <h3>Inside Sombrero 01 · Génesis</h3>
-                    <iframe src="https://www.youtube-nocookie.com/embed/gC5deMw900U" title="Inside Sombrero 01 · Génesis" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                    <a href="https://www.youtube.com/watch?v=gC5deMw900U">Ver en YouTube<span class="visually-hidden"> – Inside Sombrero 01 · Génesis</span></a>
-                </article>
+        <section class="project-section" id="inside">
+            <h2>Detrás de las canciones</h2>
+            <div class="project-feature">
+                <iframe src="https://www.youtube-nocookie.com/embed/gC5deMw900U" title="Inside Sombrero 01 · Génesis" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <div><h3>Cómo nació «Génesis»</h3><p>El primer episodio de <cite>Inside Sombrero</cite> se adentra en el proceso creativo de Jesse.</p><div class="project-actions"><a href="https://www.youtube.com/watch?v=gC5deMw900U">Ver el episodio en YouTube</a><a href="https://www.youtube.com/@JesseAndTheSupernovas/posts">Seguir las publicaciones del proyecto</a></div></div>
             </div>
         </section>
-        <section class="section" id="directo">
+        <section class="project-section" id="directo">
             <h2>En directo</h2>
-            <div class="video-grid">
-                <article>
-                    <h3>Jesse and the Supernovas · TMH Live Concert</h3>
-                    <iframe src="https://www.youtube-nocookie.com/embed/s3-tdnq-vXg" title="Jesse and the Supernovas · TMH Live Concert" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                    <a href="https://www.youtube.com/watch?v=s3-tdnq-vXg">Ver en YouTube<span class="visually-hidden"> – Jesse and the Supernovas · TMH Live Concert</span></a>
-                </article>
-            </div>
+            <div class="project-card project-video-feature"><h3>TMH Live Concert</h3><iframe src="https://www.youtube-nocookie.com/embed/s3-tdnq-vXg" title="Jesse and the Supernovas · TMH Live Concert" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="project-actions"><a href="https://www.youtube.com/watch?v=s3-tdnq-vXg">Ver en YouTube</a><a href="conciertos.html?artista=supernovas#fechas">Consultar la agenda de Supernovas</a></div></div>
         </section>
     </main>
     <footer class="footer">

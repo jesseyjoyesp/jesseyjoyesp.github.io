@@ -835,6 +835,14 @@
                 prr: '1056389999', rar: '1619359999', rcr: '1056389998', rpr: '1814188921',
                 rra: '1814188688', rrc: '167779762', rrp: '1814188682', rrr: 'reflection',
             };
+            const officialLyrics = {
+                '1814188677': '6q5hsKbPLVY',
+                '1814188679': 'Vurw061XPYQ',
+                '1814188682': 'eZGrfSLm7lE',
+                '1814188688': '83_PwHDP4P0',
+                '1814189022': 'ko8jfWWe0U4',
+                '1814189028': '_5M8f8jvvp4'
+            };
             for (const [album, art, tracks] of albums) {
                 for (const [trackId, moodCode, title, spotifyTrack, legacyKey] of tracks) {
                     const mood = moodKeys[moodCode];
@@ -844,6 +852,7 @@
                         art,
                         album,
                         detail: moodDescriptions[mood],
+                        lyricsVideo: officialLyrics[trackId],
                         ...songs[legacyKey],
                         track: spotifyTrack
                     };

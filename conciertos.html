@@ -170,7 +170,7 @@
             </div>
         </header>
         <section class="section concerts concert-calendar" aria-labelledby="calendar-title">
-            <div class="calendar-filter-bar" data-filters hidden>
+            <div class="calendar-filter-bar" id="fechas" data-filters hidden>
                 <form class="calendar-filters" aria-label="Filtrar conciertos">
                     <label>País
                         <select name="pais">
@@ -588,10 +588,15 @@
             for (const option of country.options) {
                 if (option.value) option.hidden = !includedCountries.has(option.value);
             }
+            const initialArtist = new URLSearchParams(location.search).get('artista');
+            if ([...artist.options].some(option => option.value === initialArtist)) {
+                artist.value = initialArtist;
+            }
             bar.hidden = false;
             form.addEventListener('change', filterDates);
             form.addEventListener('reset', () => requestAnimationFrame(filterDates));
             filterDates();
+            if (location.hash === "#fechas") bar.scrollIntoView();
         });
     </script>
 </body>
