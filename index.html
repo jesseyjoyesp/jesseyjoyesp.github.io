@@ -12,44 +12,107 @@
     <link rel="stylesheet" href="css/styles.css">
     <style>
         #conciertos {
+            --concert-ink: #171319;
+            --concert-gold: #ffd3ad;
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            background: #171319;
+            display: grid;
+            align-items: center;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+            min-height: 34rem;
+            padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.25rem, 5vw, 5.5rem);
+            background: var(--concert-ink);
             color: #fff6ed;
         }
-        .concert-background, #conciertos::before {
+        .concert-home-content { grid-column: 1; min-width: 0; }
+        .concert-background {
             position: absolute;
-            inset: 0;
+            z-index: -1;
+            inset: 0 0 0 46%;
+            overflow: hidden;
             pointer-events: none;
+            mask-image: linear-gradient(90deg, transparent, #000 14%);
         }
-        .concert-background { z-index: -2; }
         .concert-background img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 52%;
+            object-position: 54% center;
         }
-        #conciertos::before {
-            content: "";
-            z-index: -1;
-            background: linear-gradient(90deg, #171319e6, #17131988 60%, #17131966),
-                        linear-gradient(0deg, #171319ee, transparent 70%);
+        #conciertos .eyebrow {
+            color: var(--concert-gold);
+            margin-bottom: .65rem;
         }
-        #conciertos .eyebrow, #conciertos .concert time, #conciertos .concert a { color: #ffd3ad; }
+        #conciertos h2 {
+            font-size: clamp(2.1rem, 4.65vw, 4.5rem);
+            line-height: 1;
+            letter-spacing: -.045em;
+            text-wrap: balance;
+        }
+        #conciertos .concert-list {
+            gap: 0;
+            border-top: 1px solid #fff6ed50;
+        }
         #conciertos .concert {
-            border-color: #fff6ed45;
-            background: #171319db;
+            grid-template-columns: 6rem minmax(0, 1fr);
+            column-gap: .85rem;
+            padding: .8rem 0;
+            border: 0;
+            border-bottom: 1px solid #fff6ed50;
+            border-radius: 0;
+            background: transparent;
         }
-        #conciertos .concert h3 { color: #fff6ed; }
-        #conciertos .concert p, #conciertos .concert-credit { color: #f0dfda; }
-        #conciertos .concert-credit { margin-top: 1.25rem; font-size: .75rem; }
+        #conciertos .concert time { align-self: start; color: var(--concert-gold); }
+        #conciertos .concert h3 {
+            color: #fff6ed;
+            font-size: clamp(1.02rem, 1.65vw, 1.32rem);
+        }
+        #conciertos .concert p { color: #f0dfda; font-size: .9rem; }
+        #conciertos .concert a {
+            grid-column: 2;
+            min-height: 44px;
+            color: var(--concert-gold);
+            font-size: .875rem;
+        }
+        #conciertos .concert-more .primary-button {
+            background: var(--concert-gold);
+            color: var(--concert-ink);
+        }
+        #conciertos .concert-credit {
+            position: absolute;
+            right: clamp(1rem, 3vw, 3rem);
+            bottom: 1rem;
+            margin: 0;
+            padding: .25rem .55rem;
+            background: #171319dc;
+            color: #f0dfda;
+            font-size: .75rem;
+        }
         #conciertos .concert-credit a { color: inherit; }
+        @media (max-width: 56rem) {
+            #conciertos { display: block; padding: 2rem 1.25rem; }
+            .concert-background {
+                position: relative;
+                z-index: auto;
+                inset: auto;
+                height: clamp(15rem, 55vw, 25rem);
+                margin: -2rem -1.25rem 1.25rem;
+                mask-image: linear-gradient(#000 84%, transparent);
+            }
+            .concert-background img { object-position: center 45%; }
+            #conciertos .concert-credit {
+                position: static;
+                margin-top: 1rem;
+                padding: 0;
+                background: transparent;
+            }
+        }
         @media (prefers-reduced-motion: no-preference) {
             .concert-background img {
-                height: 124%;
-                transform: translateY(calc(-9.68% + var(--concert-photo-offset, 0%)));
+                height: 118%;
+                transform: translateY(calc(-7.63% + var(--concert-photo-offset, 0%)));
                 opacity: var(--concert-photo-visibility, 1);
             }
         }
@@ -159,8 +222,9 @@
         <!-- CONCIERTOS -->
         <section id="conciertos" class="section concerts" aria-labelledby="concerts-title">
             <div class="concert-background" aria-hidden="true">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Concierto_Jesse_y_Joy_Parque_Viva_-_Costa_Rica.jpg" alt="" width="1536" height="2049" loading="lazy" decoding="async">
+                <img src="https://elcorazondebogota.com/wp-content/uploads/2025/09/jesse-joy-13-1024x576.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async">
             </div>
+            <div class="concert-home-content">
             <p class="eyebrow">Música en directo</p>
             <h2 id="concerts-title">Próximos conciertos</h2>
             <p>Consulta quién actúa en cada fecha y dónde encontrar las entradas.</p>
@@ -191,7 +255,8 @@
                 </li>
             </ol>
             <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver todas las fechas</a></p>
-            <p class="concert-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Concierto_Jesse_y_Joy_Parque_Viva_-_Costa_Rica.jpg">LuchoCR · Parque Viva, 2023</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> · Recorte de encuadre</p>
+            </div>
+            <p class="concert-credit">Foto: <a href="https://movistararena.co/en/gallery/jesse-joy-gallery/">Movistar Arena Bogotá · 2025</a></p>
         </section>
 
 
@@ -363,8 +428,8 @@
                 const viewport = window.innerHeight;
                 const progress = (viewport - bounds.top) / (viewport + bounds.height);
                 const position = Math.min(1, Math.max(0, progress));
-                const reveal = Math.min(1, position * 4, (1 - position) * 4);
-                photo.style.setProperty('--concert-photo-offset', ((position - 0.5) * 18) + '%');
+                const reveal = Math.min(1, position * 5, (1 - position) * 5);
+                photo.style.setProperty('--concert-photo-offset', ((position - 0.5) * 14) + '%');
                 photo.style.setProperty('--concert-photo-visibility', reveal);
             }
 
