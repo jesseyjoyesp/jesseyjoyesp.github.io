@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Agenda de conciertos de Jesse &amp; Joy, Joy Huerta y Jesse and the Supernovas.">
+    <meta name="description" content="Consulta las próximas fechas de Jesse &amp; Joy, Joy Huerta y Jesse and the Supernovas. Filtra por país y artista y encuentra las entradas.">
 
-    <title>Conciertos | Un Besito Más España</title>
+    <title>Conciertos de Jesse &amp; Joy y Joy Huerta | Un Besito Más España</title>
 
     <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
@@ -112,7 +112,32 @@
             .calendar-hero { padding-bottom: 2rem; }
             .calendar-hero-photo { object-position: 69% 45%; }
         }
+        .calendar-filter-bar { margin-bottom: 1.5rem; }
+        .calendar-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; }
+        .calendar-filters label { flex: 1 1 13rem; display: grid; gap: .25rem; font-weight: 650; }
+        .calendar-filters select, .calendar-filters button {
+            height: 2.85rem;
+            padding: 0 .7rem;
+            border: 1px solid #aa879d;
+            border-radius: .55rem;
+            background: #2b202a;
+            color: #fff6ed;
+            font: inherit;
+        }
+        .calendar-filters button { color: #171319; background: #ffd3ad; cursor: pointer; }
+        .calendar-filter-count { margin-top: .65rem; color: #ead9cf; }
+        .calendar-source { color: #ead9cf; }
     </style>
+    <link rel="canonical" href="https://jesseyjoyesp.github.io/conciertos.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Un Besito Más España">
+    <meta property="og:url" content="https://jesseyjoyesp.github.io/conciertos.html">
+    <meta property="og:title" content="Conciertos de Jesse &amp; Joy y Joy Huerta | Un Besito Más España">
+    <meta property="og:description" content="Consulta las próximas fechas de Jesse &amp; Joy, Joy Huerta y Jesse and the Supernovas. Filtra por país y artista y encuentra las entradas.">
+    <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-agenda.jpg">
+    <meta property="og:image:alt" content="Agenda de conciertos · Un Besito Más España">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -145,6 +170,29 @@
             </div>
         </header>
         <section class="section concerts concert-calendar" aria-labelledby="calendar-title">
+            <div class="calendar-filter-bar" data-filters hidden>
+                <form class="calendar-filters" aria-label="Filtrar conciertos">
+                    <label>País
+                        <select name="pais">
+                            <option value="">Todos los países</option>
+                            <option value="mx">México</option>
+                            <option value="us">Estados Unidos</option>
+                            <option value="ca">Canadá</option>
+                            <option value="es" hidden>España</option>
+                            <option value="other" hidden>Otros países</option>
+                        </select>
+                    </label>
+                    <label>Artista
+                        <select name="artista">
+                            <option value="">Todos los artistas</option>
+                            <option value="joy">Joy Huerta · Jesse &amp; Joy</option>
+                            <option value="supernovas">Jesse and the Supernovas</option>
+                        </select>
+                    </label>
+                    <button type="reset">Todas las fechas</button>
+                </form>
+                <p class="calendar-filter-count" role="status" data-filter-count></p>
+            </div>
             <p data-no-concerts hidden>Por ahora no hay más fechas en esta agenda.</p>
             <section class="concert-year" aria-labelledby="concert-year-2026">
                 <h2 id="concert-year-2026">2026</h2>
@@ -470,6 +518,7 @@
                 </ol>
             </section>
             <p class="concert-more"><a href="https://jesseyjoy.com/tour-jesse-y-joy">Consultar el calendario oficial de Jesse &amp; Joy</a></p>
+            <p class="calendar-source">Agenda actualizada el <time datetime="2026-12-05">5 de diciembre de 2026</time>.</p>
         </section>
     </main>
     <footer class="footer">
@@ -491,5 +540,59 @@
     </footer>
 
     <script src="js/script.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bar = document.querySelector('[data-filters]');
+            const form = bar.querySelector('form');
+            const country = form.elements.pais;
+            const artist = form.elements.artista;
+            const summary = bar.querySelector('[data-filter-count]');
+            const years = [...document.querySelectorAll('.concert-calendar .concert-year')].filter(year => !year.hidden);
+            const groups = years.map(year => ({
+                year,
+                concerts: [...year.querySelectorAll('.concert:not([hidden])')].map(row => {
+                    const content = row.querySelector('div').textContent;
+                    const heading = row.querySelector('h3').textContent;
+                    return {
+                        row,
+                        country: getCountry(content, row.dataset.timezone),
+                        artist: heading === 'Jesse and the Supernovas' ? 'supernovas' : 'joy'
+                    };
+                })
+            }));
+            function getCountry(content, timezone) {
+                if (/Canadá/i.test(content)) return 'ca';
+                if (/EE\. UU\.|Estados Unidos/i.test(content)) return 'us';
+                if (/España/i.test(content) || /^(Europe\/Madrid|Atlantic\/Canary)$/.test(timezone)) return 'es';
+                if (/México/i.test(content)) return 'mx';
+                return 'other';
+            }
+            function filterDates() {
+                let total = 0;
+                for (const { year, concerts } of groups) {
+                    let matches = 0;
+                    for (const concert of concerts) {
+                        const visible = (!country.value || concert.country === country.value) &&
+                            (!artist.value || concert.artist === artist.value);
+                        concert.row.hidden = !visible;
+                        if (visible) matches++;
+                    }
+                    year.hidden = matches === 0;
+                    total += matches;
+                }
+                summary.textContent = total === 0 ? 'No hay conciertos para esta selección.' :
+                    total === 1 ? '1 concierto' : total + ' conciertos';
+            }
+            if (!groups.length) return;
+            const includedCountries = new Set(groups.flatMap(group => group.concerts.map(concert => concert.country)));
+            for (const option of country.options) {
+                if (option.value) option.hidden = !includedCountries.has(option.value);
+            }
+            bar.hidden = false;
+            form.addEventListener('change', filterDates);
+            form.addEventListener('reset', () => requestAnimationFrame(filterDates));
+            filterDates();
+        });
+    </script>
 </body>
 </html>

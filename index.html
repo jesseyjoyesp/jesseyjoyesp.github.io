@@ -246,7 +246,31 @@
             #inicio .hero-content { max-width: min(52%, 39rem); }
             #inicio h1 { font-size: clamp(2.6rem, 4.7vw, 5.05rem); text-wrap: balance; }
         }
+        .weekly-song { background: #f7e6ed; color: #28182e; }
+        .weekly-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); align-items: center; gap: 1.5rem; }
+        .weekly-inner h2 { font-size: clamp(2rem, 5vw, 3.65rem); line-height: 1; letter-spacing: -.035em; }
+        .weekly-inner h3 { margin: .35rem 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+        .weekly-inner [data-week-range] { margin-top: .55rem; color: #783857; }
+        .weekly-inner img { display: block; width: 100%; max-width: 12rem; height: auto; border-radius: .75rem; }
+        .weekly-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .9rem; }
+        .join-benefits { padding-left: 1.2rem; margin-block: .9rem; }
+        .join-benefits li { margin-block: .3rem; }
+        .join-next { margin-top: .5rem; font-size: .9rem; }
+        @media (max-width: 37rem) {
+            .weekly-inner { grid-template-columns: minmax(0, 1fr); }
+            .weekly-inner img { grid-row: 1; width: min(45%, 9rem); }
+        }
     </style>
+    <link rel="canonical" href="https://jesseyjoyesp.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Un Besito Más España">
+    <meta property="og:url" content="https://jesseyjoyesp.github.io/">
+    <meta property="og:title" content="Un Besito Más España | Club de fans de Jesse &amp; Joy">
+    <meta property="og:description" content="Participa en dinámicas, recibe noticias en exclusiva y conoce a otros fans de Jesse &amp; Joy.">
+    <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-club.jpg">
+    <meta property="og:image:alt" content="Un Besito Más España · Club de fans de Jesse &amp; Joy">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -316,6 +340,7 @@
                 <div>
                     <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
                     <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
+                    <p><a class="secondary-button" href="#tu-cancion">Descubre tu canción de hoy</a></p>
                 </div>
             </div>
         </section>
@@ -359,6 +384,22 @@
                         <button class="quiz-back" type="button" data-quiz-restart>Volver a jugar</button>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="cancion-semanal" class="section weekly-song" aria-labelledby="weekly-title">
+            <div class="weekly-inner">
+                <div>
+                    <h2 id="weekly-title">La canción de la semana</h2>
+                    <p data-week-range></p>
+                    <h3 data-week-song>Espacio sideral</h3>
+                    <p>¿Qué canción pondrías la próxima semana?</p>
+                    <div class="weekly-actions">
+                        <a class="primary-button" data-week-link href="https://open.spotify.com/track/3OIoy3TNU7CL5PTaHOGmbR">Escuchar en Spotify</a>
+                        <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Proponer en Instagram</a>
+                    </div>
+                </div>
+                <img data-week-cover src="https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81" width="300" height="300" alt="Portada de Espacio sideral" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -535,20 +576,26 @@
                 <div>
                     <p class="eyebrow">Club de fans oficial en España</p>
                     <h2 id="join-title">¡Únete desde cualquier rincón de Europa!</h2>
-                    <p>Noticias, dinámicas y proyectos para vivir la música de Jesse &amp; Joy juntos.</p>
+                    <p>Comparte tu pasión por Jesse &amp; Joy con fans de toda Europa.</p>
+                    <ul class="join-benefits">
+                        <li>Participa en dinámicas de Jesse &amp; Joy.</li>
+                        <li>Entérate de noticias en exclusiva del club.</li>
+                        <li>Conoce a gente que comparte tus gustos y participa en encuentros y quedadas.</li>
+                    </ul>
                 </div>
                 <div class="join-contact">
                     <h3>Solicita tu alta</h3>
+                    <p class="join-next">Cuando envíes la solicitud, el club podrá contactar contigo por correo para continuar con el alta.</p>
                     <form id="join-form" method="post" data-formspree="https://formspree.io/f/xwlojqjw">
                         <fieldset disabled>
                             <div class="join-name">
                                 <div><label for="fan-name">Nombre</label><input id="fan-name" name="Nombre" autocomplete="given-name" maxlength="60" required></div>
-                                <div><label for="fan-last-name">Apellidos</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90" required></div>
+                                <div><label for="fan-last-name">Apellidos (opcional)</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90"></div>
                             </div>
                             <label for="fan-email">Correo electrónico</label>
                             <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-                            <label for="fan-country">País</label>
-                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60" required>
+                            <label for="fan-country">País (opcional)</label>
+                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60">
                             <button class="primary-button" type="submit">Enviar solicitud</button>
                         </fieldset>
                     </form>
@@ -784,9 +831,8 @@
             });
 
             share.addEventListener('click', async () => {
-                const resultUrl = new URL(location.pathname, location.origin);
+                const resultUrl = new URL('/tu-cancion.html', location.origin);
                 resultUrl.searchParams.set('cancion', songKey);
-                resultUrl.hash = 'tu-cancion';
                 const message = 'Mi canción de Jesse & Joy de hoy es «' + song.title + '».';
                 shareStatus.textContent = '';
                 shareUrl.hidden = true;
@@ -822,6 +868,25 @@
                 step = 0;
                 renderQuestion();
             });
+
+
+            const weekOrder = ['adventure', 'comfort', 'change', 'reflection'];
+            const madridParts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric'
+            }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+            const today = Date.UTC(Number(madridParts.year), Number(madridParts.month) - 1, Number(madridParts.day));
+            const weekMs = 7 * 86400000;
+            const start = Date.UTC(2026, 10, 30);
+            const weekIndex = Math.max(0, Math.floor((today - start) / weekMs));
+            const weekly = songs[weekOrder[weekIndex % weekOrder.length]];
+            const weekDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+            const monday = start + weekIndex * weekMs;
+            document.querySelector('[data-week-range]').textContent = 'Del ' + weekDate.format(monday) + ' al ' + weekDate.format(monday + 6 * 86400000);
+            document.querySelector('[data-week-song]').textContent = weekly.title;
+            document.querySelector('[data-week-link]').href = 'https://open.spotify.com/track/' + weekly.track;
+            const weekCover = document.querySelector('[data-week-cover]');
+            weekCover.src = weekly.art;
+            weekCover.alt = 'Portada asociada a ' + weekly.title;
 
             const sharedSong = new URLSearchParams(location.search).get('cancion');
             if (Object.hasOwn(songs, sharedSong)) showSong(sharedSong, true);
