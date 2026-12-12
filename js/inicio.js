@@ -425,7 +425,29 @@
     });
 
 
-    const weekOrder = ['adventure', 'comfort', 'change', 'reflection'];
+    // Alterna los siete álbumes antes de repetir una etapa.
+    const lists = albums.map(([, , tracks]) => tracks.filter(t=>t[3]).map(t=>t[4] || t[0]));
+    const switcher=document.querySelector('.music-choice');
+    switcher.hidden=false;
+    function switchActivity(){
+        const weeklyActive=location.hash==='#cancion-semanal';
+        for(const link of switcher.querySelectorAll('a')){
+            const panel=document.querySelector(link.hash);
+            const active=weeklyActive===(link.hash==='#cancion-semanal');
+            panel.hidden=!active;
+            if(active)link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+        }
+        if(!weeklyActive && document.querySelector('#week-audio iframe')) document.querySelector('[data-week-play]').click();
+        if(weeklyActive){ closePlayer();closeLyrics(); }
+        if(['#tu-cancion','#cancion-semanal'].includes(location.hash)) requestAnimationFrame(()=>switcher.scrollIntoView());
+    }
+    window.addEventListener('hashchange',switchActivity);
+    switchActivity();
+    const weekOrder = [];
+    for (let i=0; i<Math.max(...lists.map(list=>list.length)); i++) {
+        for (const list of lists) if (list[i]) weekOrder.push(list[i]);
+    }
     const madridParts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric'
     }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
@@ -433,8 +455,8 @@
     const weekMs = 7 * 86400000;
     const start = Date.UTC(2026, 10, 30);
     const weekIndex = Math.max(0, Math.floor((today - start) / weekMs));
-    const weekly = weekIndex === 0 ? songs.reflection : songs[weekOrder[weekIndex % weekOrder.length]];
-    if (weekIndex) document.querySelector('[data-week-dedication]').textContent = weekly.detail;
+    const weekly = weekIndex < 2 ? songs[weekIndex ? 'comfort' : 'reflection'] : songs[weekOrder[(weekIndex - 2) % weekOrder.length]];
+    if (weekIndex) document.querySelector('[data-week-dedication]').textContent = weekly.album + ' · ' + weekly.detail;
     const weekDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
     const monday = start + weekIndex * weekMs;
     document.querySelector('[data-week-range]').textContent = 'Del ' + weekDate.format(monday) + ' al ' + weekDate.format(monday + 6 * 86400000);

@@ -5,7 +5,7 @@ from urllib.parse import quote, urljoin
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from itertools import groupby
-import json,re,os
+import json,re,os,unicodedata
 
 os.chdir(Path(__file__).resolve().parents[1])
 root='https://jesseyjoyesp.github.io/'
@@ -31,6 +31,13 @@ def link(n):
     assert re.fullmatch('[a-z0-9-]+',n['slug'])
     return n['slug']+'.html'
 
+def reading(n):
+    words=len(re.sub('<[^>]+>', ' ', n['contenido']).split())
+    return f'{max(1,(words+199)//200)} min de lectura'
+
+def act(n):
+    return '&amp;Joy' if n['artista']=='joy' else 'Jesse and the Supernovas'
+
 def pic(n,lead=False):
     src=e(n['imagen'])
     extra=''
@@ -46,7 +53,8 @@ def today(c):
 def concert(c):
     city=e(c['ciudad'])
     info=e(c['detalle'])
-    return f"""<li class="concert" data-timezone="{e(c['zona'])}" data-artist="{e(c['artista'])}" data-status="{e(c['estado'])}">
+    key=c['fecha']+'-'+c['artista']+'-'+re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',c['ciudad']).encode('ascii','ignore').decode().lower()).strip('-')
+    return f"""<li class="concert" id="c-{key}" data-alias="{e(c.get('alias',''))}" data-coords="{e(c.get('coordenadas',''))}" data-venue="{e(c.get('recinto',''))}" data-timezone="{e(c['zona'])}" data-artist="{e(c['artista'])}" data-status="{e(c['estado'])}">
         {stamp(c['fecha'])}
         <div><h3>{city}</h3><p>{info} · <strong>{e(c['nombre'])}</strong></p></div>
         <a href="{e(c['url'])}">{e(c['boton'])}<span class="visually-hidden"> · {city}, {c['fecha']}</span></a>
@@ -71,9 +79,9 @@ for n in news:
         <small><b>{category}</b> · {stamp(n['fecha'])}</small><span>{e(n.get('corto',n['titulo']))}</span>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
     </a></li>""")
-    reports.append(f"""<a class="report" data-category="{category}" href="{url}">
+    reports.append(f"""<a class="report" data-category="{category}" data-act="{n['artista']}" href="{url}">
         {pic(n)}
-        <div><small>{category} · {stamp(n['fecha'])}</small><h2>{title}</h2>
+        <div><small>{act(n)} · {category} · {stamp(n['fecha'])}</small><h2>{title}</h2>
         <p>{e(n['breve'])}</p><strong>Leer artículo →</strong></div></a>""")
 pages['index']=replace(pages['index'],'<ul class="news-briefs">.*?</ul>','<ul class="news-briefs">\n'+'\n'.join(briefs[:3])+'</ul>')
 filters=''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}">{e(cat)}</button>' for i,cat in enumerate(['Todas',*dict.fromkeys(n['categoria'] for n in news)]))
@@ -117,7 +125,7 @@ def share_buttons(url):
 def suggestion(item):
     return f"""<a class="report" href="{link(item)}">
         {pic(item)}
-        <div><small>{e(item['categoria'])} · {stamp(item['fecha'])}</small>
+        <div><small>{act(item)} · {e(item['categoria'])} · {stamp(item['fecha'])}</small>
         <strong>{e(item.get('corto',item['titulo']))}</strong></div>
     </a>"""
 
@@ -167,16 +175,17 @@ for n in news:
             <a class="back-news" href="novedades.html">← Últimas novedades</a>
             <header><p class="eyebrow">{e(n['categoria'])} · {'&amp;Joy' if n['artista']=='joy' else 'Jesse and the Supernovas'}</p>
                 <h1>{title}</h1>
-                <p class="byline">{club} · {stamp(n['fecha'],True)}</p>
+                <p class="byline">{club} · {stamp(n['fecha'],True)} · {reading(n)}</p>
             </header>
             {pic(n,True)}
             {n['contenido']}
             <div class="story-share" role="group" aria-label="Compartir artículo">
                 <strong>Compartir</strong>
                 {share_buttons(shared)}
+                <button class="share-article" type="button" aria-label="Copiar enlace" title="Copiar enlace" hidden><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H5Q3 3 3 5V15H5"/></svg></button>
             </div>
             <nav class="related" aria-labelledby="related-title">
-                <h2 id="related-title">También te puede interesar</h2>
+                <h2 id="related-title">Sigue leyendo</h2>
                 <div class="related-grid">{related}</div>
                 <a class="all-news" href="novedades.html">Ver todas las novedades <span aria-hidden="true">→</span></a>
             </nav>
@@ -214,7 +223,7 @@ def metadata(name,s):
     if name=='conciertos':
         for c in shows:
             if date.fromisoformat(c['fecha'])<today(c):continue
-            add('MusicEvent',name=c['nombre']+' · '+c['detalle'],startDate=c['fecha'],url=c['url'],location={'@type':'Place','name':c.get('recinto',c['ciudad']),'address':c['ciudad']},performer={'@type':'MusicGroup' if c['artista']=='supernovas' else 'Person','name':c['nombre']})
+            add('MusicEvent',name=c['nombre']+' · '+c['detalle'],startDate=c['fecha'],url=c['url'],location={'@type':'Place',**({'name':c['recinto']} if c.get('recinto') else {}),'address':{'@type':'PostalAddress','addressLocality':c['ciudad'].split(',')[0],'addressCountry':{'México':'MX','EE. UU.':'US','Canadá':'CA','España':'ES'}.get(c['ciudad'].split(', ')[-1],c['ciudad'].split(', ')[-1])}},performer={'@type':'MusicGroup' if c['artista']=='supernovas' else 'Person','name':c['nombre']})
     if name=='novedades':
         add('ItemList',itemListElement=[{'@type':'ListItem','position':i,'url':root+link(n)} for i,n in enumerate(news,1)])
     tags={'og:title':title,'og:url':url,'og:type':'website','og:site_name':club,'og:locale':'es_ES','og:description':unescape(re.search('<meta name="description" content="([^"]+)',s)[1])}
@@ -254,3 +263,7 @@ output={name:render(name,s) for name,s in pages.items()}
 for name,s in output.items():Path(name+'.html').write_text(s)
 urls=[root+('' if k=='index' else k+'.html') for k in pages]
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n')
+
+if __name__=='__main__':
+    from comprobar import check
+    check()

@@ -13,6 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const day = row.querySelector('time').dateTime;
         const place = row.querySelector('h3').lastChild.textContent;
         const details = row.querySelector('p').textContent;
+        const performer = row.querySelector('strong').textContent;
+        const url = new URL(location.pathname, location.origin);
+        url.hash = row.id;
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.className = 'save-date';
+        share.textContent = 'Compartir';
+        share.setAttribute('aria-label', 'Compartir ' + place + ' · ' + day);
+        share.onclick = () => shareLink(url.href, performer + ' · ' + place + ' · ' + day, share);
         const save = document.createElement('button');
         save.className = 'save-date';
         save.type = 'button';
@@ -24,8 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const event = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Un Besito Mas//Agenda//ES','BEGIN:VEVENT',
                 'UID:'+day+'-'+row.dataset.artist+'-'+encodeURIComponent(place)+'@jesseyjoyesp.github.io',
                 'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day.replaceAll('-',''),
-                'SUMMARY:'+clean((row.dataset.artist==='joy'?'&Joy':'Jesse and the Supernovas')+' · '+place),
-                'LOCATION:'+clean(place),'DESCRIPTION:'+clean(details),'URL:'+row.querySelector('a').href,
+                'SUMMARY:'+clean(performer+' · '+place),
+                'LOCATION:'+clean([row.dataset.venue,place].filter(Boolean).join(', ')),'DESCRIPTION:'+clean(details),'URL:'+row.querySelector('a').href,
                 'END:VEVENT','END:VCALENDAR',''];
             // RFC 5545: cada línea física admite como máximo 75 octetos.
             const encoder = new TextEncoder();
@@ -45,7 +54,18 @@ document.addEventListener('DOMContentLoaded', () => {
             link.click();
             setTimeout(()=>URL.revokeObjectURL(link.href),30000);
         };
-        row.querySelector('div').append(save);
+        const actions = document.createElement('div');
+        actions.className = 'date-actions';
+        actions.append(save, share);
+        if(navigator.share) {
+            const copy=share.cloneNode();
+            copy.textContent='Copiar';
+            copy.classList.add('copy-only');
+            copy.setAttribute('aria-label','Copiar enlace de '+place+' · '+day);
+            copy.onclick=()=>shareLink(url.href,performer,copy);
+            actions.append(copy);
+        }
+        row.querySelector('div').append(actions);
     }
     const bar = document.querySelector('[data-filters]');
     const form = bar.querySelector('form');
@@ -98,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             details.after(badge);
             return {
                 month: key,
-                text: normalize(content),
+                text: normalize(content + ' ' + row.dataset.alias),
                 row,
                 country: countryCode,
                 artist: name
@@ -112,7 +132,33 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/México/i.test(content) || timezone === 'America/Mexico_City') return 'mx';
         return 'other';
     }
+    const all = groups.flatMap(group => group.concerts);
+    document.querySelector('.agenda-tools').hidden = false;
+    document.querySelector('#spain-status').textContent = all.some(c=>c.country==='es')
+        ? 'Hay fechas en España. Selecciona España en el filtro de país.' : 'Sin próximas fechas anunciadas en España.';
+    const fields = [country,artist,season,month,search];
+    const expanded = new Map();
+    function focusDate(row) {
+        const panel = row.closest('ol');
+        let marker = row.previousElementSibling;
+        while (marker && !marker.matches('.month-heading')) marker = marker.previousElementSibling;
+        if (!panel || !marker) return;
+        const button = marker.querySelector('button');
+        if (button.getAttribute('aria-expanded') === 'false') button.click();
+        row.tabIndex = -1;
+        row.focus({preventScroll:true});
+        row.scrollIntoView({block:'center'});
+    }
     function filterDates() {
+        const url = new URL(location.href);
+        for (const field of fields) {
+            if (field.value) url.searchParams.set(field.name, field.value);
+            else url.searchParams.delete(field.name);
+        }
+        if (url.hash.startsWith('#c-') && fields.some(f=>f.value)) url.hash = '#fechas';
+        if (url.href !== location.href) history.replaceState(history.state,'',url);
+        const batches = new Map();
+        const matchesList = [];
         let total = 0;
         const query = normalize(search.value);
         let first = null;
@@ -136,12 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         marker.className = 'month-heading';
                         const toggle = document.createElement('button');
                         batch = [];
-                        setupMonth(toggle, months.get(concert.month), batch);
+                        batches.set(concert.month,{toggle,batch});
                         marker.append(toggle);
                         concert.row.before(marker);
                         previousMonth = concert.month;
                     }
                     batch.push(concert.row);
+                    matchesList.push(concert);
                     first ||= concert.row;
                     matches++;
                 }
@@ -149,6 +196,15 @@ document.addEventListener('DOMContentLoaded', () => {
             year.hidden = matches === 0;
             total += matches;
         }
+        let index = 0;
+        for (const [key,{toggle,batch}] of batches) {
+            setupMonth(toggle, months.get(key) + ' · ' + batch.length, batch);
+            const open = !!query || !!month.value || (expanded.get(key) ?? index < 2);
+            if (!open) toggle.click();
+            toggle.addEventListener('click',()=>expanded.set(key,toggle.getAttribute('aria-expanded')==='true'));
+            index++;
+        }
+        renderPlanner(matchesList, focusDate, months);
         coming.hidden = !first;
         if (first) {
             first.classList.add('nearest');
@@ -162,32 +218,123 @@ document.addEventListener('DOMContentLoaded', () => {
             total === 1 ? '1 concierto' : total + ' conciertos';
         reset.hidden = !season.value && !country.value && !artist.value && !month.value && !search.value;
     }
-    if (!groups.length) return;
+
     const includedCountries = new Set(groups.flatMap(group => group.concerts.map(concert => concert.country)));
     for (const option of country.options) {
         if (option.value) option.hidden = !includedCountries.has(option.value);
-    }
-    const initialArtist = new URLSearchParams(location.search).get('artista');
-    if ([...artist.options].some(option => option.value === initialArtist)) {
-        artist.value = initialArtist;
     }
     const seasons = new Set([...months.keys()].map(key => key.slice(0,4)));
     for (const year of seasons) season.add(new Option(year,year));
     if (seasons.size < 2) season.parentElement.hidden = true;
     months.forEach((label, key) => month.add(new Option(label, key)));
-    bar.hidden = false;
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+        const value = params.get(field.name);
+        if (value && (field===search || [...field.options].some(o=>o.value===value))) field.value = value;
+    }
+    const more = form.querySelector('.more-filters');
+    const wide = matchMedia('(min-width: 60rem)');
+    const syncFilters = () => { more.open=wide.matches || fields.some(f=>f!==search && f.value); };
+    syncFilters();
+    wide.addEventListener('change',syncFilters);
+    bar.hidden = !groups.length;
     form.addEventListener('submit', event => event.preventDefault());
     search.addEventListener('input', filterDates);
-    form.addEventListener('change', filterDates);
+    form.addEventListener('change', event => { if(event.target!==search) filterDates(); });
     form.addEventListener('reset', () => {
+        expanded.clear();
         const url = new URL(location.href);
         if (url.searchParams.has('artista')) {
             url.searchParams.delete('artista');
             history.replaceState(history.state, '', url);
         }
-        country.focus();
+        search.focus();
         requestAnimationFrame(filterDates);
     });
     filterDates();
+    function visitDate() {
+        if (!location.hash.startsWith('#c-')) return;
+        const target = document.getElementById(location.hash.slice(1));
+        if (all.some(c=>c.row===target)) focusDate(target);
+        else document.querySelector('#agenda-notice').textContent = 'Esta fecha ya no está disponible. Consulta las próximas citas.';
+    }
+    window.addEventListener('hashchange', visitDate);
+    visitDate();
     if (location.hash === "#fechas") bar.scrollIntoView();
 });
+
+// El mapa usa coordenadas de ciudad, nunca posiciones personales.
+function renderPlanner(events, focusDate, months) {
+    const picker = document.querySelector('#grid-month');
+    const days = document.querySelector('.days');
+    const map = document.querySelector('#tour-map');
+    const caption = document.querySelector('#map-caption');
+    const previous = picker.value;
+    const keys = [...new Set(events.map(c=>c.month))];
+    document.querySelector('#planner').hidden = !keys.length;
+    picker.replaceChildren(...keys.map(k=>new Option(months.get(k),k)));
+    if (keys.includes(previous)) picker.value = previous;
+    function draw() {
+        days.replaceChildren();
+        map.replaceChildren();
+        caption.replaceChildren();
+        if (!picker.value) return;
+        const [year, month] = picker.value.split('-').map(Number);
+        const first = (new Date(year,month-1,1).getDay()+6)%7;
+        for (const label of ['L','M','X','J','V','S','D']) {
+            const cell=document.createElement('b');
+            cell.textContent=label;
+            days.append(cell);
+        }
+        const entries = events.filter(c=>c.month===picker.value);
+        function select(list) {
+            caption.replaceChildren();
+            for (const {row} of list) {
+                const link = document.createElement('button');
+                link.type='button';
+                link.textContent=row.querySelector('time').getAttribute('aria-label')+' · '+row.querySelector('h3').textContent+' →';
+                link.onclick=()=>focusDate(row);
+                caption.append(link);
+            }
+        }
+        for (let d=1;d<=new Date(year,month,0).getDate();d++) {
+            const list=entries.filter(c=>Number(c.row.querySelector('time').dateTime.slice(-2))===d);
+            const cell=document.createElement(list.length?'button':'span');
+            cell.textContent=d;
+            if(d===1) cell.style.gridColumnStart=first+1;
+            if(list.length) {
+                cell.setAttribute('aria-label', d+' · '+list.map(c=>c.row.querySelector('h3').textContent).join(', '));
+                cell.onclick=()=>{select(list);if(list.length===1) focusDate(list[0].row);};
+            }
+            days.append(cell);
+        }
+        // Mantener los objetivos táctiles separados incluso con el mapa cerrado.
+        const pins=[];
+        for (const item of entries) {
+            const {row}=item;
+            if (!row.dataset.coords) continue;
+            const [lat,lon]=row.dataset.coords.split(' ').map(Number);
+            if (lon < -131 || lon > -67 || lat<12 || lat>52) continue;
+            const x=(lon+131)/64;
+            const y=(52-lat)/40;
+            const nearby=pins.find(p=>Math.hypot(p.x-x,.75*(p.y-y)) < .145);
+            if(nearby) nearby.list.push(item);
+            else pins.push({x,y,list:[item]});
+        }
+        for(const {x,y,list} of pins) {
+            const pin=document.createElement('button');
+            pin.type='button';
+            pin.textContent=list.length===1 ? Number(list[0].row.querySelector('time').dateTime.slice(-2)) : '+'+list.length;
+            pin.style.left=x*100+'%';
+            pin.style.top=y*100+'%';
+            pin.title=list.map(c=>c.row.querySelector('h3').textContent).join(' · ');
+            pin.setAttribute('aria-label','Ver fechas de '+pin.title);
+            pin.onclick=()=>{select(list);caption.querySelector('button').focus();};
+            map.append(pin);
+        }
+        map.hidden=!map.childElementCount;
+        select(entries.slice(0,1));
+    }
+    picker.onchange=draw;
+    draw();
+}

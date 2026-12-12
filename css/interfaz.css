@@ -81,7 +81,7 @@ summary::-webkit-details-marker {display:none}
 .calendar-filter-status {flex-wrap:wrap;gap:.75rem;grid-column:1/-1}
 @media(min-width:60rem){.calendar-filters:has([name=temporada]) {grid-template-columns:1.4fr 1fr 1fr .75fr 1fr}}
 @media(max-width:45rem){
-    .calendar-filters label:has([name=mes]) {grid-column:1/-1}
+
     .calendar-page .concert {padding:.75rem 0}
     .calendar-page .concert .save-date {margin-bottom:-.4rem}
     .music-nav a {font-size:.85rem}
@@ -101,3 +101,15 @@ summary::-webkit-details-marker {display:none}
 #unete label {line-height:1.4}
 #unete summary {cursor:pointer;min-height:44px;padding-block:.65rem}
 #unete input {width:100%;font-size:1rem}
+@media(max-width:310px){
+  body {overflow-wrap:anywhere}
+  body * {min-width:0}
+  .calendar-page .calendar-filters,.calendar-page .concert-list .concert:not([hidden]),.project-page .mini-tour .concert:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+  .project-page .music-nav,.calendar-filter-status {flex-wrap:wrap}
+  .calendar-page .calendar-filters select,.calendar-page .calendar-filters input {max-width:100%}
+}
+@media(min-width:60rem){
+ .calendar-page .calendar-filters:has([name=temporada]) {grid-template-columns:1.4fr 3.75fr}
+ .calendar-page .calendar-filters .more-filters {display:block;grid-column:2;min-width:0}
+ .calendar-page .more-filters>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
+}

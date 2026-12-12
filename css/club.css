@@ -58,18 +58,14 @@ html { scroll-padding-top:5.7rem; }
 #tu-cancion .quiz-card { background:#fff; border-color:var(--line); }
 #conciertos .next-date:not([hidden]) { display:inline-block; padding:.45rem 1rem; border-radius:2rem; color:var(--deep); background:var(--gold); font-weight:700; margin-block:1rem; }
 
-#discografia .release-timeline li { background:transparent; border:0; padding-inline:0; }
 #discografia .album-cover { width:min(100%,21rem); box-shadow:0 .9rem 2rem #4a17262b; border-radius:.7rem; }
 #discografia .album-info time { color:var(--accent); letter-spacing:.12em; }
-#discografia .timeline-controls { background:#ead1ca; }
-#discografia .timeline-controls[hidden] { display:none; }
 #discografia .album-info .secondary-button, .artist-content > a {
     background:var(--accent); color:var(--paper); padding:.65rem 1.15rem;
     border-radius:3rem; text-decoration:none; font-weight:650;
 }
 #discografia .album-info .secondary-button:hover,.artist-content > a:hover { background:var(--deep); }
 @media(min-width:45.01rem) {
-    #discografia .release-timeline li { grid-template-columns:minmax(0,21rem) 1fr; }
 }
 .artist-card { display:flex; flex-direction:column; overflow:hidden; }
 .artist-content { flex:1; display:flex; flex-direction:column; align-items:start; }
@@ -150,7 +146,6 @@ html { scroll-padding-top:5.7rem; }
     background:radial-gradient(ellipse at 0 0,#661d37,transparent 65%),var(--concert-ink);
     box-shadow:0 16px 38px #3712221c;
 }
-#discografia .timeline-controls { background:#ebdcd3; }
 #discografia .album-cover { margin-block:.8rem; }
 #unete .join-contact { background:var(--paper); }
 .footer-links { border-bottom:1px solid #ffd5ad40; padding-bottom:1.75rem; max-width:65rem; }
@@ -252,4 +247,16 @@ html { scroll-padding-top:5.7rem; }
 @media(max-width:56rem) {
     #conciertos .concert-background { height:auto; aspect-ratio:16/9; margin-inline:-1.05rem; }
     #conciertos .concert-background img { height:auto; transform:none; }
+}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#nosotros details {margin:1rem 0}
+#nosotros summary {font-weight:650;color:var(--accent);cursor:pointer;padding:.6rem 0}
+.club-home .participa {background:var(--rose);padding-block:1rem}
+.club-home .participa .section {padding-block:clamp(1.2rem,3vw,2.4rem)}
+.club-home .participa .weekly-inner {border-top:1px solid var(--line);padding-top:2rem}
+.club-home .duo-feature {padding-block:clamp(2rem,4vw,4rem)}
+@media(max-width:700px){
+ .club-home .section:is(#proyectos,#nosotros,#unete) {padding-block:1.65rem}
+ .club-home .participa .section {padding-block:1.2rem}
+ .club-home .participa .weekly-inner {padding-top:1.5rem}
 }

@@ -36,11 +36,11 @@
     border-block:1px solid var(--line); color:var(--accent);
 }
 .story-share strong { margin-right:.45rem; font-size:.96rem; color:var(--ink); }
-.story-share a {
+.story-share :is(a,button:not([hidden])) {
     flex:0 0 44px; height:44px; display:grid; place-items:center;
     border-radius:50%; background:var(--rose); color:var(--accent);
 }
-.story-share a:is(:hover,:focus-visible) { background:var(--accent); color:white; }
+.story-share :is(a,button):is(:hover,:focus-visible) { background:var(--accent); color:white; }
 .story-share a:focus-visible,.related a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .related { margin:clamp(2rem,5vw,3rem) auto 0; }
 .related h2 { font:normal clamp(1.75rem,4vw,2.55rem)/1.1 var(--display); letter-spacing:-.03em; text-wrap:balance; margin-bottom:1.4rem; }
@@ -60,3 +60,8 @@
     .related small { font-size:.75rem; }
     .related strong { font-size:clamp(1.1rem,4.7vw,1.36rem); }
 }
+.share-article {cursor:pointer;border:none}
+.story-share+[role=status] {display:block;text-align:center}
+.related .report {padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.related .report strong {line-height:1.2}
+@media(max-width:390px){.story-share strong {position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}

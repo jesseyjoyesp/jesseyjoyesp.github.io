@@ -86,3 +86,35 @@
     .calendar-filters { gap:.6rem; }
     .calendar-page .concert-calendar { padding-top:1rem; }
 }
+.agenda-tools {padding:1rem 0;color:var(--ink);font-size:.95rem}
+.agenda-tools summary {padding:.9rem 0;cursor:pointer;font-weight:650;color:var(--wine)}
+.agenda-tools select {font:inherit;max-width:100%;padding:.6rem;border-radius:.6rem;color:var(--ink);background:white}
+.planner-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem;align-items:center}
+.days {display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center;margin-top:1rem}
+.days>* {padding:.46rem 0}
+#tour-map {position:relative;background:url(../images/norteamerica.svg) center/cover;aspect-ratio:4/3;border-radius:1rem}
+.agenda-tools button {border:none;color:white;background:var(--wine);font:600 .94rem system-ui;cursor:pointer;border-radius:2rem}
+#tour-map button {position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:1px solid white;font-size:.81rem}
+#tour-map button:is(:hover,:focus) {z-index:2;background:var(--deep)}
+#map-caption button {padding:.7rem 1rem;margin-top:.7rem}
+.calendar-page .concert .date-actions {display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center}
+.calendar-page .concert:is(:target,:focus) {outline:3px solid var(--wine);outline-offset:2px}
+.calendar-page .concert a[data-status="anuncio"] {background:var(--paper);color:var(--wine);border:1px solid}
+.calendar-page .concert a[data-status="agotado"] {background:#574b52}
+@media(max-width:44rem){.calendar-filters .city-search{grid-column:1/-1}.calendar-page .concert-list .concert:not([hidden]){padding-block:.8rem}.agenda-tools select{display:block;width:100%}}
+#tour-map button {width:34px;height:34px}
+#map-caption {display:flex;flex-wrap:wrap;gap:.45rem}
+#map-caption button {font-size:.875rem;min-height:44px}
+@media(max-width:310px){#tour-map {display:none}}
+.more-filters {grid-column:1/-1}
+.more-filters summary {padding:.6rem 0;color:var(--wine);font-weight:600;cursor:pointer}
+.more-filters>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.calendar-page .month-heading button {text-transform:none}
+@media(min-width:60rem){
+ .more-filters summary {display:none}
+}
+@media(max-width:59.99rem){
+ .calendar-filters label.city-search {grid-column:1/-1}
+ .more-filters:has(label[hidden]) label:last-child {grid-column:1/-1}
+}
+@media(max-width:310px){.more-filters>div {grid-template-columns:1fr}}

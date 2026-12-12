@@ -5,3 +5,10 @@
 .artist-social .social-group a:is(:hover,:focus-visible) {background:var(--project-accent);color:var(--project-bg)}
 .artist-social .social-group a:focus-visible {outline-color:var(--project-accent)}
 @media(max-width:35rem){.artist-social .social-group {flex-direction:column;align-items:flex-start;gap:.8rem}}
+.project-page .latest-story {padding-inline:max(var(--gutter),calc((100% - 68rem)/2))}
+.project-page .music-nav {padding-inline:.4rem;flex-wrap:wrap}
+.project-page .live-jump {display:none}
+.project-page--supernovas #agenda:has(.mini-tour:empty) {padding-block:1.5rem}
+.project-page--supernovas #agenda:has(.mini-tour:empty) h2 {font-size:1.6rem}
+.project-page--supernovas #agenda:has(.mini-tour:empty) .music-button {display:none}
+.project-page--supernovas #agenda:has(.mini-tour:empty) .live-jump {display:inline-block;color:var(--project-accent);padding:.6rem 0}

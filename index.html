@@ -31,14 +31,14 @@
     }
     </script>
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
-    <script defer src="js/inicio.js?v=f4c072998"></script>
-    <script defer src="js/club.js?v=4d5e98cc8"></script>
+    <script defer src="js/inicio.js?v=a19d23ef9"></script>
+    <script defer src="js/club.js?v=e890783d3"></script>
 
     <!-- club:start -->
-    <link rel="stylesheet" href="css/base.css?v=fc21cc851">
-    <link rel="stylesheet" href="css/inicio.css?v=b83cec943">
-    <link rel="stylesheet" href="css/club.css?v=0ddf7ce97">
-    <link rel="stylesheet" href="css/interfaz.css?v=c130aa902">
+    <link rel="stylesheet" href="css/base.css?v=6bb199013">
+    <link rel="stylesheet" href="css/inicio.css?v=227d6d10e">
+    <link rel="stylesheet" href="css/club.css?v=c2d5c4e29">
+    <link rel="stylesheet" href="css/interfaz.css?v=8b02b6fe0">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[]}</script>
     <!-- club:end -->
 </head>
@@ -150,15 +150,15 @@
             <p class="eyebrow">Música en directo</p>
             <h2 id="concerts-title">Próximos conciertos</h2>
             <p class="next-date" hidden></p>
-            <ol class="concert-list" data-next-concerts><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+            <ol class="concert-list" data-next-concerts><li class="concert" id="c-2026-12-12-joy-guadalajara-mexico" data-alias="" data-coords="20.67 -103.35" data-venue="Arena Guadalajara" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
         <time datetime="2026-12-12">12 dic 2026</time>
         <div><h3>Guadalajara, México</h3><p>Arena Guadalajara · ¿Con quién se queda el reno? · <strong>Joy Huerta · Jesse &amp; Joy</strong></p></div>
         <a href="https://www.superboletos.com/landing-evento/hlbXQax5HVeCz1O3LPAK2Q">Ver entradas<span class="visually-hidden"> · Guadalajara, México, 2026-12-12</span></a>
-    </li><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+    </li><li class="concert" id="c-2027-02-12-joy-toluca-mexico" data-alias="" data-coords="19.28 -99.66" data-venue="Teatro Morelos" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
         <time datetime="2027-02-12">12 feb 2027</time>
         <div><h3>Toluca, México</h3><p>Teatro Morelos · El amor de México · <strong>&amp;Joy</strong></p></div>
         <a href="https://www.eticket.mx/masinformacion.aspx?idevento=36243">Ver entradas<span class="visually-hidden"> · Toluca, México, 2027-02-12</span></a>
-    </li><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="anuncio">
+    </li><li class="concert" id="c-2027-02-13-joy-guadalajara-mexico" data-alias="" data-coords="20.67 -103.35" data-venue="" data-timezone="America/Mexico_City" data-artist="joy" data-status="anuncio">
         <time datetime="2027-02-13">13 feb 2027</time>
         <div><h3>Guadalajara, México</h3><p>El amor de México · <strong>&amp;Joy</strong></p></div>
         <a href="https://www.instagram.com/p/Dg1KkwWRlpj/">Ver anuncio de &amp;Joy<span class="visually-hidden"> · Guadalajara, México, 2027-02-13</span></a>
@@ -166,6 +166,15 @@
             <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver la agenda completa de conciertos</a></p>
             </div>
             <p class="concert-credit">Viña del Mar 2026 · <a href="https://www.pudahuel.cl/noticias/2026/02/al-ritmo-de-corre-por-las-dos-gaviotas-el-show-de-jesse-joy-que-hizo-llorar-a-todo-vina-2026/">Radio Pudahuel</a></p>
+        </section>
+
+        <section id="discografia" class="section duo-feature" aria-labelledby="duo-title">
+            <img src="images/jesse-joy.avif" width="1200" height="675" alt="Jesse y Joy en concierto" loading="lazy">
+            <div><p class="eyebrow">Nuestra historia</p>
+                <h2 id="duo-title">Jesse &amp; Joy</h2>
+                <p>De «Espacio sideral» a «Lo que nos faltó decir». Recorre sus discos, videoclips y conciertos en España.</p>
+                <a href="jesse-y-joy.html">Descubre su historia →</a>
+            </div>
         </section>
 
         <section id="nosotros" class="section about">
@@ -176,17 +185,25 @@
                 </div>
                 <div>
                     <p>Somos el club de fans oficial de Jesse &amp; Joy en España. Aquí compartimos canciones, organizamos quedadas y nos encontramos antes de los conciertos.</p>
+                    <details><summary>Nuestra historia y cómo participar</summary>
+                    <p>El club lleva el nombre de «Un besito más», la canción que Jesse y Joy grabaron con Juan Luis Guerra. En España nos encontramos a través de su música, en las colas de los conciertos y en las quedadas que organizamos.</p>
+                    <p>Puedes <a href="jesse-y-joy.html#conciertos-espana">recordar las visitas del dúo a España</a>, compartir tu experiencia en <a href="https://www.instagram.com/jesseyjoyesp/">Instagram</a> o <a href="#unete">sumarte al club</a>.</p></details>
                     <p>Aquí caben quienes se saben «Espacio sideral» de memoria y quienes acaban de descubrir al dúo. ¿Qué canción te trajo hasta aquí?</p>
                     <p><a class="secondary-button" href="#tu-cancion">Descubre tu canción de hoy</a></p>
                 </div>
             </div>
         </section>
 
+        <div class="participa" role="group" aria-label="Música para ti">
+        <div class="music-choice" hidden>
+            <a href="#tu-cancion">Tu canción</a>
+            <a href="#cancion-semanal">Esta semana</a>
+        </div>
         <section id="tu-cancion" class="section song-quiz" aria-labelledby="quiz-title">
             <div class="quiz-layout">
                 <div class="quiz-intro">
                     <h2 id="quiz-title">¿Qué canción de Jesse &amp; Joy eres hoy?</h2>
-                    <p>Responde a las preguntas y descubre qué canción de Jesse &amp; Joy va con tu día.</p>
+                    <p>Elige tres respuestas y descubre tu canción.</p>
                 </div>
                 <div class="quiz-card">
                     <noscript>Activa JavaScript para jugar.</noscript>
@@ -248,16 +265,10 @@
             </div>
         </section>
 
-        <section id="discografia" class="section duo-feature" aria-labelledby="duo-title">
-            <img src="images/jesse-joy.avif" width="1200" height="675" alt="Jesse y Joy en concierto" loading="lazy">
-            <div><p class="eyebrow">Nuestra historia</p>
-                <h2 id="duo-title">Jesse &amp; Joy</h2>
-                <p>De «Espacio sideral» a «Lo que nos faltó decir». Recorre sus discos, videoclips y conciertos en España.</p>
-                <a href="jesse-y-joy.html">Descubre su historia →</a>
-            </div>
-        </section>
 
 
+
+        </div>
         <section id="unete" class="section join" aria-labelledby="join-title">
             <div class="join-panel">
                 <div>
@@ -277,15 +288,15 @@
                         <fieldset disabled>
                             <div class="join-name">
                                 <div><label for="fan-name">Nombre</label><input id="fan-name" name="Nombre" autocomplete="given-name" maxlength="60" required></div>
-                                <div><label for="fan-last-name">Apellidos</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90" required></div>
+                                <div><label for="fan-last-name">Apellidos (opcional)</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90"></div>
                             </div>
                             <label for="fan-email">Correo electrónico</label>
                             <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-                            <label for="fan-country">País</label>
-                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60" required>
+                            <label for="fan-country">País (opcional)</label>
+                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60">
                             <details id="privacidad">
                                 <summary>Cómo se usan tus datos</summary>
-                                <p>Un Besito Más España recibe tu nombre, apellidos, correo y país a través de <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> para gestionar tu solicitud y contactar contigo. No compartas información sensible en este formulario. Para consultar, corregir o pedir que se eliminen tus datos, escribe al <a href="https://www.instagram.com/jesseyjoyesp/">club en Instagram</a>.</p>
+                                <p>Un Besito Más España recibe tu nombre y correo, además de los datos opcionales que indiques a través de <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> para gestionar tu solicitud y contactar contigo. No compartas información sensible en este formulario. Para consultar, corregir o pedir que se eliminen tus datos, escribe al <a href="https://www.instagram.com/jesseyjoyesp/">club en Instagram</a>.</p>
                             </details>
                             <button class="primary-button" type="submit">Enviar solicitud</button>
                         </fieldset>
@@ -333,7 +344,7 @@
 
     </footer>
 
-    <script src="js/script.js?v=759a3c0c2" defer></script>
+    <script src="js/script.js?v=210332a82" defer></script>
 
 
 

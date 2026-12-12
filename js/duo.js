@@ -29,7 +29,11 @@ records.forEach((card, i) => {
     button.type = 'button';
     button.textContent = year;
     button.setAttribute('aria-label', year + ' · ' + card.querySelector('h3').textContent);
-    button.onclick = () => selectAlbum(i);
+    button.onclick = () => chooseRecord(i);
+    const thumb=new Image(144,144);
+    thumb.alt="";
+    thumb.src=card.querySelector("img").src.replace(".webp","-mini.webp");
+    button.prepend(thumb);
     years.append(button);
     const target = reels.findIndex(reel => reel.dataset.year === year);
     if (target < 0) return;
@@ -41,4 +45,27 @@ records.forEach((card, i) => {
     };
 });
 years.hidden = false;
-selectAlbum(0);
+const controls = document.querySelector('.record-controls');
+let activeRecord = 0;
+function chooseRecord(index, updateURL=true) {
+    activeRecord=(index+records.length)%records.length;
+    selectAlbum(activeRecord);
+    const card=records[activeRecord];
+    controls.querySelector('span').textContent=card.dataset.albumYear+' · '+card.querySelector('h3').textContent;
+    if(updateURL) {
+        const url=new URL(location.href);
+        url.searchParams.set('disco',card.dataset.albumYear);
+        history.replaceState(history.state,'',url);
+    }
+    const selected=years.children[activeRecord];
+    years.scrollLeft=selected.offsetLeft-(years.clientWidth-selected.offsetWidth)/2;
+}
+controls.hidden=false;
+controls.firstElementChild.onclick=()=>chooseRecord(activeRecord-1);
+controls.lastElementChild.onclick=()=>chooseRecord(activeRecord+1);
+const recordParam=new URL(location.href).searchParams.get('disco');
+chooseRecord(Math.max(0,records.findIndex(r=>r.dataset.albumYear===recordParam)),false);
+const dayInSpain=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()).slice(5);
+const milestones=[...document.querySelectorAll('[data-anniversary]')];
+const next=milestones.find(m=>m.dataset.anniversary>=dayInSpain)||milestones[0];
+document.querySelector('#milestone').textContent=(next.dataset.anniversary===dayInSpain?'Hoy recordamos el ':'Próximo aniversario del ')+next.textContent;

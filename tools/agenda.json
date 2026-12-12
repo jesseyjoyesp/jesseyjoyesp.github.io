@@ -9,7 +9,9 @@
     "url": "https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-06-12-2026/event/3D00653488A814E6",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Nacional"
+    "recinto": "Auditorio Nacional",
+    "coordenadas": "19.43 -99.13",
+    "alias": "CDMX DF Mexico City"
   },
   {
     "fecha": "2026-12-10",
@@ -21,7 +23,9 @@
     "url": "https://los40.com.mx/especiales/TitanesDeLaRadioElConciertoCDMX/",
     "boton": "Cómo conseguir pases",
     "estado": "venta",
-    "recinto": "Arena CDMX"
+    "recinto": "Arena CDMX",
+    "coordenadas": "19.43 -99.13",
+    "alias": "CDMX DF Mexico City"
   },
   {
     "fecha": "2026-12-11",
@@ -33,7 +37,8 @@
     "url": "https://www.superboletos.com/landing-evento/Ezm7zY2HZxRJCKf1GGTJhw",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Arena Monterrey"
+    "recinto": "Arena Monterrey",
+    "coordenadas": "25.69 -100.32"
   },
   {
     "fecha": "2026-12-12",
@@ -45,7 +50,8 @@
     "url": "https://www.superboletos.com/landing-evento/hlbXQax5HVeCz1O3LPAK2Q",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Arena Guadalajara"
+    "recinto": "Arena Guadalajara",
+    "coordenadas": "20.67 -103.35"
   },
   {
     "fecha": "2027-02-12",
@@ -57,7 +63,8 @@
     "url": "https://www.eticket.mx/masinformacion.aspx?idevento=36243",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Teatro Morelos"
+    "recinto": "Teatro Morelos",
+    "coordenadas": "19.28 -99.66"
   },
   {
     "fecha": "2027-02-13",
@@ -68,7 +75,8 @@
     "detalle": "El amor de México",
     "url": "https://www.instagram.com/p/Dg1KkwWRlpj/",
     "boton": "Ver anuncio de &Joy",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "20.67 -103.35"
   },
   {
     "fecha": "2027-02-14",
@@ -80,7 +88,9 @@
     "url": "https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-14-02-2027/event/3D006550C8B7B593",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Nacional"
+    "recinto": "Auditorio Nacional",
+    "coordenadas": "19.43 -99.13",
+    "alias": "CDMX DF Mexico City"
   },
   {
     "fecha": "2027-02-18",
@@ -89,10 +99,11 @@
     "nombre": "&Joy",
     "ciudad": "Tuxtla Gutiérrez, México",
     "detalle": "Polyforum Tuxtla · El amor de México",
-    "url": "https://tusboletos.mx/evento/jesse-y-joy-el-amor-de-mexico-tuxtla",
+    "url": "https://tusboletos.mx/evento/y-joy-el-amor-de-mexico-tuxtla",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Polyforum Tuxtla"
+    "recinto": "Polyforum Tuxtla",
+    "coordenadas": "16.75 -93.12"
   },
   {
     "fecha": "2027-02-20",
@@ -104,7 +115,8 @@
     "url": "https://www.eticket.mx/masinformacion.aspx?idevento=36244",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Josefa Ortiz de Domínguez"
+    "recinto": "Auditorio Josefa Ortiz de Domínguez",
+    "coordenadas": "20.59 -100.39"
   },
   {
     "fecha": "2027-02-25",
@@ -115,7 +127,8 @@
     "detalle": "El amor de México",
     "url": "https://sgproducciones.com.mx/main/eventos/joy",
     "boton": "Ver anuncio de la promotora",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "25.79 -108.99"
   },
   {
     "fecha": "2027-02-26",
@@ -127,7 +140,8 @@
     "url": "https://www.instagram.com/p/Dg1EyVTjAUE/",
     "boton": "Ver anuncio de Arena Monterrey",
     "estado": "anuncio",
-    "recinto": "Arena Monterrey"
+    "recinto": "Arena Monterrey",
+    "coordenadas": "25.69 -100.32"
   },
   {
     "fecha": "2027-02-27",
@@ -139,7 +153,8 @@
     "url": "https://www.superboletos.com/landing-evento/M7O8HsRY6yU32eSYKarrzw",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Metropolitano"
+    "recinto": "Auditorio Metropolitano",
+    "coordenadas": "19.04 -98.21"
   },
   {
     "fecha": "2027-03-04",
@@ -150,7 +165,8 @@
     "detalle": "El amor de México",
     "url": "https://www.instagram.com/p/Dg1KkwWRlpj/",
     "boton": "Ver anuncio de &Joy",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "20.1 -98.76"
   },
   {
     "fecha": "2027-03-05",
@@ -161,7 +177,8 @@
     "detalle": "El amor de México",
     "url": "https://www.instagram.com/p/Dg1KkwWRlpj/",
     "boton": "Ver anuncio de &Joy",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "20.97 -89.62"
   },
   {
     "fecha": "2027-03-06",
@@ -172,7 +189,8 @@
     "detalle": "El amor de México",
     "url": "https://www.instagram.com/p/Dg1KkwWRlpj/",
     "boton": "Ver anuncio de &Joy",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "21.16 -86.85"
   },
   {
     "fecha": "2027-03-12",
@@ -184,7 +202,8 @@
     "url": "https://www.eticket.mx/masinformacion.aspx?idevento=36245",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Benito Juárez"
+    "recinto": "Auditorio Benito Juárez",
+    "coordenadas": "19.17 -96.13"
   },
   {
     "fecha": "2027-04-02",
@@ -196,7 +215,8 @@
     "url": "https://www.ticketmaster.com/jesse-joys-el-amor-de-mexico-stockton-california-04-02-2027/event/1C006562854C590F?currency-locale=es-mx",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Bob Hope Theatre"
+    "recinto": "Bob Hope Theatre",
+    "coordenadas": "37.96 -121.29"
   },
   {
     "fecha": "2027-04-03",
@@ -208,7 +228,8 @@
     "url": "https://us.atgtickets.com/events/jesse-and-joy/saroyan-theatre/",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Saroyan Theatre"
+    "recinto": "Saroyan Theatre",
+    "coordenadas": "36.74 -119.79"
   },
   {
     "fecha": "2027-04-09",
@@ -220,7 +241,8 @@
     "url": "https://www.axs.com/events/1673436/jesse-joy-el-amor-de-mexico-tickets",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Bellco Theatre"
+    "recinto": "Bellco Theatre",
+    "coordenadas": "39.74 -104.99"
   },
   {
     "fecha": "2027-04-10",
@@ -232,7 +254,8 @@
     "url": "https://www.ticketmaster.com/event/1E0065578CAE2FE4",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "The Union Event Center"
+    "recinto": "The Union Event Center",
+    "coordenadas": "40.76 -111.89"
   },
   {
     "fecha": "2027-04-12",
@@ -244,7 +267,8 @@
     "url": "https://www.ticketmaster.ca/event/11006556D606F8A2",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Queen Elizabeth Theatre"
+    "recinto": "Queen Elizabeth Theatre",
+    "coordenadas": "49.28 -123.12"
   },
   {
     "fecha": "2027-04-13",
@@ -256,7 +280,8 @@
     "url": "https://www.ticketmaster.com/event/0F006556BC11D88F",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Paramount Theatre"
+    "recinto": "Paramount Theatre",
+    "coordenadas": "47.61 -122.33"
   },
   {
     "fecha": "2027-04-14",
@@ -268,7 +293,8 @@
     "url": "https://portland5.evenue.net/events/JJAMOR",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Keller Auditorium"
+    "recinto": "Keller Auditorium",
+    "coordenadas": "45.52 -122.68"
   },
   {
     "fecha": "2027-04-16",
@@ -280,7 +306,9 @@
     "url": "https://www.ticketmaster.com/event/1C006555C9F651AC",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "The Masonic"
+    "recinto": "The Masonic",
+    "coordenadas": "37.77 -122.42",
+    "alias": "San Francisco"
   },
   {
     "fecha": "2027-04-17",
@@ -292,7 +320,9 @@
     "url": "https://www.ticketmaster.com/event/0A006556A685B207",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "YouTube Theater"
+    "recinto": "YouTube Theater",
+    "coordenadas": "33.96 -118.35",
+    "alias": "Los Ángeles Los Angeles LA"
   },
   {
     "fecha": "2027-04-18",
@@ -304,7 +334,8 @@
     "url": "https://www.ticketmaster.com/event/0A006553D964B840",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Gallagher Square at Petco Park"
+    "recinto": "Gallagher Square at Petco Park",
+    "coordenadas": "32.72 -117.16"
   },
   {
     "fecha": "2027-04-23",
@@ -316,7 +347,8 @@
     "url": "https://www.ticketmaster.com/event/19006557BCC892F0",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Arizona Financial Theatre"
+    "recinto": "Arizona Financial Theatre",
+    "coordenadas": "33.45 -112.07"
   },
   {
     "fecha": "2027-04-25",
@@ -328,7 +360,8 @@
     "url": "https://www.ticketmaster.com/jesse-joy-el-amor-de-mexico-el-paso-texas-04-25-2027/event/0C006581D5AE6264",
     "boton": "Entradas",
     "estado": "venta",
-    "recinto": "Abraham Chavez Theatre"
+    "recinto": "Abraham Chavez Theatre",
+    "coordenadas": "31.76 -106.49"
   },
   {
     "fecha": "2027-04-27",
@@ -340,7 +373,8 @@
     "url": "https://www.axs.com/events/1674889/jesse-joy-tickets?skin=acllive",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Austin City Limits Live at The Moody Theater"
+    "recinto": "Austin City Limits Live at The Moody Theater",
+    "coordenadas": "30.27 -97.74"
   },
   {
     "fecha": "2027-04-28",
@@ -352,7 +386,8 @@
     "url": "https://www.etix.com/ticket/p/89200136/jesse-joy-el-amor-de-mexico-san-antonio-boeing-center-at-tech-port",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Boeing Center at Tech Port"
+    "recinto": "Boeing Center at Tech Port",
+    "coordenadas": "29.42 -98.49"
   },
   {
     "fecha": "2027-04-30",
@@ -364,7 +399,9 @@
     "url": "https://www.ticketmaster.com/event/0C006557B2E49245",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "The Pavilion at Toyota Music Factory"
+    "recinto": "The Pavilion at Toyota Music Factory",
+    "coordenadas": "32.81 -96.95",
+    "alias": "Dallas"
   },
   {
     "fecha": "2027-05-01",
@@ -376,7 +413,9 @@
     "url": "https://www.ticketmaster.com/event/3A006556E2018A54",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Payne Arena"
+    "recinto": "Payne Arena",
+    "coordenadas": "26.1 -98.26",
+    "alias": "McAllen"
   },
   {
     "fecha": "2027-05-02",
@@ -388,7 +427,9 @@
     "url": "https://us.atgtickets.com/events/jesse-and-joy/smart-financial-centre/",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Smart Financial Centre at Sugar Land"
+    "recinto": "Smart Financial Centre at Sugar Land",
+    "coordenadas": "29.62 -95.63",
+    "alias": "Houston"
   },
   {
     "fecha": "2027-05-07",
@@ -400,7 +441,9 @@
     "url": "https://www.ticketmaster.com/event/0400655CC003A66D",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Rosemont Theatre"
+    "recinto": "Rosemont Theatre",
+    "coordenadas": "41.99 -87.87",
+    "alias": "Chicago"
   },
   {
     "fecha": "2027-05-08",
@@ -412,7 +455,8 @@
     "url": "https://www.ticketmaster.com/event/06006562E74BEE18",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Uptown Theater"
+    "recinto": "Uptown Theater",
+    "coordenadas": "39.1 -94.58"
   },
   {
     "fecha": "2027-05-13",
@@ -424,7 +468,8 @@
     "url": "https://www.ticketmaster.com/jesse-joys-el-amor-de-mexico-charlotte-north-carolina-05-13-2027/event/2D00655DC180D2DE",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Ovens Auditorium"
+    "recinto": "Ovens Auditorium",
+    "coordenadas": "35.23 -80.84"
   },
   {
     "fecha": "2027-05-14",
@@ -436,7 +481,8 @@
     "url": "https://www.ticketmaster.com/jesse-joy-miami-florida-05-14-2027/event/0D00655FDF38A0A0",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "James L Knight Center"
+    "recinto": "James L Knight Center",
+    "coordenadas": "25.76 -80.19"
   },
   {
     "fecha": "2027-05-29",
@@ -448,7 +494,9 @@
     "url": "https://www.ticketmaster.com/event/0100655DB0B828E9",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Lynn Memorial Auditorium"
+    "recinto": "Lynn Memorial Auditorium",
+    "coordenadas": "42.47 -70.95",
+    "alias": "Boston"
   },
   {
     "fecha": "2027-05-30",
@@ -460,7 +508,9 @@
     "url": "https://www.ticketmaster.com/jesse-joy-el-amor-de-mexico-new-york-new-york-05-30-2027/event/00006563DE08CD7C",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "United Palace"
+    "recinto": "United Palace",
+    "coordenadas": "40.71 -74.01",
+    "alias": "Nueva York NYC"
   },
   {
     "fecha": "2027-06-04",
@@ -472,7 +522,9 @@
     "url": "https://www.ticketmaster.com/jesse-joy-el-amor-de-mexico-elizabeth-new-jersey-06-04-2027/event/00006563E0BFD12F",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Ritz Theatre"
+    "recinto": "Ritz Theatre",
+    "coordenadas": "40.66 -74.21",
+    "alias": "Nueva Jersey New Jersey"
   },
   {
     "fecha": "2027-06-05",
@@ -483,7 +535,8 @@
     "detalle": "El amor de México",
     "url": "https://sgproducciones.com.mx/main/eventos/joy",
     "boton": "Ver anuncio de la promotora",
-    "estado": "anuncio"
+    "estado": "anuncio",
+    "coordenadas": "38.91 -77.04"
   },
   {
     "fecha": "2027-09-09",
@@ -495,7 +548,9 @@
     "url": "https://www.ticketmaster.com/jesse-joy-el-amor-de-mexico-albuquerque-new-mexico-09-09-2027/event/1E006564B2073E29",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Kiva Auditorium at the Albuquerque Convention Center"
+    "recinto": "Kiva Auditorium at the Albuquerque Convention Center",
+    "coordenadas": "35.08 -106.65",
+    "alias": "Alburquerque"
   },
   {
     "fecha": "2027-09-10",
@@ -507,7 +562,8 @@
     "url": "https://foxtucson.com/event/jesse-joy/",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Fox Tucson Theatre"
+    "recinto": "Fox Tucson Theatre",
+    "coordenadas": "32.22 -110.97"
   },
   {
     "fecha": "2027-09-17",
@@ -519,7 +575,8 @@
     "url": "https://www.axs.com/mx/events/1698275/jesse-y-joy-el-amor-de-mexico-tour-2027-tickets",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "The Theater at Virgin Hotels Las Vegas"
+    "recinto": "The Theater at Virgin Hotels Las Vegas",
+    "coordenadas": "36.17 -115.14"
   },
   {
     "fecha": "2027-12-09",
@@ -531,6 +588,8 @@
     "url": "https://www.ticketmaster.com.mx/jesse-joy-the-christmas-edition-ciudad-de-mexico-09-12-2027/event/3D006565F53B0877",
     "boton": "Ver entradas",
     "estado": "venta",
-    "recinto": "Auditorio Nacional"
+    "recinto": "Auditorio Nacional",
+    "coordenadas": "19.43 -99.13",
+    "alias": "CDMX DF Mexico City"
   }
 ]

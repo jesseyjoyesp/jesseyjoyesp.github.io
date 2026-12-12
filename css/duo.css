@@ -90,3 +90,14 @@
 .duo .duo-next p:not(.eyebrow),#premios details p {color:var(--paper)}
 .duo .reel .play-film[data-caption]::after {display:none}
 .duo .reel .play-film span {font-family:Arial,sans-serif}
+.duo .years:not([hidden]) {display:flex;position:relative;overflow-x:auto;padding:.45rem;gap:.6rem;scrollbar-width:thin}
+.duo .years button {flex:1 0 4.5rem;padding:.28rem;border-radius:.65rem}
+.years img {width:100%;height:auto;aspect-ratio:1;border-radius:.45rem;margin-bottom:.3rem}
+.record-controls:not([hidden]) {display:flex;align-items:center;justify-content:center;text-align:center;gap:1rem;margin-top:1rem;font-weight:600}
+.record-controls button {border:1px solid var(--accent);border-radius:50%;background:var(--paper);color:var(--accent);font-size:1.35rem;flex:0 0 44px;height:44px;cursor:pointer}
+.memories {background:var(--rose)}
+.memories-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem;margin:2rem 0}
+.memories-grid img {width:auto;max-height:12rem;margin:auto;border-radius:.65rem}
+.memories-grid figure {text-align:center;align-content:center}
+.memories summary,#milestone {color:var(--accent);font-weight:650}
+.memories li {margin-bottom:.65rem}

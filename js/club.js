@@ -1,18 +1,18 @@
 (() => {
     const top = document.querySelector('.to-top');
     const join = document.querySelector("#unete");
-    const sections = [...document.querySelectorAll('#contenido > section[id]')];
+    const sections = [...document.querySelectorAll('#contenido > section[id], .participa > section[id]')];
     const links = [...document.querySelectorAll('#site-navigation a[href^="#"]')];
     let active;
     function update() {
         top.hidden = window.scrollY < window.innerHeight * .8 || (join && join.getBoundingClientRect().top < innerHeight && join.getBoundingClientRect().bottom > 0);
         if (!links.length) return;
-        const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .35).pop();
+        const current = sections.filter(section => !section.hidden && section.getBoundingClientRect().top <= innerHeight * .35).pop();
         const id = current?.id || 'inicio';
         if (id === active) return;
         active = id;
         for (const link of document.querySelectorAll('#site-navigation a')) {
-            if ((id === 'novedades' && link.pathname.endsWith('/novedades.html')) || link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
+            if ((id === 'discografia' && link.pathname.endsWith('/jesse-y-joy.html')) || (id === 'novedades' && link.pathname.endsWith('/novedades.html')) || link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
                 link.setAttribute('aria-current','location');
             } else link.removeAttribute('aria-current');
         }
@@ -110,4 +110,43 @@ for (const img of document.querySelectorAll('.story > img, .report img')) {
     const fallback = () => { img.src = backup; };
     if (img.complete && !img.naturalWidth) fallback();
     else img.addEventListener('error',fallback,{once:true});
+}
+
+async function shareLink(url,title,button) {
+    try {
+        if (!button.matches('.share-article,.copy-only') && navigator.share) {
+            await navigator.share({title,url});
+            return;
+        }
+        await navigator.clipboard.writeText(url);
+        const status=document.createElement('span');
+        status.setAttribute('role','status');
+        (button.closest('.story-share') || button).after(status);
+        status.textContent='Enlace copiado';
+        setTimeout(()=>status.remove(),2600);
+    } catch (error) {
+        if (error.name!=='AbortError') window.prompt('Copia este enlace',url);
+    }
+}
+const shareArticle=document.querySelector('.share-article');
+if(shareArticle) shareArticle.hidden=false;
+if(shareArticle) shareArticle.onclick=()=>shareLink(document.querySelector('link[rel=canonical]').href,document.title,shareArticle);
+
+const announcement = document.querySelector('.instagram-media');
+if (announcement) {
+    const loadPost=()=>{
+        const script=document.createElement('script');
+        script.async=true;
+        script.src='https://www.instagram.com/embed.js';
+        document.head.append(script);
+    };
+    if ('IntersectionObserver' in window) {
+        const observer=new IntersectionObserver(entries=>{
+            if(entries.some(entry=>entry.isIntersecting)) {
+                observer.disconnect();
+                loadPost();
+            }
+        },{rootMargin:'220px'});
+        observer.observe(announcement);
+    } else loadPost();
 }

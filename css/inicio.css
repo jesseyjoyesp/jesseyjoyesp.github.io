@@ -206,15 +206,6 @@
         }
         #nosotros { background: #fffaf6; }
         #discografia { background: #fcf1ec; color: #28182e; }
-        #discografia .eyebrow, #discografia .album-info time { color: #833159; }
-        #discografia .album-info { color: #28182e; }
-        #discografia .album-info .secondary-button { color: #833159; }
-        #discografia .timeline-controls button, #discografia .timeline-controls select {
-            background: #fffaf6;
-            color: #28182e;
-            border-color: #b3809b;
-        }
-        #discografia .timeline-window { scrollbar-color: #a55078 #f3dbe4; }
         #proyectos { background: #f7e6ed; }
         #proyectos .artist-card .photo--jesse img { aspect-ratio: 5 / 2.8; }
         .quiz-result-top {
@@ -276,3 +267,9 @@
 .duo-feature h2 {margin:.4rem 0 1rem}
 .duo-feature a {display:inline-block;margin-top:1rem;font-weight:700}
 @media(min-width:740px){.duo-feature {grid-template-columns:1.2fr 1fr}}
+.music-choice:not([hidden]) {display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem 0}
+.music-choice a {border-radius:1.75rem;text-decoration:none;padding:.75rem 1rem;font-weight:650}
+.music-choice [aria-current] {background:var(--accent);color:white}
+.participa .section[hidden] {display:none}
+#proyectos .artist-card {box-shadow:0 .6rem 1.65rem #52182912}
+#proyectos .artist-card .photo {border-bottom:0}

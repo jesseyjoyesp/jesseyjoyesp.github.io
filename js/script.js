@@ -34,7 +34,8 @@ function setupJoinForm() {
         event.preventDefault();
         if (submit.disabled) return;
         const values = new FormData(form);
-        for (const [key, value] of values) {
+        for (const [key, value] of [...values]) {
+            if (!value.trim() && !form.elements.namedItem(key)?.required) { values.delete(key); continue; }
             if (!value.trim()) {
                 status.textContent = 'Completa todos los campos.';
                 return;
@@ -56,65 +57,6 @@ function setupJoinForm() {
         }
     });
 }
-
-function setupTimeline() {
-    const viewport = document.getElementById('release-timeline');
-    if (!viewport) return;
-    const controls = document.querySelector('.timeline-controls');
-    const cards = [...viewport.querySelectorAll('li')];
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const hoverDevice = matchMedia('(hover: hover)');
-    let paused = reducedMotion.matches;
-    let visible = false;
-    controls.hidden = false;
-    const year = document.getElementById('timeline-year');
-    const behavior = () => reducedMotion.matches ? 'auto' : 'smooth';
-    const starts = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
-    const updateYear = () => {
-        const positions = starts();
-        const active = positions.reduce((nearest, position, index) =>
-            Math.abs(position - viewport.scrollLeft) < Math.abs(positions[nearest] - viewport.scrollLeft) ? index : nearest, 0);
-        year.value = cards[active].dataset.albumYear;
-        document.getElementById('album-position').textContent = (active + 1) + ' de ' + cards.length;
-    };
-    year.addEventListener('change', () => {
-        paused = true;
-        viewport.scrollTo({ left: starts()[year.selectedIndex], behavior: behavior() });
-    });
-    viewport.addEventListener('scroll', updateYear, { passive: true });
-    updateYear();
-
-    function move(direction) {
-        const max = viewport.scrollWidth - viewport.clientWidth;
-        if (max < 2) return;
-        const left = viewport.scrollLeft;
-        const positions = starts();
-        const target = direction > 0
-            ? (left >= max - 3 ? 0 : Math.min(max, positions.find(start => start > left + 3) ?? max))
-            : (left <= 3 ? max : positions.findLast(start => start < left - 3) ?? 0);
-        viewport.scrollTo({ left: target, behavior: behavior() });
-    }
-
-    controls.addEventListener('click', event => {
-        const action = event.target.closest('button')?.dataset.timeline;
-        if (!action) return;
-        paused = true;
-        move(action === 'next' ? 1 : -1);
-    });
-    for (const event of ['pointerdown', 'wheel', 'keydown']) {
-        viewport.addEventListener(event, () => { paused = true; }, { passive: true });
-    }
-    reducedMotion.addEventListener('change', () => {
-        if (reducedMotion.matches) paused = true;
-    });
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .25 });
-    observer.observe(viewport);
-    setInterval(() => {
-        if (!paused && visible && !document.hidden && !viewport.matches(':focus-within') &&
-            !(hoverDevice.matches && viewport.querySelector('a:hover')) && !year.matches(':focus')) move(1);
-    }, 4200);
-}
-
 
 function setupConcertCalendar() {
     const preview = document.querySelector('[data-next-concerts]');
@@ -140,6 +82,13 @@ function setupConcertCalendar() {
             const rows = [...year.querySelectorAll('.concert')];
             for (const row of rows) { row.hidden = !isUpcoming(row); row.dataset.days = daysUntil(row); }
             year.hidden = rows.every(row => row.hidden);
+        }
+        const metadata=document.querySelector('script[type="application/ld+json"]');
+        if(metadata) {
+            const graph=JSON.parse(metadata.textContent);
+            const upcoming=new Set([...calendar.querySelectorAll('.concert:not([hidden])')].map(r=>r.querySelector('time').dateTime+' '+r.querySelector('a').href));
+            graph['@graph']=graph['@graph'].filter(item=>item['@type']!=='MusicEvent'||upcoming.has(item.startDate+' '+item.url));
+            metadata.textContent=JSON.stringify(graph);
         }
         calendar.querySelector('[data-no-concerts]').hidden = Boolean(calendar.querySelector('.concert:not([hidden])'));
     }
@@ -199,4 +148,3 @@ function setupConcertCalendar() {
 setupConcertCalendar();
 setupMobileMenu();
 setupJoinForm();
-setupTimeline();
