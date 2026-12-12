@@ -38,9 +38,6 @@ def pic(n,lead=False):
         extra=' srcset="'+', '.join(src.replace('960',str(w))+' '+str(w)+'w' for w in [480,960,1440])+'" sizes="(max-width:700px) 100vw, 55vw"'
     alt=e(n['alt']) if lead else ''
     load='fetchpriority="high"' if lead else 'loading="lazy"'
-    if n.get('cartel'):
-        poster=f'<img src="{src}" width="960" height="540" style="aspect-ratio:16/9;object-fit:cover;object-position:center top" alt="{alt}" {load}>'
-        return poster
     return f'<img src="{src}"{extra} width="960" height="540" alt="{alt}" {load}>'
 
 def today(c):
@@ -128,6 +125,13 @@ for n in news:
     url=root+link(n)
     title=e(n['titulo'])
     shared=quote(url,safe='')
+    cover=e(urljoin(root,n['imagen']))
+    image_meta=''
+    if n.get('dimensiones'):
+        width,height=n['dimensiones']
+        image_meta=f'<meta property="og:image:width" content="{width}">\n    <meta property="og:image:height" content="{height}">'
+    if n['imagen'].lower().endswith(('.jpg','.jpeg')):
+        image_meta+='\n    <meta property="og:image:type" content="image/jpeg">'
     more=sorted([x for x in news if x!=n],key=lambda x:x['artista']!=n['artista'])[:2]
     related='\n'.join(map(suggestion,more))
 
@@ -143,7 +147,13 @@ for n in news:
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{e(n['descripcion'])}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{urljoin(root,e(n['imagen']))}">
+    <meta property="og:image" content="{cover}">
+    <meta property="og:image:secure_url" content="{cover}">
+    {image_meta}
+    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:description" content="{e(n['descripcion'])}">
+    <meta name="twitter:image" content="{cover}">
+    <meta name="twitter:image:alt" content="{e(n['alt'])}">
     <meta property="og:image:alt" content="{e(n['alt'])}">
     <meta property="article:published_time" content="{n['fecha']}">
     <script defer src="js/script.js"></script>
