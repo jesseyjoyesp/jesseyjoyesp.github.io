@@ -142,7 +142,7 @@ html { scroll-padding-top:5.7rem; }
     content:""; position:absolute; inset:0 var(--gutter) auto; height:1px;
     background:linear-gradient(90deg,transparent,#b5836f70 25% 75%,transparent);
 }
-:is(#tu-cancion,#cancion-semanal,#proyectos)::after {
+:is(#tu-cancion,#cancion-semanal)::after {
     content:""; position:absolute; top:-.5rem; left:calc(50% - .5rem);
     width:1rem; height:1rem; background:#b36142;
     clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
