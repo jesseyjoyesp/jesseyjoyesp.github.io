@@ -134,16 +134,40 @@
     }
 }
 
-.project-page .artist-hero.artist-hero--joy img {
-    width: 49%;
-    object-fit: contain;
-    object-position: center;
-    mask-image: none;
+
+.project-page .artist-hero--joy {
+    --project-ink:#fff7ee;
+    --project-accent:#ffcfbb;
+    --project-line:#a76b70;
+    --project-card:#601625;
+    background:#250409;
+    min-height:0;
+    padding-block:clamp(2rem,4vw,5rem);
 }
-@media (max-width: 48rem) {
-    .project-page .artist-hero.artist-hero--joy img {
-        width: 100%;
-        height: min(100vw, 25rem);
+.artist-hero--joy .project-button { color:#39060c; }
+.artist-hero--joy .joy-stage {
+    position:absolute;
+    inset:0 0 0 auto;
+    width:58%;
+    aspect-ratio:auto;
+    mask-image:linear-gradient(90deg,transparent,#000 26%);
+    container-type:size;
+}
+.project-page .artist-hero.artist-hero--joy .joy-stage img {
+    width:197cqh;
+    left:calc(54% - 35cqh);
+}
+@media (min-width:48.01rem) {
+    .project-page .artist-hero--joy > div { max-width:48%; }
+}
+@media (max-width:48rem) {
+    .project-page .artist-hero--joy { padding-top:0; }
+    .artist-hero--joy .joy-stage {
+        position:relative;
+        grid-row:1;
+        width:100%;
+        aspect-ratio:16/10;
+        mask-image:linear-gradient(#000 65%,transparent);
     }
+    .project-page .artist-hero--joy > div { margin-top:-1rem; }
 }
-@media (min-width: 48.01rem) { .project-page .artist-hero--joy > div { max-width: 48%; } }

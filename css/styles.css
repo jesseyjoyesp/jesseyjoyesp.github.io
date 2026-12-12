@@ -114,7 +114,7 @@ img { display: block; max-width: 100%; height: auto; }
     pointer-events: none;
 }
 .artist-card .photo img { aspect-ratio: 16 / 10; object-fit: cover; }
-.artist-card .photo--joy img { object-fit: cover; object-position: center 10%; }
+
 .section { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
 .section > p:not(.eyebrow) { max-width: 65ch; margin-top: .9rem; color: var(--muted); }
 .about, .experiences { background: var(--white); }
@@ -172,7 +172,7 @@ img { display: block; max-width: 100%; height: auto; }
 .artist-hero .eyebrow { color: #f0bac8; }
 .artist-hero .intro { max-width: 55ch; margin-top: 1.2rem; color: #f4e4e9; }
 .artist-hero img { width: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
-.artist-hero--joy img { aspect-ratio: 1; object-fit: contain; background: #282629; }
+
 .artist-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
 .artist-links a { display: inline-flex; min-height: 44px; align-items: center; color: #f8d5df; }
 .release-highlight { background: var(--rose); }
@@ -356,3 +356,25 @@ img { display: block; max-width: 100%; height: auto; }
 .timeline-controls button { min-width: 44px; font-size: 1.3rem; line-height: 1; }
 .timeline-controls select { font-weight: 750; font-variant-numeric: tabular-nums; }
 .timeline-controls option { background: var(--deep); color: var(--paper); }
+
+.joy-stage {
+    display:block;
+    position:relative;
+    isolation:isolate;
+    overflow:clip;
+    aspect-ratio:16/9;
+    background:radial-gradient(ellipse at 42% 32%,#403d40 0%,#30262b 27%,transparent 62%),linear-gradient(145deg,#270409 15%,#940819 47%,#510510 65%,#200209);
+}
+.artist-card .photo--joy .joy-stage { border-radius:1rem 1rem 0 0; }
+.artist-card .photo--joy .joy-stage img, .project-page .artist-hero .joy-stage img {
+    position:absolute;
+    inset:0 auto auto 24%;
+    width:110%;
+    max-width:none;
+    height:auto;
+    max-height:none;
+    aspect-ratio:auto;
+    mask-image:url("../images/joy-mask.svg");
+    mask-size:100% 100%;
+    mask-repeat:no-repeat;
+}
