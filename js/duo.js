@@ -69,3 +69,14 @@ const dayInSpain=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).for
 const milestones=[...document.querySelectorAll('[data-anniversary]')];
 const next=milestones.find(m=>m.dataset.anniversary>=dayInSpain)||milestones[0];
 document.querySelector('#milestone').textContent=(next.dataset.anniversary===dayInSpain?'Hoy recordamos el ':'Próximo aniversario del ')+next.textContent;
+
+const archiveMenu=document.querySelector('.duo-nav details');
+document.addEventListener('click',event=>{
+    if(!archiveMenu.contains(event.target) || event.target.closest('a')) archiveMenu.open=false;
+});
+archiveMenu.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+        archiveMenu.open=false;
+        archiveMenu.querySelector('summary').focus();
+    }
+});

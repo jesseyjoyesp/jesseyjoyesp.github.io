@@ -101,3 +101,20 @@
 .memories-grid figure {text-align:center;align-content:center}
 .memories summary,#milestone {color:var(--accent);font-weight:650}
 .memories li {margin-bottom:.65rem}
+.duo-nav {align-items:center;gap:.4rem 1.65rem;position:relative;z-index:3}
+.duo-nav summary {color:var(--accent);font-weight:650;cursor:pointer;list-style:none;padding:.75rem 0}
+.duo-nav summary::after {content:' ⌄'}
+.duo-nav details[open] summary::after {content:' ⌃'}
+.duo .duo-nav details {border:0;padding:0}
+.duo-nav details div {position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--paper);width:min(90vw,34rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:0 0 1rem 1rem;padding:.7rem 1rem;box-shadow:0 12px 20px #33002524}
+.duo-nav details a {padding:.65rem}
+@media(max-width:46rem){
+ .duo-nav>a:nth-child(2) {display:none}
+ .duo-nav {justify-content:space-between;gap:.2rem;padding:.3rem 5%}
+ .duo-nav :is(a,summary) {font-size:.92rem}
+ .duo-nav details div {grid-template-columns:1fr;max-height:58dvh;overflow:auto}
+}
+@media(max-width:24rem){.duo-nav>a:first-child {display:none}}
+.dates li {position:relative}
+.dates li a::after {content:"";position:absolute;inset:0}
+.dates li:focus-within {outline:2px solid var(--accent)}

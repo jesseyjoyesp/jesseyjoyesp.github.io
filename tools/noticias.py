@@ -13,7 +13,7 @@ club='Un Besito Más España'
 news=sorted(json.loads(Path('tools/noticias.json').read_text()),key=lambda n:n['fecha'],reverse=True)
 shows=sorted(json.loads(Path('tools/agenda.json').read_text()),key=lambda n:n['fecha'])
 months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
-pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades','jesse-y-joy']}
+pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades','jesse-y-joy','directos-espana']}
 assert len({n['slug'] for n in news})==len(news) and not set(pages).intersection(n['slug'] for n in news)
 
 def stamp(iso,long=False):
@@ -98,7 +98,7 @@ def nav(name):
         ('Nosotros',home+'#nosotros'),('Tu canción',home+'#tu-cancion'),('Canción de la semana',home+'#cancion-semanal')]),('Únete al club',home+'#unete')]
     def anchor(title,url):
         attr=' class="nav-button"' if title=='Únete al club' else ''
-        if url==name+'.html' or (name not in ('jesse-y-joy','index','joy','jesse','conciertos') and title=='Novedades'):
+        if url==name+'.html' or (name=='directos-espana' and title=='Jesse & Joy') or (name not in ('directos-espana','jesse-y-joy','index','joy','jesse','conciertos') and title=='Novedades'):
             attr+=' aria-current="page"' if url==name+'.html' else ' aria-current="location"'
         return f'<a href="{url}"{attr}>{e(title)}</a>'
     items=[]
@@ -246,6 +246,7 @@ def render(name,s):
     s=re.sub(r'src="(js/[\w-]+.js)(?:\?[^"]*)?"',lambda m:'src="'+version(m[1])+'"',s)
     if name=='index': extra=['css/inicio.css']
     elif name=='jesse-y-joy': extra=[]
+    elif name=='directos-espana': extra=['css/directos.css']
     elif name=='conciertos': extra=['css/agenda.css']
     elif name in ['jesse','joy']: extra=['artistas.css','css/musica.css']
     elif name=='novedades': extra=['css/archivo.css']

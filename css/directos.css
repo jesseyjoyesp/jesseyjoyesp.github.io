@@ -1,0 +1,15 @@
+.memoria {width:min(92%,58rem);margin:auto;padding:clamp(7rem,12vw,10rem) 0;color:#41172a;overflow-wrap:anywhere}
+.memoria h1,.memoria h2 {font:normal clamp(2rem,6vw,4rem)/1.07 Georgia,serif;color:inherit;margin:1.2rem 0 2rem;text-wrap:balance}
+.memoria h2 {font-size:clamp(1.75rem,5vw,3rem);margin:.65rem 0}
+.recap {background:#fffaf4;border-top:3px solid #832744;margin-bottom:2rem;padding:clamp(1rem,4vw,2.4rem);scroll-margin-top:7rem;border-radius:0 0 1rem 1rem}
+.recap time {text-transform:uppercase;letter-spacing:.1em;color:#812540;font-size:.86rem;font-weight:700}
+.recap p {max-width:67ch;line-height:1.7;margin:1em 0}
+.memoria a {text-decoration:underline;text-underline-offset:.2em;color:#79213e}
+.fotos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem;margin-bottom:.6rem}
+.fotos img {width:100%;height:100%;max-height:26rem;object-fit:contain;background:#23141b;border-radius:.5rem}
+.fuentes {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin-top:1rem;padding-top:1rem;border-top:1px solid #dec8bf}
+.fuentes a,.recap .todas {padding:.6rem 0}
+.recap .missing {font-size:.92rem}
+.todas {display:none}
+.cronicas:has(.recap:target) .recap:not(:target){display:none}
+.recap:target .todas {display:inline-block;margin-top:1rem}

@@ -113,3 +113,32 @@ summary::-webkit-details-marker {display:none}
  .calendar-page .calendar-filters .more-filters {display:block;grid-column:2;min-width:0}
  .calendar-page .more-filters>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 }
+/* En pantallas pequeñas la foto y los controles tienen su propio espacio. */
+@media(max-width:52rem){
+ body:has(.club-home) .to-top {display:none}
+ .club-home #inicio .hero-content {margin:0;max-width:none;width:100%;padding:0 var(--gutter) 1.8rem}
+ .club-home #inicio .photo--duo {margin:0;flex:none}
+ .club-home #inicio .photo--duo img {display:block;mask-image:linear-gradient(#000 64%,transparent 100%)}
+ .club-home #inicio h1 {font-size:clamp(1.75rem,8vw,3.55rem);text-wrap:balance;line-height:1.13}
+ .club-home #inicio .hero-buttons,.club-home .weekly-actions,.club-home .quiz-actions {display:flex;flex-wrap:wrap;gap:.65rem 1rem}
+ .club-home :is(section,.hero-content,.quiz-card,.join-contact,.quiz-options,fieldset,.join-name,.artist-content,.weekly-inner,.community-intro,.concert-home-content,.music-choice)>* {min-width:0;max-width:100%}
+ .club-home :is(a,button,label,summary) {white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+ .club-home :is(input,select) {font-size:1rem;min-width:0;max-width:100%}
+ .club-home :is(#tu-cancion,#cancion-semanal)::before,.club-home :is(#tu-cancion,#cancion-semanal)::after {content:none}
+ .club-home .music-choice {gap:.4rem;padding-inline:.5rem}
+ .club-home .music-choice a {padding:.72rem .85rem}
+ .club-home .news-briefs a {grid-template-columns:minmax(0,1fr) 1.25rem;gap:.4rem .8rem}
+ .club-home .news-briefs svg {grid-column:2;grid-row:1/3}
+ .club-home .news-briefs :is(small,span) {grid-column:1;overflow-wrap:anywhere}
+ .club-home .news-briefs span {line-height:1.28}
+ .club-home .concert-list .concert {gap:.5rem}
+ .club-home .join-panel,.club-home .quiz-layout {grid-template-columns:minmax(0,1fr)}
+ .club-home .join-contact fieldset {min-inline-size:0}
+ .club-home .concert-home-content .primary-button {text-align:center}
+ .header .menu-toggle[aria-expanded=true]+.navigation {max-height:calc(100dvh - 6rem);overscroll-behavior:contain}
+}
+@media(max-width:25rem){
+ .club-home .hero-buttons a {font-size:.92rem}
+ .club-home :is(.join-name,.quiz-options,.quiz-result-top) {grid-template-columns:minmax(0,1fr)}
+ .club-home .quiz-actions button {max-width:100%}
+}
