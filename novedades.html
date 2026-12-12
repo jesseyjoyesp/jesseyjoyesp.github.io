@@ -21,7 +21,9 @@
     .report p {line-height:1.55;color:var(--muted)}
     .report small,.report strong {color:var(--accent);font-weight:650}
     .report strong {display:inline-block;margin-top:.85rem}
-    .report:hover strong {text-decoration:underline}
+    .archive > a {text-decoration:none}
+    .archive > a:not(.report):is(:hover,:focus-visible),
+    .report:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.2em}
     @media(max-width:44rem){.report{grid-template-columns:1fr}.filters button{padding:.5rem .75rem}}
     </style>
     <link rel="stylesheet" href="css/noticias.css">
