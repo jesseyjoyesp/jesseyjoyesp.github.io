@@ -357,36 +357,15 @@ img { display: block; max-width: 100%; height: auto; }
 .timeline-controls select { font-weight: 750; font-variant-numeric: tabular-nums; }
 .timeline-controls option { background: var(--deep); color: var(--paper); }
 
-/* Franja fotográfica del cartel original, sin alterar el rostro. */
-.joy-stage {
-    display:block;
-    position:relative;
-    overflow:clip;
-    aspect-ratio:850/570;
-    background:linear-gradient(#211f22,#302e31 45%,#080d13 72%,#160007 88%,#540007);
-}
-.artist-card .photo--joy .joy-stage { border-radius:1rem 1rem 0 0; }
+.joy-stage { display:block; align-self:start; }
 .artist-card .photo--joy .joy-stage img,
 .project-page .artist-hero--joy .joy-stage img {
     display:block;
-    position:absolute;
-    inset:4.39% auto auto 11.76%;
-    width:105.882%;
-    max-width:none;
+    position:static;
+    width:100%;
     height:auto;
     max-height:none;
-    aspect-ratio:auto;
-    border-radius:0;
-    mask-image:linear-gradient(transparent,black 2.2%),linear-gradient(90deg,transparent,black 1.15%);
-    mask-composite:intersect;
-}
-/* El degradado cubre solo la tipografía a la derecha de Joy. */
-.joy-stage::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(ellipse 66% 64% at 57% 59%,#504d50,#39373a 72%,#282629);
-    mask-image:linear-gradient(90deg,transparent 53.4%,black 54.8%),
-               linear-gradient(transparent,black 11%,black 51%,transparent 62%);
-    mask-composite:intersect;
+    aspect-ratio:16/9;
+    object-fit:contain;
+    mask-image:none;
 }
