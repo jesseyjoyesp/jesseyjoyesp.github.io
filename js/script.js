@@ -75,6 +75,7 @@ function setupTimeline() {
         const active = positions.reduce((nearest, position, index) =>
             Math.abs(position - viewport.scrollLeft) < Math.abs(positions[nearest] - viewport.scrollLeft) ? index : nearest, 0);
         year.value = cards[active].dataset.albumYear;
+        document.getElementById('album-position').textContent = (active + 1) + ' de ' + cards.length;
     };
     year.addEventListener('change', () => {
         paused = true;

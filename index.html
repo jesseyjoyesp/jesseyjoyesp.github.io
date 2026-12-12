@@ -10,7 +10,7 @@
 
     <link rel="icon" href="images/icono-club.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css?v=8">
-    <link rel="stylesheet" href="navegacion.css">
+    <link rel="stylesheet" href="navegacion.css?v=3">
     <style>
         #conciertos {
             --concert-ink: #171319;
@@ -291,8 +291,8 @@
     }
     </script>
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
-    <link rel="stylesheet" href="css/club.css?v=2">
-    <script defer src="js/club.js"></script>
+    <link rel="stylesheet" href="css/club.css?v=3">
+    <script defer src="js/club.js?v=3"></script>
 </head>
 
 <body id="arriba">
@@ -352,10 +352,11 @@
 
         <section id="novedades" class="section updates" aria-labelledby="latest-title">
             <h2 id="latest-title">Últimas novedades</h2>
+            <p class="news-date">Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
             <div class="updates-list">
-                <a href="jesse.html#lanzamiento"><small>Videoclip · Jesse and the Supernovas</small><span>SPÍRITUS</span></a>
-                <a href="conciertos.html?artista=joy#fechas"><small>Gira 2027 · &amp;Joy</small><span>El amor de México</span></a>
-                <a href="jesse.html#directo"><small>En directo</small><span>Jesse and the Supernovas</span></a>
+                <a href="jesse.html#lanzamiento"><img src="images/jesse%20and%20the%20supernovas.webp" data-thumbnail="JYuR_rUD21g" width="480" height="270" alt=""><small>Videoclip · Jesse and the Supernovas</small><span>SPÍRITUS</span></a>
+                <a href="conciertos.html?artista=joy#fechas"><img src="images/joy-ticketmaster.jpg" width="480" height="270" alt=""><small>Gira 2027 · &amp;Joy</small><span>El amor de México</span></a>
+                <a href="jesse.html#directo"><img src="images/jesse.jpg" data-thumbnail="qks43VFuzvA" width="480" height="270" alt=""><small>En directo</small><span>Jesse and the Supernovas</span></a>
             </div>
         </section>
 
@@ -367,7 +368,7 @@
                 </div>
                 <div>
                     <p>Somos el club de fans oficial de Jesse &amp; Joy en España. Aquí compartimos canciones, organizamos quedadas y nos encontramos antes de los conciertos.</p>
-                    <p>¿Recuerdas la primera canción que escuchaste del dúo? Quizá alguien más llegó al club por esa misma canción.</p>
+                    <p>Aquí caben quienes se saben «Espacio sideral» de memoria y quienes acaban de descubrir al dúo. ¿Qué canción te trajo hasta aquí?</p>
                     <p><a class="secondary-button" href="#tu-cancion">Descubre tu canción de hoy</a></p>
                 </div>
             </div>
@@ -382,7 +383,7 @@
                 <div class="quiz-card">
                     <noscript>Activa JavaScript para jugar.</noscript>
                     <div class="quiz-question" hidden>
-                        <p class="quiz-step" data-quiz-step></p>
+                        <p class="quiz-step" data-quiz-step></p><progress id="quiz-progress" aria-label="Progreso del cuestionario"></progress>
                         <h3 id="quiz-question" tabindex="-1"></h3>
                         <div class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
                         <button class="quiz-back" type="button" data-quiz-back hidden>Volver a la pregunta anterior</button>
@@ -424,10 +425,15 @@
                     <p data-week-range></p>
                     <h3 data-week-song>Ecos de amor</h3>
                     <p data-week-dedication>Para quienes hoy echan de menos ver a Jesse y Joy juntos sobre el escenario.</p>
-                    <p>¿Qué canción pondrías la próxima semana?</p>
+
                     <div class="weekly-actions">
-                        <a class="primary-button" data-week-link href="https://open.spotify.com/track/324Z1eQ3zkNGFsbECd0nT3">Escuchar en Spotify</a>
-                        <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Proponer en Instagram</a>
+                        <button type="button" class="primary-button" data-week-play aria-expanded="false" aria-controls="week-audio">Escuchar</button>
+                        <button type="button" class="secondary-button" data-week-share>Compartir</button>
+                        <a class="secondary-button" data-week-link href="https://open.spotify.com/track/324Z1eQ3zkNGFsbECd0nT3">Abrir Spotify</a>
+                        <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Proponer canción</a>
+                    </div>
+                    <p role="status" data-week-status></p>
+                    <div id="week-audio" hidden>
                     </div>
                 </div>
                 <img data-week-cover src="images/album-2015.jpg" width="300" height="300" alt="Portada asociada a Ecos de amor" loading="lazy" decoding="async">
@@ -477,6 +483,7 @@
             <div class="discography-heading">
                 <div><p class="eyebrow">Álbumes de estudio</p><h2 id="discography-title">Discografía de Jesse &amp; Joy</h2></div>
                 <div class="timeline-controls" hidden>
+                    <span id="album-position"></span>
                     <button type="button" data-timeline="previous" aria-controls="release-timeline" aria-label="Álbum anterior">‹</button>
                     <label class="visually-hidden" for="timeline-year">Ir a un año</label>
                     <select id="timeline-year" aria-controls="release-timeline">
@@ -627,6 +634,10 @@
                             <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
                             <label for="fan-country">País</label>
                             <input id="fan-country" name="País" autocomplete="country-name" maxlength="60" required>
+                            <details id="privacidad">
+                                <summary>Cómo se usan tus datos</summary>
+                                <p>Un Besito Más España recibe tu nombre, apellidos, correo y país a través de <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> para gestionar tu solicitud y contactar contigo. Para consultar, corregir o pedir que se eliminen tus datos, escribe al <a href="https://www.instagram.com/jesseyjoyesp/">club en Instagram</a>.</p>
+                            </details>
                             <button class="primary-button" type="submit">Enviar solicitud</button>
                         </fieldset>
                     </form>
@@ -649,7 +660,7 @@
             <a href="index.html#unete">Únete</a>
         </nav>
 
-        <h2>UN BESITO MÁS ESPAÑA</h2>
+        <a class="footer-brand" href="index.html#inicio"><img src="logo-claro.svg" alt="Un Besito Más España · Inicio" width="520" height="160"></a>
 
         <p>Una pasión que nos une.</p>
 
@@ -666,7 +677,7 @@
 
     </footer>
 
-    <script src="js/script.js?v=club1" defer></script>
+    <script src="js/script.js?v=club2" defer></script>
     <script>
         (() => {
             const frame = document.querySelector('#conciertos');
@@ -954,6 +965,12 @@
                 questionPanel.hidden = false;
                 result.hidden = true;
                 stepLabel.textContent = 'Pregunta ' + (step + 1) + ' de ' + questions.length;
+                const progress = document.getElementById('quiz-progress');
+                progress.max = questions.length;
+                progress.value = step + 1;
+                if (moveFocus && questionPanel.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    questionPanel.animate([{opacity:.55, transform:'translateY(5px)'},{opacity:1,transform:'none'}], 200);
+                }
                 questionHeading.textContent = question;
                 back.hidden = step === 0;
                 options.replaceChildren(...choices.map(([label, mood]) => {
@@ -1097,7 +1114,7 @@
             const start = Date.UTC(2026, 10, 30);
             const weekIndex = Math.max(0, Math.floor((today - start) / weekMs));
             const weekly = weekIndex === 0 ? songs.reflection : songs[weekOrder[weekIndex % weekOrder.length]];
-            document.querySelector('[data-week-dedication]').hidden = weekIndex !== 0;
+            if (weekIndex) document.querySelector('[data-week-dedication]').textContent = weekly.detail;
             const weekDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
             const monday = start + weekIndex * weekMs;
             document.querySelector('[data-week-range]').textContent = 'Del ' + weekDate.format(monday) + ' al ' + weekDate.format(monday + 6 * 86400000);

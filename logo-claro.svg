@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-labelledby="name">
+  <title id="name">Un Besito Más España</title>
+  <g transform="translate(0 11) scale(1.08)">
+  <path fill="#ffdbb0" d="M64 117C48 104 4 77 4 43C4 12 40 1 61 24L65 29C74 17 87 12 98 15C86 18 78 27 76 40C88 36 109 40 119 27C141 63 94 98 64 117Z"/>
+  <g stroke="#511735" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M25 29C9 44 24 72 56 93M104 61C98 73 84 85 72 94"/>
+    <path d="M33 35C21 48 36 67 53 79M93 60Q90 67 78 77"/>
+  </g>
+  <circle cx="63" cy="57" r="17" fill="#511735"/>
+  <circle cx="63" cy="57" r="5" fill="#ffdbb0"/>
+  <path fill="#ce7844" d="M104 1C106 17 110 21 126 23C110 25 106 29 104 45C102 29 98 25 82 23C98 21 102 17 104 1Z"/>
+  </g>
+  <text x="151" y="85" fill="#fffaf4" font-family="Georgia, 'Times New Roman', serif" font-size="61" font-weight="bold" letter-spacing="-2" textLength="359" lengthAdjust="spacingAndGlyphs">Un Besito <tspan font-style="italic" fill="#ffdbb0">Más</tspan></text>
+  <path d="M157 119h64m213 0h73" stroke="#ce7844" stroke-width="3"/>
+  <text x="332" y="130" text-anchor="middle" fill="#ffdbb0" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="9">ESPAÑA</text>
+</svg>

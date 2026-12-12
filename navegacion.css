@@ -1,5 +1,5 @@
 /* Keep the same compact header across tablet and mobile widths. */
-@media (min-width: 42.001rem) and (max-width: 60rem) {
+@media (min-width: 42.001rem) and (max-width: 68rem) {
     .header {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;

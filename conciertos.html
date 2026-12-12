@@ -10,7 +10,7 @@
 
     <link rel="icon" href="images/icono-club.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css?v=5">
-    <link rel="stylesheet" href="navegacion.css">
+    <link rel="stylesheet" href="navegacion.css?v=3">
 
     <link rel="stylesheet" href="css/agenda.css?v=2">
     <link rel="canonical" href="https://jesseyjoyesp.github.io/conciertos.html">
@@ -23,8 +23,8 @@
     <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-agenda.jpg">
     <meta property="og:image:alt" content="Agenda de conciertos · Un Besito Más España">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="css/club.css?v=2">
-    <script defer src="js/club.js"></script>
+    <link rel="stylesheet" href="css/club.css?v=3">
+    <script defer src="js/club.js?v=3"></script>
 </head>
 
 <body id="arriba">
@@ -474,7 +474,7 @@
             <a href="index.html#unete">Únete</a>
         </nav>
 
-        <h2>UN BESITO MÁS ESPAÑA</h2>
+        <a class="footer-brand" href="index.html#inicio"><img src="logo-claro.svg" alt="Un Besito Más España · Inicio" width="520" height="160"></a>
 
         <p>Una pasión que nos une.</p>
 
@@ -526,12 +526,25 @@
                         row.querySelector('h3').textContent = city;
                         details.textContent = [...rest, heading].join(' · ');
                     }
+                    const countryCode = getCountry(content, row.dataset.timezone);
+                    const flag = document.createElement('span');
+                    flag.className = 'country-flag';
+                    flag.setAttribute('aria-hidden', 'true');
+                    flag.textContent = ({mx:'🇲🇽',us:'🇺🇸',ca:'🇨🇦',es:'🇪🇸'})[countryCode] || '';
+                    row.querySelector('h3').prepend(flag);
+                    const name = heading === 'Jesse and the Supernovas' ? 'supernovas' : 'joy';
+                    const details = row.querySelector('p');
+                    const badge = document.createElement('span');
+                    badge.className = 'performer ' + name;
+                    badge.textContent = name === 'supernovas' ? heading : (heading.startsWith('Joy Huerta') ? heading : '&Joy');
+                    details.textContent = details.textContent.trim().split(' · ').filter(item => !['Jesse and the Supernovas','&Joy','Joy Huerta','Jesse & Joy'].includes(item)).join(' · ');
+                    details.after(badge);
                     return {
                         month: key,
                         text: normalize(content),
                         row,
-                        country: getCountry(content, row.dataset.timezone),
-                        artist: heading === 'Jesse and the Supernovas' ? 'supernovas' : 'joy'
+                        country: countryCode,
+                        artist: name
                     };
                 })
             }));
@@ -547,17 +560,31 @@
                 const query = normalize(search.value);
                 for (const { year, concerts } of groups) {
                     let matches = 0;
+                    let previousMonth;
+                    year.querySelectorAll('.month-heading').forEach(el => el.remove());
                     for (const concert of concerts) {
                         const visible = (!month.value || month.value === concert.month) &&
                             concert.text.includes(query) && (!country.value || concert.country === country.value) &&
                             (!artist.value || concert.artist === artist.value);
                         concert.row.hidden = !visible;
-                        if (visible) matches++;
+                        if (visible) {
+                            if (previousMonth !== concert.month) {
+                                const marker = document.createElement('li');
+                                marker.className = 'month-heading';
+                                marker.setAttribute('role','presentation');
+                                marker.textContent = months.get(concert.month).split(' ')[0];
+                                concert.row.before(marker);
+                                previousMonth = concert.month;
+                            }
+                            matches++;
+                        }
                     }
                     year.hidden = matches === 0;
                     total += matches;
                 }
-                summary.textContent = total === 0 ? 'No hay conciertos para esta selección.' :
+                const artistEmpty = artist.value && !groups.some(group => group.concerts.some(c => c.artist === artist.value));
+                const empty = artistEmpty ? 'Por ahora no hay próximas fechas de ' + artist.selectedOptions[0].textContent + '. Consulta la agenda completa.' : 'No hay conciertos con estos filtros. Prueba otro mes o ciudad.';
+                summary.textContent = total === 0 ? empty :
                     total === 1 ? '1 concierto' : total + ' conciertos';
                 reset.hidden = !country.value && !artist.value && !month.value && !search.value;
             }
