@@ -291,9 +291,11 @@
     }
     </script>
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
+    <link rel="stylesheet" href="css/club.css">
+    <script defer src="js/club.js"></script>
 </head>
 
-<body>
+<body id="arriba">
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
@@ -328,17 +330,14 @@
                     <span>Las historias nos conectan.</span>
                 </h1>
 
-                <p class="hero-description">
-                    Somos el club de fans oficial de Jesse &amp; Joy en España. Compartimos canciones,
-                    conciertos y experiencias con fans de toda España.
-                </p>
+                <p class="hero-description">El club de fans oficial de Jesse &amp; Joy en España.</p>
 
                 <div class="hero-buttons">
                     <a href="#unete" class="primary-button">
                         Únete al club
                     </a>
 
-                    <a href="#conciertos" class="secondary-button">
+                    <a href="conciertos.html" class="secondary-button">
                         Ver conciertos
                     </a>
                 </div>
@@ -351,15 +350,24 @@
 
         </section>
 
+        <section id="novedades" class="section updates" aria-labelledby="latest-title">
+            <h2 id="latest-title">Últimas novedades</h2>
+            <div class="updates-list">
+                <a href="jesse.html#lanzamiento"><small>Videoclip · Jesse and the Supernovas</small><span>SPÍRITUS</span></a>
+                <a href="conciertos.html?artista=joy#fechas"><small>Gira 2027 · &amp;Joy</small><span>El amor de México</span></a>
+                <a href="jesse.html#directo"><small>En directo</small><span>Jesse and the Supernovas</span></a>
+            </div>
+        </section>
+
         <section id="nosotros" class="section about">
             <div class="community-intro">
                 <div>
                     <p class="eyebrow">El club</p>
-                    <h2>Club de fans oficial de Jesse &amp; Joy en España</h2>
+                    <h2>Un Besito Más España</h2>
                 </div>
                 <div>
-                    <p>Somos Un Besito Más España, el club de fans oficial de Jesse &amp; Joy en España y un punto de encuentro para quienes siguen su música en Europa.</p>
-                    <p>Si llevas años cantando cada canción o acabas de descubrir al dúo, aquí puedes conectar con otros fans y vivir de cerca lo que viene.</p>
+                    <p>Somos el club de fans oficial de Jesse &amp; Joy en España. Aquí compartimos canciones, organizamos quedadas y nos encontramos antes de los conciertos.</p>
+                    <p>¿Recuerdas la primera canción que escuchaste del dúo? Quizá alguien más llegó al club por esa misma canción.</p>
                     <p><a class="secondary-button" href="#tu-cancion">Descubre tu canción de hoy</a></p>
                 </div>
             </div>
@@ -422,7 +430,7 @@
                         <a class="secondary-button" href="https://www.instagram.com/jesseyjoyesp/">Proponer en Instagram</a>
                     </div>
                 </div>
-                <img data-week-cover src="https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59" width="300" height="300" alt="Portada asociada a Ecos de amor" loading="lazy" decoding="async">
+                <img data-week-cover src="images/album-2015.jpg" width="300" height="300" alt="Portada asociada a Ecos de amor" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -433,7 +441,7 @@
             <div class="concert-home-content">
             <p class="eyebrow">Música en directo</p>
             <h2 id="concerts-title">Próximos conciertos</h2>
-            <p>Consulta quién actúa en cada fecha y dónde encontrar entradas. La agenda incluye la gira <cite>El Amor de México</cite> de &amp;Joy y los conciertos de Jesse and the Supernovas.</p>
+            <p class="next-date" hidden></p>
             <ol class="concert-list" data-next-concerts>
                 <li class="concert" data-timezone="America/Mexico_City">
                     <time datetime="2026-12-06">6 dic 2026</time>
@@ -487,7 +495,7 @@
                 <ol class="release-timeline">
                     <li data-album-year="2006">
                         <a class="album-cover" href="https://open.spotify.com/album/1DqezzIzunjysnTKPtxB98" aria-label="Escuchar Esta es mi vida en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2006.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2006">2006</time>
@@ -498,7 +506,7 @@
                     </li>
                     <li data-album-year="2009">
                         <a class="album-cover" href="https://open.spotify.com/album/5eDQOkAHrNo6Pmkt8ZI8wd" aria-label="Escuchar Electricidad en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02ce1d1ab5424e9bdad188290c" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2009.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2009">2009</time>
@@ -509,7 +517,7 @@
                     </li>
                     <li data-album-year="2011">
                         <a class="album-cover" href="https://open.spotify.com/album/7hsRgdD3azu8ngRMVvAUkg" aria-label="Escuchar ¿Con quién se queda el perro? en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e0207136d15893af10ea3b80c25" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2011.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2011">2011</time>
@@ -520,7 +528,7 @@
                     </li>
                     <li data-album-year="2015">
                         <a class="album-cover" href="https://open.spotify.com/album/6pmTwCb5SeTjV9wdnkbDo3" aria-label="Escuchar Un besito más en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2015.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2015">2015</time>
@@ -531,7 +539,7 @@
                     </li>
                     <li data-album-year="2020">
                         <a class="album-cover" href="https://open.spotify.com/album/6ra5IJfLnuwbBm8NhxA2zX" aria-label="Escuchar Aire en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02d28dd4f7384790949f2169c1" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2020.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2020">2020</time>
@@ -542,7 +550,7 @@
                     </li>
                     <li data-album-year="2022">
                         <a class="album-cover" href="https://open.spotify.com/album/1HX7p55GnAwv6kPb9m0Qs9" aria-label="Escuchar Clichés en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02beb0521670f1c8e69518a077" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2022.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2022">2022</time>
@@ -553,7 +561,7 @@
                     </li>
                     <li data-album-year="2025">
                         <a class="album-cover" href="https://open.spotify.com/album/5LdhTgOjLoLxIR03KbN0RB" aria-label="Escuchar Lo que nos faltó decir en Spotify">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02f36391359bf91a0611815bb8" alt="" width="300" height="300" loading="lazy">
+                            <img src="images/album-2025.jpg" alt="" width="300" height="300" loading="lazy">
                         </a>
                         <div class="album-info">
                             <time datetime="2025">2025</time>
@@ -598,7 +606,7 @@
             <div class="join-panel">
                 <div>
                     <p class="eyebrow">Club de fans oficial en España</p>
-                    <h2 id="join-title">¡Únete desde cualquier rincón de Europa!</h2>
+                    <h2 id="join-title">Únete al club</h2>
                     <p>Comparte tu pasión por Jesse &amp; Joy con fans de toda Europa.</p>
                     <ul class="join-benefits">
                         <li>Participa en dinámicas de Jesse &amp; Joy.</li>
@@ -607,8 +615,8 @@
                     </ul>
                 </div>
                 <div class="join-contact">
-                    <h3>Solicita tu alta</h3>
-                    <p class="join-next">Cuando envíes la solicitud, el club podrá contactar contigo por correo para continuar con el alta.</p>
+                    <h3>Tu solicitud</h3>
+                    <p class="join-next">Te contactaremos por correo para continuar con el alta.</p>
                     <form id="join-form" method="post" data-formspree="https://formspree.io/f/xwlojqjw">
                         <fieldset disabled>
                             <div class="join-name">
@@ -632,7 +640,14 @@
 
 
     <!-- PIE DE PÁGINA -->
+    <a class="to-top" href="#arriba" aria-label="Volver arriba" hidden>↑</a>
     <footer class="footer">
+        <nav class="footer-links" aria-label="Enlaces del club">
+            <a href="index.html#nosotros">El club</a>
+            <a href="conciertos.html">Conciertos</a>
+            <a href="index.html#discografia">Discografía</a>
+            <a href="index.html#unete">Únete</a>
+        </nav>
 
         <h2>UN BESITO MÁS ESPAÑA</h2>
 
@@ -651,7 +666,7 @@
 
     </footer>
 
-    <script src="js/script.js" defer></script>
+    <script src="js/script.js?v=club1" defer></script>
     <script>
         (() => {
             const frame = document.querySelector('#conciertos');
@@ -696,28 +711,28 @@
                 adventure: {
                     title: 'Espacio sideral',
                     detail: 'Hoy te pide el cuerpo salir de la rutina y dejar que la imaginación vaya un poco más lejos.',
-                    art: 'https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81',
+                    art: 'images/album-2006.jpg',
                     track: '3OIoy3TNU7CL5PTaHOGmbR',
                     lyricsVideo: 'sEnMJAGgYz8'
                 },
                 comfort: {
                     title: 'Chocolate',
                     detail: 'Hoy te sientan bien las cosas sencillas: una sobremesa larga, una risa y alguien con quien compartirlas.',
-                    art: 'https://i.scdn.co/image/ab67616d00001e02ce1d1ab5424e9bdad188290c',
+                    art: 'images/album-2009.jpg',
                     track: '6jFGOd8AWCpvJD4bv4AONY',
                     lyricsVideo: 'XtL3ZCaVpQs'
                 },
                 change: {
                     title: '¡Corre!',
                     detail: 'Hoy necesitas hacerte sitio, cerrar una puerta y dar el siguiente paso a tu ritmo.',
-                    art: 'https://i.scdn.co/image/ab67616d00001e0207136d15893af10ea3b80c25',
+                    art: 'images/album-2011.jpg',
                     track: '5kIcrM3QVD4BQPFMszQnU1',
                     lyricsVideo: '7m2zyp0vFQc'
                 },
                 reflection: {
                     title: 'Ecos de amor',
                     detail: 'Hoy te acompaña la nostalgia. Hay recuerdos a los que apetece volver, aunque solo sea durante una canción.',
-                    art: 'https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59',
+                    art: 'images/album-2015.jpg',
                     track: '324Z1eQ3zkNGFsbECd0nT3',
                     lyricsVideo: 'qCZNxmo6pxs'
                 }
@@ -725,7 +740,7 @@
 
             // Catálogo de estudio con enlaces de Spotify. Se conservan las claves de los resultados compartidos.
             const albums = [
-                ["Esta es mi vida", "https://i.scdn.co/image/ab67616d00001e0256f41de4b571bc3d820c9f81", [
+                ["Esta es mi vida", "images/album-2006.jpg", [
                     ["167779504","c","Dulce melodía","2nmvBzhUfABIZz4mfCVhAV"],
                     ["167779541","a","Nadie podrá","1jIoR15ymSOEz0vCCRZJho"],
                     ["167779543","a","Espacio sideral","3OIoy3TNU7CL5PTaHOGmbR","adventure"],
@@ -739,7 +754,7 @@
                     ["167779716","r","Somos lo que fue","67VCwDaAzwcqCL31H72xwS"],
                     ["167779762","r","Ser o estar (Si tú no estás)","0mi8uUrXPrIyQEMlHbdDmr"]
                 ]],
-                ["Electricidad", "https://i.scdn.co/image/ab67616d00001e02ce1d1ab5424e9bdad188290c", [
+                ["Electricidad", "images/album-2009.jpg", [
                     ["330402288","a","Electricidad","4qkWP3RlW7n64uwbqGziew"],
                     ["330402320","p","Adiós","1K9kurErEhKCF1YIWLmKJj"],
                     ["330402424","c","Chocolate","32yMMKHYAHurmRasdJPfTb","comfort"],
@@ -754,7 +769,7 @@
                     ["330403155","r","10 mil vidas","0iGSif19zYh5U42AMZyST3"],
                     ["330403205","a","Sublime",null]
                 ]],
-                ["¿Con quién se queda el perro?", "https://i.scdn.co/image/ab67616d00001e0207136d15893af10ea3b80c25", [
+                ["¿Con quién se queda el perro?", "images/album-2011.jpg", [
                     ["483049565","a","Aquí voy","1pf3OloodWt6qjJ2DJsQKj"],
                     ["483049566","p","¿Con quién se queda el perro?","5jbD7DFB8dae6sCqdGPR6r"],
                     ["483049567","c","Cómo no","2QUcmmQFg7gZu4X3B5xwlx"],
@@ -770,7 +785,7 @@
                     ["483049779","a","Perfecta","5AIb2U702gGjF7ekAjjg0T"],
                     ["483049780","c","Una en un millón","1U2237VSfSvyA3sDJdmc3h"]
                 ]],
-                ["Un besito más", "https://i.scdn.co/image/ab67616d00001e02d01f410ddd5776121c42bf59", [
+                ["Un besito más", "images/album-2015.jpg", [
                     ["1056389304","p","Qué pena me da","4cjAk61ZtyMg6m6x4Zu2P2"],
                     ["1056389305","r","Ecos de amor","3lI5dscCDez8cF6LF3Me7F","reflection"],
                     ["1056389309","a","No soy una de esas (feat. Alejandro Sanz)","3QjkcFDVHOB4Z43esP5A8N"],
@@ -785,7 +800,7 @@
                     ["1056390002","c","Quiéreme despacito","4oSmllN9KoFbU1qcn7KbCG"],
                     ["1056390003","p","El malo","5AwWW6AWxZXRALI2Mj2Exl"]
                 ]],
-                ["Aire (Versión Día)", "https://i.scdn.co/image/ab67616d00001e02d28dd4f7384790949f2169c1", [
+                ["Aire (Versión Día)", "images/album-2020.jpg", [
                     ["1510347680","r","Noah's Intro","6eoiIyqn9FJiJhRWa19RkY"],
                     ["1510347681","a","Aire","7vXEkYsoVzfd6UX554dwfH"],
                     ["1510347683","r","Alguien más","0xfmcMetmQwClfYRarKtyY"],
@@ -801,7 +816,7 @@
                     ["1510348033","p","¿En qué nos convertimos?","7liEbU7ESYlDRZWcUXHEfY"],
                     ["1510348036","r","Abby's Outro","03bIHhQ3cEnfWgQj5rjSV2"]
                 ]],
-                ["Clichés", "https://i.scdn.co/image/ab67616d00001e02beb0521670f1c8e69518a077", [
+                ["Clichés", "images/album-2022.jpg", [
                     ["1619359496","a","Intro","1S8N2S3XBtbHjtNLysRhR9"],
                     ["1619359504","a","Imagina","4Fe2oAGo6fmPVwBNkbEdw1"],
                     ["1619359688","c","Dos cuerpos un alma","3Ujq4939NsEb0b4hyFLz1q"],
@@ -818,7 +833,7 @@
                     ["1619360174","p","Amores de ficción","3I301aGc7OvQqehxHJC0gq"],
                     ["1619360175","c","Sonreír","0PeZSWnEegBvqWyJVatSwE"]
                 ]],
-                ["Lo que nos faltó decir", "https://i.scdn.co/image/ab67616d00001e02f36391359bf91a0611815bb8", [
+                ["Lo que nos faltó decir", "images/album-2025.jpg", [
                     ["1814188676","c","Canción de Mylo","1JHGiMrFMlSZFNhQx4GX2L"],
                     ["1814188677","p","Digas lo que digas","6z8cNiCXuLdZtyT8AAEjE1"],
                     ["1814188679","a","Empinar el codo","6JS8j9BbguW0HUiF6liE5k"],

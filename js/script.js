@@ -120,19 +120,19 @@ function setupConcertCalendar() {
     const calendar = document.querySelector('.concert-calendar');
     if (!preview && !calendar) return;
 
-    const now = new Date();
     const datesByZone = new Map();
-    const isUpcoming = row => {
+    function daysUntil(row) {
         const zone = row.dataset.timezone;
         if (!datesByZone.has(zone)) {
             const parts = new Intl.DateTimeFormat('en-CA', {
                 timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
-            }).formatToParts(now);
-            const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-            datesByZone.set(zone, [date.year, date.month, date.day].join('-'));
+            }).formatToParts(new Date());
+            const date = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+            datesByZone.set(zone, Date.UTC(date.year, date.month - 1, date.day));
         }
-        return row.querySelector('time').dateTime >= datesByZone.get(zone);
-    };
+        return (Date.parse(row.querySelector('time').dateTime) - datesByZone.get(zone)) / 86400000;
+    }
+    const isUpcoming = row => daysUntil(row) >= 0;
 
     if (calendar) {
         for (const year of calendar.querySelectorAll('.concert-year')) {
@@ -149,8 +149,30 @@ function setupConcertCalendar() {
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
             const rows = [...page.querySelectorAll('.concert-calendar .concert')];
             if (!rows.length) throw Error('Calendar empty');
-            const upcoming = rows.filter(isUpcoming).slice(0, 3);
-            preview.replaceChildren(...upcoming);
+            const countdown = document.querySelector('.next-date');
+            let previous;
+            function refresh() {
+                datesByZone.clear();
+                const upcoming = rows.filter(isUpcoming).slice(0, 3);
+                const first = upcoming[0];
+                if (previous !== first || !first) preview.replaceChildren(...upcoming);
+                previous = first;
+                if (!countdown) return;
+                countdown.hidden = false;
+                if (!first) {
+                    countdown.textContent = 'Pronto anunciaremos nuevas fechas.';
+                    return;
+                }
+                const days = daysUntil(first);
+                const when = days === 0 ? 'Hoy' : days === 1 ? 'Mañana' : 'Faltan ' + days + ' días';
+                const city = first.querySelector('p').textContent.includes('El amor de México')
+                    ? first.querySelector('h3').textContent : first.querySelector('p').textContent.split(' · ')[0];
+                const place = first.dataset.cityHeading ? first.querySelector('h3').textContent : city;
+                countdown.textContent = when + ' · ' + place;
+            }
+            refresh();
+            setInterval(refresh, 60000);
+            window.addEventListener('pageshow', refresh);
         }).catch(() => {
             for (const row of preview.querySelectorAll('.concert')) row.hidden = !isUpcoming(row);
         });

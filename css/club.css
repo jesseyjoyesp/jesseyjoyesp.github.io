@@ -1,0 +1,124 @@
+:root {
+    --paper:#fffbf6;
+    --accent:#76203e;
+    --deep:#2c1025;
+    --ink:#301d25;
+    --gold:#ffd5ad;
+    --rose:#faeee8;
+    --line:#e6d6d1;
+    --muted:#66515a;
+}
+html { scroll-padding-top:5.7rem; }
+.header {
+    position:sticky; top:0; z-index:20;
+    background:#fffefa;
+    padding-block:.7rem;
+    box-shadow:0 3px 20px #34132b09;
+}
+.header .navigation a[aria-current]:not(.nav-button) {
+    color:var(--accent); text-decoration:underline; text-underline-offset:.45em;
+    text-decoration-thickness:2px;
+}
+.navigation .nav-button[aria-current] { background:var(--deep); }
+.header .navigation .nav-button, .primary-button { border-radius:3rem; }
+.eyebrow,.agenda-label,.music-kicker { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; }
+.section h2,.footer h2 { letter-spacing:-.035em; text-wrap:balance; }
+#inicio.hero {
+    background:radial-gradient(ellipse at 10% 110%,#792443,transparent 65%),#200e21;
+    overflow:hidden;
+}
+#inicio h1 span,#inicio .eyebrow { color:var(--gold); }
+#inicio .primary-button { background:var(--gold); color:var(--deep); }
+#inicio .secondary-button { color:var(--paper); text-underline-offset:.35em; }
+#inicio .hero-description { max-width:32ch; }
+@media(min-width:52.01rem) {
+    #inicio.hero { min-height:clamp(30rem,42vw,42rem); }
+    #inicio .photo--duo { right:0; width:64%; }
+    #inicio .photo--duo img {
+        height:100%; min-height:0; object-position:50% 25%;
+        mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(0deg,#0009,#000 32%);
+    }
+    #inicio .hero-content { max-width:48%; }
+}
+@media(max-width:52rem) {
+    #inicio.hero { padding:0; display:flex; flex-direction:column-reverse; gap:0; min-height:0; }
+    #inicio .photo--duo, #inicio .photo--duo img { position:static; width:100%; height:auto; }
+    #inicio .photo--duo img { mask-image:linear-gradient(#000 56%,transparent); }
+    #inicio .photo--duo::after { content:none; }
+    #inicio .hero-content { margin-top:-11vw; padding:0 var(--gutter) 2rem; }
+    #inicio h1 { font-size:clamp(2.15rem,7vw,3.8rem); }
+}
+#novedades { background:var(--deep); color:var(--paper); padding-block:2rem 2.4rem; }
+#novedades h2 { font-size:clamp(1.7rem,3vw,2.4rem); }
+.updates-list { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.35rem; }
+.updates-list a {
+    display:grid; grid-template-columns:1fr auto; align-content:start;
+    gap:.4rem; color:inherit; text-decoration:none; padding-top:.9rem; border-top:1px solid #ffd5ad66;
+}
+.updates-list small { color:var(--gold); grid-column:1/-1; font-weight:600; }
+.updates-list span { font:clamp(1.3rem,2vw,1.9rem)/1.2 var(--display); }
+.updates-list a::after { content:""; width:.65rem; height:.65rem; border:solid currentColor; border-width:2px 2px 0 0; margin:.6rem .4rem; }
+.updates-list a:hover { color:var(--gold); border-color:currentColor; }
+#nosotros,#proyectos,#discografia { background:var(--paper); }
+#nosotros .community-intro { align-items:center; }
+#nosotros h2 { color:var(--accent); font-style:italic; }
+#nosotros .secondary-button { color:var(--accent); }
+#tu-cancion { background:var(--rose); color:var(--deep); }
+#tu-cancion .quiz-card { background:#fff; border-color:var(--line); }
+#conciertos .next-date:not([hidden]) { display:inline-block; padding:.45rem 1rem; border-radius:2rem; color:var(--deep); background:var(--gold); font-weight:700; margin-block:1rem; }
+#discografia { background:linear-gradient(145deg,#faeee8,#f5e1dc); }
+#discografia .release-timeline li { background:var(--paper); border:1px solid var(--line); }
+#discografia .album-cover { width:min(100%,21rem); box-shadow:0 .9rem 2rem #4a17262b; border-radius:.7rem; }
+#discografia .album-info time { color:var(--accent); letter-spacing:.12em; }
+#discografia .timeline-controls { background:#ead1ca; }
+#discografia .timeline-controls[hidden] { display:none; }
+#discografia .album-info .secondary-button, .artist-content > a {
+    background:var(--accent); color:var(--paper); padding:.65rem 1.15rem;
+    border-radius:3rem; text-decoration:none; font-weight:650;
+}
+#discografia .album-info .secondary-button:hover,.artist-content > a:hover { background:var(--deep); }
+@media(min-width:45.01rem) {
+    #discografia .release-timeline li { grid-template-columns:minmax(0,21rem) 1fr; }
+}
+.artist-card { display:flex; flex-direction:column; overflow:hidden; }
+.artist-content { flex:1; display:flex; flex-direction:column; align-items:start; }
+.artist-content h3 { font-size:clamp(1.8rem,3vw,2.65rem); letter-spacing:-.03em; }
+.artist-content p { margin-bottom:1.35rem; }
+.artist-content > a { margin-top:auto; }
+#proyectos .artist-card .photo img { aspect-ratio:16/9; object-fit:contain; }
+.artist-card .photo { position:relative; }
+.artist-card .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 75%,#230c204a); pointer-events:none; }
+#unete { background:linear-gradient(125deg,#2c1025,#76203e); color:var(--paper); }
+#unete .join-panel { background:none; padding:0; max-width:72rem; margin:auto; }
+#unete .eyebrow { color:var(--gold); }
+#unete .join-benefits { padding-left:1.3rem; }
+#unete li { margin-block:.6rem; }
+#unete li::marker { color:var(--gold); }
+.join-contact { color:var(--ink); background:var(--paper); }
+#join-form input { min-width:0; font-size:1rem; border-radius:.6rem; padding:.7rem; }
+#join-form input:focus { outline:2px solid var(--accent); }
+#join-form .primary-button { width:100%; }
+.footer { text-align:center; background:var(--deep); color:var(--paper); }
+.footer-links,.footer .social-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.footer-links { margin:0 auto 2rem; gap:.5rem 1.6rem; }
+.footer .footer-links a,.footer .social-links a { color:var(--gold); margin:0; }
+.footer .copyright { font-size:.83rem; color:#dfcfd7; margin-top:1.5rem; }
+.to-top:not([hidden]) {
+    position:fixed; z-index:12; bottom:calc(1rem + env(safe-area-inset-bottom)); right:1rem;
+    display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+    color:white; background:var(--accent); border:1px solid #ffffff99; text-decoration:none; font-size:1.4rem;
+    box-shadow:0 .25rem .9rem #2c102529;
+}
+@media(max-width:45rem) {
+    .updates-list { grid-template-columns:1fr; gap:1rem; }
+    #discografia .album-cover { width:min(100%,17rem); justify-self:center; }
+    .header .navigation { max-height:65dvh; overflow-y:auto; }
+    .footer { padding-bottom:5rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+    html { scroll-behavior:smooth; }
+    .arrived { animation:rise-in .45s ease-out; }
+    @keyframes rise-in { from { opacity:.45; transform:translateY(.6rem); } }
+    .album-cover img,.primary-button,.artist-content > a { transition:transform .2s; }
+    .album-cover:hover img,.primary-button:hover,.artist-content > a:hover { transform:translateY(-3px); }
+}
