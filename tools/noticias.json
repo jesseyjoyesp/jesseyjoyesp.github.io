@@ -1,0 +1,57 @@
+[
+  {
+    "slug":"gira-el-amor-de-mexico",
+    "fecha":"2026-12-12",
+    "seccion":"Gira 2027 · &Joy",
+    "titulo":"&Joy presenta «El amor de México»",
+    "foto":"images/joy-ticketmaster.jpg",
+    "alt":"Joy Huerta en la imagen promocional de El amor de México",
+    "entrada":"&Joy ha anunciado las primeras 40 fechas de su gira de 2027 por México, Estados Unidos y Canadá.",
+    "texto":[
+      "El recorrido arranca el 12 de febrero en el Teatro Morelos de Toluca. Ese primer fin de semana, Joy pasará también por Guadalajara el día 13 y por el Auditorio Nacional de Ciudad de México el 14.",
+      "En abril, la gira llegará a la costa oeste de Estados Unidos y hará una parada en Vancouver el día 12. La última fecha del cartel anunciado es el 17 de septiembre en Las Vegas.",
+      "Busca tu ciudad en la agenda. Si todavía no hay un enlace de venta para tu fecha, encontrarás el anuncio de la artista o de la promotora."
+    ],
+    "destino":"conciertos.html?artista=joy#fechas",
+    "boton":"Ver fechas y entradas",
+    "mas":"joy.html",
+    "enlace":"Descubrir la música de &Joy"
+  },
+  {
+    "slug":"spiritus-videoclip",
+    "fecha":"2026-12-12",
+    "seccion":"Videoclip · Jesse and the Supernovas",
+    "titulo":"Jesse and the Supernovas estrena el videoclip de «SPÍRITUS»",
+    "tarjeta":"SPÍRITUS",
+    "foto":"images/jesse%20and%20the%20supernovas.webp",
+    "alt":"Jesse Huerta con su guitarra eléctrica",
+    "miniatura":"JYuR_rUD21g",
+    "entrada":"«SPÍRITUS», el segundo sencillo de SOMBRERO, ya tiene videoclip oficial.",
+    "texto":[
+      "El 7 de octubre, Jesse Huerta dio a conocer «Génesis», una pieza instrumental que escribió y produjo. Dos semanas después llegó «Interestelar», el primer sencillo oficial de su proyecto Jesse and the Supernovas.",
+      "«SPÍRITUS» se publicó el 18 de noviembre. Si conociste la canción a través del vídeo con letra, ahora puedes ver el videoclip y volver a escucharla siguiendo cada verso."
+    ],
+    "destino":"https://youtu.be/JYuR_rUD21g",
+    "boton":"Ver el videoclip en YouTube",
+    "mas":"jesse.html#canciones",
+    "enlace":"Ver el vídeo con letra y otros sencillos"
+  },
+  {
+    "slug":"supernovas-en-directo",
+    "fecha":"2026-12-12",
+    "seccion":"En directo",
+    "titulo":"Jesse and the Supernovas en vivo",
+    "foto":"images/jesse.jpg",
+    "alt":"Jesse Huerta toca la guitarra en el escenario",
+    "miniatura":"qks43VFuzvA",
+    "entrada":"La sección «En directo» del club suma una nueva actuación de Jesse and the Supernovas.",
+    "texto":[
+      "Si llegaste a este proyecto por los vídeos de «Interestelar» o «SPÍRITUS», esta actuación es una oportunidad para escuchar a Jesse sobre el escenario. ¿Qué detalle te llama más la atención al pasar de la grabación de estudio al directo?",
+      "También hemos reunido esta actuación y el TMH Live Concert en la página de Jesse. Allí puedes ver ambos vídeos y consultar las próximas fechas cuando se anuncien."
+    ],
+    "destino":"https://youtu.be/qks43VFuzvA",
+    "boton":"Ver la actuación en YouTube",
+    "mas":"jesse.html#directo",
+    "enlace":"Más actuaciones en directo"
+  }
+]

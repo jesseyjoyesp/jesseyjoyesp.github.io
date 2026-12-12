@@ -1,0 +1,21 @@
+.story {
+    max-width:52rem;
+    margin:auto;
+    padding:clamp(1.25rem,4vw,3rem) var(--gutter) clamp(3rem,6vw,5rem);
+    box-sizing:content-box;
+}
+.story .back-news { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.story header { margin:1.5rem 0; }
+.story .eyebrow { margin-bottom:.55rem; }
+.story h1 { font-size:clamp(2.15rem,5vw,4.35rem); letter-spacing:-.04em; text-wrap:balance; }
+.story .byline { margin-top:1rem; color:var(--muted); font-size:.9rem; }
+.story > img { width:100%; height:auto; border-radius:1rem; margin-bottom:1.75rem; }
+.story > p, .story-links { max-width:42rem; margin:1rem auto 0; }
+.story > p { font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.75; }
+.story .lead { font:clamp(1.4rem,3vw,1.85rem)/1.35 var(--display); color:var(--accent); }
+.story-links { padding-top:1.6rem; margin-top:1.8rem; border-top:1px solid var(--line); display:flex; align-items:center; flex-wrap:wrap; gap:1rem 1.5rem; }
+.story-links a { font-weight:650; }
+@media(max-width:40rem) {
+    .story-links { flex-direction:column; text-align:center; }
+    .story-links .primary-button { width:100%; justify-content:center; }
+}
