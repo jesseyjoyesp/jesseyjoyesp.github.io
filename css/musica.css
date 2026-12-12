@@ -1,0 +1,141 @@
+.project-page--joy {
+    --project-bg:#fffbf6;
+    --project-ink:#301d25;
+    --project-accent:#852348;
+    --project-line:#e2d4d0;
+    --night:#17151e;
+}
+.music-cover {
+    isolation:isolate;
+    position:relative;
+    display:grid;
+    align-items:center;
+    background:linear-gradient(transparent 68%,var(--night)),radial-gradient(ellipse at 13% 88%,#63243c,transparent 62%),linear-gradient(115deg,#161620,#525963);
+    color:#fff9ee;
+}
+.music-cover img {
+    width:68%;
+    margin-left:auto;
+    grid-area:1/1;
+    mask-image:linear-gradient(90deg,transparent,#000 36%),linear-gradient(#000 69%,transparent 100%);
+    mask-composite:intersect;
+}
+.music-cover > div {
+    grid-area:1/1;
+    position:relative;
+    margin-left:clamp(2rem,10vw,14rem);
+    padding-block:2rem;
+    justify-self:start;
+}
+.music-kicker,.project-label,.project-pick span {
+    font:700 .75rem/1.5 system-ui,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+.music-kicker { display:flex; align-items:center; gap:.9rem; color:#ffd5b5; }
+.music-kicker::before { content:""; width:2.6rem; height:1px; background:currentColor; }
+.music-cover h1 { font:400 clamp(6rem,12vw,13rem)/1 Georgia,serif; letter-spacing:-.08em; margin:.05em 0 .14em -.045em; }
+.music-cover h1 span { color:#ffd5b5; font-style:italic; font-size:.86em; }
+.music-caption { font-size:clamp(1rem,1.4vw,1.35rem); }
+.music-caption cite { font:italic 1.28em Georgia,serif; }
+.music-button {
+    display:inline-flex; align-items:center; gap:1.2rem;
+    background:#ffd5b5; color:#41182a;
+    margin-top:1.5rem; border-radius:3rem; padding:.82rem 1.45rem;
+    font-weight:700; text-decoration:none;
+}
+.music-button::after { content:""; width:.55rem; height:.55rem; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); }
+.music-button:hover { background:#fff4e8; }
+.music-button:focus-visible { outline-color:white; }
+.music-nav {
+    display:flex; align-items:center; justify-content:center;
+    gap:clamp(.75rem,4vw,4rem); padding:.45rem 1rem;
+    background:var(--night);
+}
+.music-nav a { color:#fff5ee; text-decoration:none; padding:.7rem 0; font-size:.95rem; }
+.music-nav a:hover { color:#ffd5b5; text-decoration:underline; }
+.project-section h2 { letter-spacing:-.035em; }
+.project-section .project-card { background:none; border:none; padding:0; }
+.project-grid--three { gap:.8rem; }
+.project-section .project-pick {
+    grid-template-columns:auto 1fr;
+    column-gap:1rem;
+    row-gap:.15rem;
+    align-items:center;
+    padding:.65rem .25rem;
+    color:var(--project-ink);
+}
+.project-pick::before {
+    content:""; grid-row:1/3;
+    width:clamp(3rem,5vw,4rem); aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle,#fff 3%,var(--label,#db7883) 4% 29%,transparent 30%),
+        repeating-radial-gradient(circle,#fff1 0 1px,transparent 1px 3px),
+        conic-gradient(#191820,#504b58,#15141b,#2a242a,#55505b,#191820);
+}
+.project-pick:nth-child(2) { --label:#eeb177; }
+.project-pick:nth-child(3) { --label:#78a9ad; }
+.project-pick span { color:var(--project-accent); font-size:.68rem; }
+.project-pick strong { font:400 clamp(1.24rem,2vw,1.65rem)/1.15 Georgia,serif; }
+.project-pick:hover strong { text-decoration:underline; }
+.project-section .project-label { color:var(--project-accent); }
+.project-section .project-video-feature { margin:0; }
+.project-video-feature h3 { font-style:italic; }
+.project-section a:not(.project-pick) { font-weight:650; font-size:.94rem; }
+.project-section article { border-top:2px solid var(--project-accent); padding-top:1rem; }
+.project-section iframe { background:var(--night); }
+@media(max-width:50rem) {
+    .music-cover { background:radial-gradient(ellipse at 70% 65%,#542237,transparent 54%),linear-gradient(#596069,#23202a 48%,var(--night)); }
+    .music-cover img { width:100%; mask-image:linear-gradient(#000 58%,transparent 100%); }
+    .music-cover > div { grid-area:2/1; margin:0; padding:0 1rem 2rem; text-align:center; justify-self:center; }
+    .music-kicker { justify-content:center; }
+    .music-kicker::after { content:""; width:2.6rem; height:1px; background:currentColor; }
+    .music-cover h1 { font-size:clamp(5.2rem,20vw,7.5rem); }
+    .music-button { margin-top:1rem; }
+    .music-nav { gap:0; justify-content:space-evenly; padding:.3rem; }
+    .music-nav a { font-size:clamp(.76rem,3.35vw,.94rem); }
+    .project-grid--three { grid-template-columns:1fr; gap:0; }
+    .project-pick + .project-pick { border-top:1px solid var(--project-line); border-radius:0; }
+    .project-section .project-pick { padding:.95rem 0; }
+}
+
+.project-page--supernovas {
+    --night:#0c1411;
+    --project-bg:#131c18;
+    --project-line:#39463d;
+    --project-accent:#f5ca88;
+}
+.project-page--supernovas .music-cover {
+    background:radial-gradient(ellipse at 15% 50%,#254335,transparent 60%),var(--night);
+}
+.project-page--supernovas .music-cover h1 {
+    font-size:clamp(3.75rem,7.4vw,9rem);
+    letter-spacing:-.055em;
+    line-height:1;
+    margin:.15em 0 .22em;
+}
+.project-page--supernovas .music-cover h1 span {
+    display:inline-block;
+    font-size:.45em;
+    letter-spacing:-.03em;
+    color:var(--project-accent);
+}
+.project-page--supernovas .music-kicker { color:var(--project-accent); }
+.project-page--supernovas .music-button { background:var(--project-accent); color:#17221a; }
+.project-page--supernovas .music-button:hover { background:#ffe5b6; }
+.project-page--supernovas .music-cover > div { margin-left:7vw; }
+.single-note { padding-bottom:1.75rem; }
+.project-feature iframe { align-self:center; }
+.project-grid .project-video-feature { grid-template-rows:auto auto 1fr; }
+.project-grid .project-video-feature > a { align-self:start; }
+@media(min-width:50.01rem) {
+    .project-page--supernovas .music-cover > div { max-width:42vw; }
+    .project-page--supernovas .music-cover img { width:64%; }
+}
+@media(max-width:50rem) {
+    .project-page--supernovas .music-cover > div { margin:0; }
+    .project-page--supernovas .music-cover h1 { font-size:clamp(3rem,12vw,5rem); }
+    .project-page--supernovas .music-cover h1 span { display:inline; }
+    .project-page--supernovas .music-cover h1 span::after { content:""; display:block; }
+    .project-page--supernovas .music-cover { background:radial-gradient(ellipse at 50% 65%,#254335,transparent 60%),var(--night); }
+    .music-nav { flex-wrap:wrap; column-gap:.5rem; }
+}
