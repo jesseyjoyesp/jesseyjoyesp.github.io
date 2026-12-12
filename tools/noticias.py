@@ -13,7 +13,7 @@ club='Un Besito Más España'
 news=sorted(json.loads(Path('tools/noticias.json').read_text()),key=lambda n:n['fecha'],reverse=True)
 shows=sorted(json.loads(Path('tools/agenda.json').read_text()),key=lambda n:n['fecha'])
 months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
-pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades']}
+pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades','jesse-y-joy']}
 assert len({n['slug'] for n in news})==len(news) and not set(pages).intersection(n['slug'] for n in news)
 
 def stamp(iso,long=False):
@@ -40,8 +40,6 @@ def pic(n,lead=False):
     load='fetchpriority="high"' if lead else 'loading="lazy"'
     if n.get('cartel'):
         poster=f'<img src="{src}" width="960" height="540" style="aspect-ratio:16/9;object-fit:cover;object-position:center top" alt="{alt}" {load}>'
-        if lead:
-            return f'<a class="poster-link" href="{src}">{poster}<span>Ver cartel completo con las fechas</span></a>'
         return poster
     return f'<img src="{src}"{extra} width="960" height="540" alt="{alt}" {load}>'
 
@@ -89,13 +87,13 @@ for artist in ['joy','jesse']:
 
 def nav(name):
     home='' if name=='index' else 'index.html'
-    links=[('Inicio',home+'#inicio'),('Novedades','novedades.html'),('Nuevos caminos',[
+    links=[('Inicio',home+'#inicio'),('Novedades','novedades.html'),('Jesse & Joy','jesse-y-joy.html'),('Nuevos caminos',[
         ('Ambos proyectos',home+'#proyectos'),('&Joy','joy.html'),('Jesse and the Supernovas','jesse.html')]),
-        ('Conciertos','conciertos.html'),('Discografía',home+'#discografia'),('El club',[
+        ('Conciertos','conciertos.html'),('El club',[
         ('Nosotros',home+'#nosotros'),('Tu canción',home+'#tu-cancion'),('Canción de la semana',home+'#cancion-semanal')]),('Únete al club',home+'#unete')]
     def anchor(title,url):
         attr=' class="nav-button"' if title=='Únete al club' else ''
-        if url==name+'.html' or (name not in ('index','joy','jesse','conciertos') and title=='Novedades'):
+        if url==name+'.html' or (name not in ('jesse-y-joy','index','joy','jesse','conciertos') and title=='Novedades'):
             attr+=' aria-current="page"' if url==name+'.html' else ' aria-current="location"'
         return f'<a href="{url}"{attr}>{e(title)}</a>'
     items=[]
@@ -199,7 +197,8 @@ def metadata(name,s):
             add('MusicGroup',name=artist,member={'@type':'Person','name':'Jesse Huerta'},url=url)
     if name in ('jesse','spiritus-videoclip'):
         add('VideoObject',name='Jesse and the Supernovas – SPÍRITUS',description='Videoclip oficial de SPÍRITUS, animado cuadro a cuadro.',uploadDate='2026-12-09',thumbnailUrl='https://i.ytimg.com/vi/JYuR_rUD21g/hqdefault.jpg',embedUrl='https://www.youtube-nocookie.com/embed/JYuR_rUD21g')
-    if name=='index':
+    if name=='jesse-y-joy':
+        add('MusicGroup',name='Jesse & Joy',url=url,foundingDate='2005')
         for year,album in re.findall('<li data-album-year="(.*?)">.*?<h3>(.*?)</h3>',s,re.S):
             add('MusicAlbum',name=unescape(album),datePublished=year,byArtist={'@type':'MusicGroup','name':'Jesse & Joy'},image=root+'images/opt/album-'+year+'.webp')
     if name=='conciertos':
@@ -227,11 +226,13 @@ def render(name,s):
     s=re.sub(r' *<link rel="stylesheet"[^>]+>\n?', '',s)
     s=re.sub(r'src="(js/[\w-]+.js)(?:\?[^"]*)?"',lambda m:'src="'+version(m[1])+'"',s)
     if name=='index': extra=['css/inicio.css']
+    elif name=='jesse-y-joy': extra=[]
     elif name=='conciertos': extra=['css/agenda.css']
     elif name in ['jesse','joy']: extra=['artistas.css','css/musica.css']
     elif name=='novedades': extra=['css/archivo.css']
     else: extra=['css/noticias.css']
     styles=['css/base.css',*extra,'css/club.css','css/interfaz.css']
+    if name=='jesse-y-joy': styles.append('css/duo.css')
     if name in ('joy','jesse'): styles.append('css/perfiles.css')
     if name=='joy': styles.append('css/joy-escena.css')
     block='    <!-- club:start -->\n'+''.join(f'    <link rel="stylesheet" href="{version(file)}">\n' for file in styles)+metadata(name,s)+'\n    <!-- club:end -->\n'
