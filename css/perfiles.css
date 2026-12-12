@@ -1,0 +1,7 @@
+.artist-social .social-group {display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;border-top:1px solid var(--project-line);padding:.85rem 0}
+.artist-social .social-group h3 {font-size:clamp(1.3rem,2vw,1.6rem)}
+.social-group div {display:flex;gap:.6rem;flex-wrap:wrap}
+.artist-social .social-group a {display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--project-line);color:var(--project-accent);border-radius:50%;transition:background .18s,color .18s}
+.artist-social .social-group a:is(:hover,:focus-visible) {background:var(--project-accent);color:var(--project-bg)}
+.artist-social .social-group a:focus-visible {outline-color:var(--project-accent)}
+@media(max-width:35rem){.artist-social .social-group {flex-direction:column;align-items:flex-start;gap:.8rem}}

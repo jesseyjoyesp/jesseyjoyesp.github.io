@@ -152,6 +152,16 @@ function setupConcertCalendar() {
         function refresh() {
             datesByZone.clear();
             const upcoming = rows.filter(isUpcoming).slice(0,3);
+            if (preview.dataset.tour) {
+                for (const row of upcoming) {
+                    const details = row.querySelector('p');
+                    const label = details.textContent.split(' · ')[0];
+                    details.hidden = label === preview.dataset.tour;
+                    if (!details.hidden) details.textContent = details.textContent.split(' · '+preview.dataset.tour)[0];
+                    const sale = row.querySelector('a');
+                    sale.firstChild.textContent = row.dataset.status === 'anuncio' ? 'Ver anuncio' : sale.firstChild.textContent;
+                }
+            }
             // Solo consultar toda la agenda si ha caducado la vista previa.
             if (!loaded && upcoming.length < rows.length) {
                 loaded = true;
@@ -161,7 +171,8 @@ function setupConcertCalendar() {
                 }).then(html => {
                     const page = new DOMParser().parseFromString(html, 'text/html');
                     rows = [...page.querySelectorAll('.concert-calendar .concert')]
-                        .filter(row => !artist || row.dataset.artist === artist);
+                        .filter(row => !artist || row.dataset.artist === artist)
+                        .filter(row => !preview.dataset.tour || row.querySelector('p').textContent.includes(preview.dataset.tour));
                     refresh();
                 }).catch(() => { loaded = false; });
             }

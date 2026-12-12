@@ -58,7 +58,7 @@ for year,events in groupby(shows,lambda c:c['fecha'][:4]):
     years.append(f'<section class="concert-year" aria-labelledby="concert-year-{year}"><h2 id="concert-year-{year}">{year}</h2><ol class="concert-list">{rows}</ol></section>')
 pages['conciertos']=replace(pages['conciertos'],'<section class="concert-year".*?(?=<p class="concert-more")','\n'.join(years)+'\n')
 for page,artist in [('index',''),('joy','joy'),('jesse','supernovas')]:
-    events=[c for c in shows if (not artist or c['artista']==artist) and date.fromisoformat(c['fecha'])>=today(c)]
+    events=[c for c in shows if (not artist or c['artista']==artist) and (page!='joy' or 'El amor de México' in c['detalle']) and date.fromisoformat(c['fecha'])>=today(c)]
     active=[concert(c) for c in events[:3]]
     pages[page]=re.sub(r'(<ol [^>]*data-next-concerts[^>]*>).*?</ol>(?:<template>.*?</template>)?',lambda m:m[1]+''.join(active)+'</ol>',pages[page],count=1,flags=re.S)
 briefs=[]
@@ -211,6 +211,8 @@ def render(name,s):
     elif name=='novedades': extra=['css/archivo.css']
     else: extra=['css/noticias.css']
     styles=['css/base.css',*extra,'css/club.css','css/interfaz.css']
+    if name in ('joy','jesse'): styles.append('css/perfiles.css')
+    if name=='joy': styles.append('css/joy-escena.css')
     block='    <!-- club:start -->\n'+''.join(f'    <link rel="stylesheet" href="{version(file)}">\n' for file in styles)+metadata(name,s)+'\n    <!-- club:end -->\n'
     return re.sub(r'[ \t]+$', '',s.replace('</head>',block+'</head>'),flags=re.M)
 
