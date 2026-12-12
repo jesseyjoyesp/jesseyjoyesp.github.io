@@ -114,7 +114,7 @@ img { display: block; max-width: 100%; height: auto; }
     pointer-events: none;
 }
 .artist-card .photo img { aspect-ratio: 16 / 10; object-fit: cover; }
-.artist-card .photo--joy img { object-fit: contain; background: #282629; }
+.artist-card .photo--joy img { object-fit: cover; object-position: center 10%; }
 .section { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
 .section > p:not(.eyebrow) { max-width: 65ch; margin-top: .9rem; color: var(--muted); }
 .about, .experiences { background: var(--white); }
