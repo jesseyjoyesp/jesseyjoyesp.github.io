@@ -47,11 +47,21 @@
 .duo dl {display:grid;grid-template-columns:auto 1fr;gap:1rem}
 .duo dd {margin:0}
 #espana details {margin-top:1.25rem}
-.dates {background:var(--paper);padding:clamp(1.25rem,3vw,3rem);border-radius:1.2rem;box-shadow:0 1rem 2rem #4a172610}
-.dates ol {list-style:none;padding:0}
-.dates li {border-top:1px solid var(--line);display:flex;align-items:center;gap:1.5rem;padding:.65rem 0;font-weight:650}
-.dates time {font:2rem Georgia,serif;color:var(--accent)}
-.dates small {display:block;font-weight:400}
+.archive-jump {display:inline-block;margin-bottom:1rem;font-weight:650}
+.spain-intro h3,.spain-archive h3 {margin:.5rem 0 1rem}
+.spain-archive {grid-column:1/-1;border-top:1px solid #98647755;padding-top:2rem}
+.dates {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 1.5rem;align-items:start}
+#espana .dates details {background:var(--paper);padding:0 clamp(1rem,2.4vw,2rem);border:0;border-radius:1rem;box-shadow:0 .6rem 1.4rem #4a172609}
+.dates summary {color:var(--accent);font-size:1.05rem}
+.dates ol {list-style:none;padding:0;margin:0}
+.dates p {font-size:.94rem;margin-bottom:.75rem}
+.dates li {border-top:1px solid var(--line);display:flex;align-items:center;gap:1rem}
+.dates time {font:1.7rem Georgia,serif;color:var(--accent);text-align:center;flex:0 0 3rem}
+.dates li a {flex:1;padding:.8rem 0;text-decoration:none;font-weight:650}
+.dates a:hover {text-decoration:underline}
+.dates a span {float:right}
+.dates small {display:block;font:400 .9rem/1.45 system-ui;color:var(--ink)}
+.dates time small {font-size:.78rem;text-transform:uppercase}
 .duo-next p {max-width:65ch}
 .duo-next>a {margin:1.5rem .5rem 0 0}
 @media(min-width:900px){
