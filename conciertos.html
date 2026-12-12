@@ -12,168 +12,7 @@
     <link rel="stylesheet" href="css/styles.css?v=5">
     <link rel="stylesheet" href="navegacion.css">
 
-    <style>
-        .calendar-page {
-            --calendar-night: #171319;
-            --calendar-gutter: clamp(1.05rem, 5vw, 4.5rem);
-            background: var(--calendar-night);
-            color: #fff6ed;
-        }
-        .calendar-hero {
-            position: relative;
-            isolation: isolate;
-            display: grid;
-            align-content: end;
-            min-height: clamp(24rem, 60vw, 41rem);
-            padding: 5rem var(--calendar-gutter) 3rem;
-            background: #312026;
-        }
-        .calendar-hero::after,
-        .calendar-hero-photo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-        }
-        .calendar-hero-photo {
-            z-index: -2;
-            object-fit: cover;
-            object-position: 63% 45%;
-        }
-        .calendar-hero::after {
-            z-index: -1;
-            content: "";
-            background: linear-gradient(0deg, #171319 0%, #171319d9 16%, #1713190d 68%);
-        }
-        .calendar-hero-inner {
-            width: min(100%, 74rem);
-            margin-inline: auto;
-        }
-        .calendar-hero a { color: #ffd3ad; }
-        .calendar-hero h1 + p { max-width: 39ch; margin-top: .75rem; }
-        .calendar-hero h1 {
-            color: inherit;
-            font-size: clamp(3rem, 9.5vw, 7rem);
-            line-height: .96;
-            letter-spacing: -.055em;
-        }
-        .calendar-hero .photo-credit {
-            margin-top: 1.25rem;
-            color: #ead9cf;
-            font-size: .75rem;
-        }
-        .calendar-hero .photo-credit a { color: inherit; }
-        .calendar-page .concert-calendar {
-            max-width: 74rem;
-            width: calc(100% - var(--calendar-gutter) - var(--calendar-gutter));
-            margin-inline: auto;
-            padding: 0 0 4rem;
-            background: transparent;
-        }
-        .calendar-page .concert-year { margin-block: 0 2.7rem; }
-        .calendar-page .concert-year h2 { color: #ffd3ad; }
-        .calendar-page .concert-year > p { margin-top: .5rem; color: #ead9cf; }
-        .calendar-page .concert-list { gap: 0; border-top: 1px solid #fff6ed40; }
-        .calendar-page .concert {
-            padding: 1rem .15rem;
-            border: 0;
-            border-bottom: 1px solid #fff6ed40;
-            border-radius: 0;
-            background: transparent;
-        }
-        .calendar-page .concert h3 { color: #fff6ed; }
-        .calendar-page .concert p { color: #ead9cf; }
-        .calendar-page .concert time,
-        .calendar-page .concert a,
-        .calendar-page .concert-more a { color: #ffd3ad; }
-        .calendar-page .concert p strong { color: #fff6ed; }
-        .calendar-page .concert p small { white-space: nowrap; }
-        @media (min-width: 48rem) {
-            .calendar-hero {
-                min-height: min(32rem, 66.667vw);
-                background: #171319;
-            }
-            .calendar-hero-photo {
-                inset: 0 0 0 auto;
-                width: min(100%, 768px);
-                object-fit: contain;
-                object-position: right center;
-                mask-image: linear-gradient(90deg, transparent, #000 26%);
-            }
-            .calendar-hero::after {
-                background: linear-gradient(0deg, #171319, #17131900 55%);
-            }
-        }
-        @media (min-width: 64rem) {
-            .calendar-hero::after {
-                background:
-                    linear-gradient(90deg, #171319 12%, #17131980 36%, #17131900 65%),
-                    linear-gradient(0deg, #171319, #17131900 50%);
-            }
-        }
-        @media (width < 48rem) {
-            .calendar-hero {
-                min-height: 0;
-                padding: 0 0 1.25rem;
-                background: var(--calendar-night);
-            }
-            .calendar-hero-photo {
-                position: relative;
-                inset: auto;
-                z-index: 0;
-                height: auto;
-                aspect-ratio: 16 / 10;
-                max-height: 21rem;
-                object-position: center 45%;
-                mask-image: linear-gradient(#000 84%, transparent);
-            }
-            .calendar-hero::after { content: none; }
-            .calendar-hero-inner {
-                padding-inline: var(--calendar-gutter);
-            }
-            .calendar-hero .concert-back { font-size: .875rem; }
-            .calendar-hero .photo-credit { margin-top: .6rem; }
-        }
-        .calendar-filter-bar { margin-bottom: 1.5rem; }
-        .calendar-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; }
-        .calendar-filters label { flex: 1 1 13rem; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .25rem; font-weight: 650; }
-        .calendar-filters select { width: 100%; }
-        .calendar-filters select {
-            height: 2.85rem;
-            padding: 0 .7rem;
-            border: 1px solid #aa879d;
-            border-radius: .55rem;
-            background: #2b202a;
-            color: #fff6ed;
-            font: inherit;
-        }
-        .calendar-filter-status {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0 .75rem;
-            width: 100%;
-        }
-        .calendar-filter-reset {
-            min-height: 44px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #ffd3ad;
-            font: inherit;
-            text-decoration: underline;
-            text-underline-offset: .2em;
-            cursor: pointer;
-        }
-        @media (max-width: 32rem) {
-            .calendar-filters label { flex-basis: 100%; }
-        }
-        .calendar-filter-count { color: #ead9cf; }
-        .calendar-source { color: #ead9cf; }
-    .joy-tour { display:flex; align-items:center; gap:1rem; padding-block:.75rem; }
-        .joy-tour img { width:clamp(5rem,12vw,7.5rem); height:auto; border-radius:50%; }
-    </style>
+    <link rel="stylesheet" href="css/agenda.css">
     <link rel="canonical" href="https://jesseyjoyesp.github.io/conciertos.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
@@ -208,20 +47,24 @@
     <!-- PORTADA -->
     <main id="contenido" class="calendar-page" tabindex="-1">
         <header class="calendar-hero">
-            <img class="calendar-hero-photo" src="images/jessejoy-vina.jpg" alt="Joy canta junto a Jesse, que toca la guitarra, en el Festival de Viña del Mar" fetchpriority="high" width="768" height="512">
-            <div class="calendar-hero-inner">
-                <a class="concert-back" href="index.html#conciertos">Volver a los próximos conciertos</a>
-                <h1 id="calendar-title">Conciertos</h1>
-                <p>Fechas, recintos y entradas para la gira <cite>El Amor de México</cite> de <a href="joy.html">&amp;Joy</a> y los conciertos de <a href="jesse.html">Jesse and the Supernovas</a>.</p>
-                <p class="photo-credit">Festival de Viña del Mar · 2026</p>
+            <div class="calendar-inner">
+                <div>
+                    <p class="agenda-label">Agenda en directo</p>
+                    <h1 id="calendar-title">Conciertos</h1>
+                    <p>Fechas y entradas de <a href="joy.html">&amp;Joy</a> y <a href="jesse.html">Jesse and the Supernovas</a></p>
+                </div>
+                <div class="ticket" aria-hidden="true"><span>Un Besito Más</span><b>En vivo</b></div>
             </div>
         </header>
         <section class="section concerts concert-calendar" aria-labelledby="calendar-title">
             <div class="calendar-filter-bar" id="fechas" data-filters hidden>
                 <form class="calendar-filters" aria-label="Filtrar conciertos">
+                    <label class="city-search">Ciudad o recinto
+                        <input type="search" name="buscar" placeholder="Buscar…">
+                    </label>
                     <label>País
                         <select name="pais">
-                            <option value="">Todos los países</option>
+                            <option value="">Todos</option>
                             <option value="mx">México</option>
                             <option value="us">Estados Unidos</option>
                             <option value="ca">Canadá</option>
@@ -231,10 +74,13 @@
                     </label>
                     <label>Artista
                         <select name="artista">
-                            <option value="">Todos los artistas</option>
+                            <option value="">Todos</option>
                             <option value="joy">&amp;Joy (Joy Huerta)</option>
                             <option value="supernovas">Jesse and the Supernovas</option>
                         </select>
+                    </label>
+                    <label>Mes
+                        <select name="mes"><option value="">Todos</option></select>
                     </label>
                     <div class="calendar-filter-status">
                         <p class="calendar-filter-count" role="status" data-filter-count></p>
@@ -282,7 +128,6 @@
             </section>
             <section class="concert-year" aria-labelledby="concert-year-2027">
                 <h2 id="concert-year-2027">2027</h2>
-                <p class="joy-tour"><img src="images/joy-perfil.jpg" width="100" height="100" loading="lazy" alt="Joy Huerta en la gira El amor de México"><span>Joy Huerta presenta <cite>El amor de México</cite> como &amp;Joy.</span></p>
                 <ol class="concert-list">
                 <li class="concert" data-timezone="America/Mexico_City">
                     <time datetime="2027-02-12">12 feb 2027</time>
@@ -643,6 +488,10 @@
             const bar = document.querySelector('[data-filters]');
             const form = bar.querySelector('form');
             const country = form.elements.pais;
+            const month = form.elements.mes;
+            const search = form.elements.buscar;
+            const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            const months = new Map();
             const artist = form.elements.artista;
             const summary = bar.querySelector('[data-filter-count]');
             const reset = form.querySelector('button[type="reset"]');
@@ -652,7 +501,25 @@
                 concerts: [...year.querySelectorAll('.concert:not([hidden])')].map(row => {
                     const content = row.querySelector('div').textContent;
                     const heading = row.querySelector('h3').textContent;
+                    const time = row.querySelector('time');
+                    const key = time.dateTime.slice(0, 7);
+                    const [day, shortMonth] = time.textContent.split(' ');
+                    const label = new Date(key + '-01T12:00:00').toLocaleDateString('es-ES', {month:'long', year:'numeric'});
+                    months.set(key, label[0].toUpperCase() + label.slice(1));
+                    time.setAttribute('aria-label', day + ' de ' + label);
+                    time.textContent = shortMonth;
+                    const number = document.createElement('b');
+                    number.textContent = day.padStart(2, '0');
+                    time.prepend(number);
+                    if (heading.startsWith('Joy Huerta') || heading === 'Jesse and the Supernovas') {
+                        const details = row.querySelector('p');
+                        const [city, ...rest] = details.textContent.split(' · ');
+                        row.querySelector('h3').textContent = city;
+                        details.textContent = [...rest, heading].join(' · ');
+                    }
                     return {
+                        month: key,
+                        text: normalize(content),
                         row,
                         country: getCountry(content, row.dataset.timezone),
                         artist: heading === 'Jesse and the Supernovas' ? 'supernovas' : 'joy'
@@ -668,10 +535,12 @@
             }
             function filterDates() {
                 let total = 0;
+                const query = normalize(search.value);
                 for (const { year, concerts } of groups) {
                     let matches = 0;
                     for (const concert of concerts) {
-                        const visible = (!country.value || concert.country === country.value) &&
+                        const visible = (!month.value || month.value === concert.month) &&
+                            concert.text.includes(query) && (!country.value || concert.country === country.value) &&
                             (!artist.value || concert.artist === artist.value);
                         concert.row.hidden = !visible;
                         if (visible) matches++;
@@ -681,7 +550,7 @@
                 }
                 summary.textContent = total === 0 ? 'No hay conciertos para esta selección.' :
                     total === 1 ? '1 concierto' : total + ' conciertos';
-                reset.hidden = !country.value && !artist.value;
+                reset.hidden = !country.value && !artist.value && !month.value && !search.value;
             }
             if (!groups.length) return;
             const includedCountries = new Set(groups.flatMap(group => group.concerts.map(concert => concert.country)));
@@ -692,7 +561,10 @@
             if ([...artist.options].some(option => option.value === initialArtist)) {
                 artist.value = initialArtist;
             }
+            months.forEach((label, key) => month.add(new Option(label, key)));
             bar.hidden = false;
+            form.addEventListener('submit', event => event.preventDefault());
+            search.addEventListener('input', filterDates);
             form.addEventListener('change', filterDates);
             form.addEventListener('reset', () => {
                 const url = new URL(location.href);
