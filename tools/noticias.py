@@ -38,6 +38,11 @@ def pic(n,lead=False):
         extra=' srcset="'+', '.join(src.replace('960',str(w))+' '+str(w)+'w' for w in [480,960,1440])+'" sizes="(max-width:700px) 100vw, 55vw"'
     alt=e(n['alt']) if lead else ''
     load='fetchpriority="high"' if lead else 'loading="lazy"'
+    if n.get('cartel'):
+        poster=f'<img src="{src}" width="960" height="540" style="aspect-ratio:16/9;object-fit:cover;object-position:center top" alt="{alt}" {load}>'
+        if lead:
+            return f'<a class="poster-link" href="{src}">{poster}<span>Ver cartel completo con las fechas</span></a>'
+        return poster
     return f'<img src="{src}"{extra} width="960" height="540" alt="{alt}" {load}>'
 
 def today(c):
