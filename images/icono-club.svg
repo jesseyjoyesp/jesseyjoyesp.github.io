@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 148 148">
-  <path fill="#9B2B5A" d="M70 142C61 136 10 102 10 61c0-24 17-41 38-41 11 0 20 5 26 14 7-9 16-14 27-14 21 0 37 17 37 39 0 40-51 77-62 84a5 5 0 0 1-6-1Z"/>
-  <path fill="#FFF4F8" d="M82 49c0-3 2-5 5-5 2 0 3 1 4 3 5 8 12 11 19 13a5 5 0 0 1-2 10c-6-1-11-4-16-7v33c0 9-8 16-18 16-8 0-14-4-14-10 0-8 8-14 17-14l5 1Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Un Besito Más España">
+  <path fill="#812044" d="M64 117C48 104 4 77 4 43C4 12 40 1 61 24L65 29C74 17 87 12 98 15C86 18 78 27 76 40C88 36 109 40 119 27C141 63 94 98 64 117Z"/>
+  <g stroke="#ffdbb0" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M25 29C9 44 24 72 56 93M104 61C98 73 84 85 72 94"/>
+    <path d="M33 35C21 48 36 67 53 79M93 60Q90 67 78 77"/>
+  </g>
+  <circle cx="63" cy="57" r="17" fill="#ffdbb0"/>
+  <circle cx="63" cy="57" r="5" fill="#812044"/>
+  <path fill="#ce7844" d="M104 1C106 17 110 21 126 23C110 25 106 29 104 45C102 29 98 25 82 23C98 21 102 17 104 1Z"/>
 </svg>

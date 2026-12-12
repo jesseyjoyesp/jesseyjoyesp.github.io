@@ -59,15 +59,15 @@ html { scroll-padding-top:5.7rem; }
 .updates-list span { font:clamp(1.3rem,2vw,1.9rem)/1.2 var(--display); }
 .updates-list a::after { content:""; width:.65rem; height:.65rem; border:solid currentColor; border-width:2px 2px 0 0; margin:.6rem .4rem; }
 .updates-list a:hover { color:var(--gold); border-color:currentColor; }
-#nosotros,#proyectos,#discografia { background:var(--paper); }
+#nosotros,#proyectos,#discografia,#cancion-semanal { background:transparent; }
 #nosotros .community-intro { align-items:center; }
 #nosotros h2 { color:var(--accent); font-style:italic; }
 #nosotros .secondary-button { color:var(--accent); }
-#tu-cancion { background:var(--rose); color:var(--deep); }
+#tu-cancion { background:transparent; color:var(--deep); }
 #tu-cancion .quiz-card { background:#fff; border-color:var(--line); }
 #conciertos .next-date:not([hidden]) { display:inline-block; padding:.45rem 1rem; border-radius:2rem; color:var(--deep); background:var(--gold); font-weight:700; margin-block:1rem; }
-#discografia { background:linear-gradient(145deg,#faeee8,#f5e1dc); }
-#discografia .release-timeline li { background:var(--paper); border:1px solid var(--line); }
+
+#discografia .release-timeline li { background:transparent; border:0; padding-inline:0; }
 #discografia .album-cover { width:min(100%,21rem); box-shadow:0 .9rem 2rem #4a17262b; border-radius:.7rem; }
 #discografia .album-info time { color:var(--accent); letter-spacing:.12em; }
 #discografia .timeline-controls { background:#ead1ca; }
@@ -88,7 +88,7 @@ html { scroll-padding-top:5.7rem; }
 #proyectos .artist-card .photo img { aspect-ratio:16/9; object-fit:contain; }
 .artist-card .photo { position:relative; }
 .artist-card .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 75%,#230c204a); pointer-events:none; }
-#unete { background:linear-gradient(125deg,#2c1025,#76203e); color:var(--paper); }
+#unete { background:radial-gradient(ellipse at 18% 0%,#702039,transparent 72%),var(--deep); color:var(--paper); }
 #unete .join-panel { background:none; padding:0; max-width:72rem; margin:auto; }
 #unete .eyebrow { color:var(--gold); }
 #unete .join-benefits { padding-left:1.3rem; }
@@ -121,4 +121,62 @@ html { scroll-padding-top:5.7rem; }
     @keyframes rise-in { from { opacity:.45; transform:translateY(.6rem); } }
     .album-cover img,.primary-button,.artist-content > a { transition:transform .2s; }
     .album-cover:hover img,.primary-button:hover,.artist-content > a:hover { transform:translateY(-3px); }
+}
+
+/* Un mismo fondo para las secciones de lectura. */
+.club-home {
+    background:
+        radial-gradient(ellipse 75vw 38rem at 0 24%,#f8dfcf99,transparent),
+        radial-gradient(ellipse 70vw 36rem at 100% 38%,#efd8e57a,transparent),
+        radial-gradient(ellipse 80vw 40rem at 8% 66%,#f3d9cd99,transparent),
+        radial-gradient(ellipse 65vw 42rem at 100% 82%,#f5e1c680,transparent),
+        var(--paper);
+}
+#inicio.hero::after {
+    content:""; position:absolute; inset:auto 0 0; height:26%;
+    background:linear-gradient(transparent,var(--deep)); pointer-events:none;
+}
+#novedades { padding-top:1rem; }
+#tu-cancion, #cancion-semanal, #proyectos { position:relative; }
+:is(#tu-cancion,#cancion-semanal,#proyectos)::before {
+    content:""; position:absolute; inset:0 var(--gutter) auto; height:1px;
+    background:linear-gradient(90deg,transparent,#b5836f70 25% 75%,transparent);
+}
+:is(#tu-cancion,#cancion-semanal,#proyectos)::after {
+    content:""; position:absolute; top:-.5rem; left:calc(50% - .5rem);
+    width:1rem; height:1rem; background:#b36142;
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+#tu-cancion .quiz-card,.artist-card,.join-contact {
+    background:#fffefa; border:1px solid #6f382718;
+    box-shadow:0 12px 36px #582a3110;
+}
+#cancion-semanal .weekly-inner { max-width:74rem; margin:auto; }
+#cancion-semanal img { box-shadow:0 .8rem 2rem #4a172629; }
+#conciertos {
+    --concert-ink:#250f20;
+    margin-inline:clamp(.85rem,4vw,4rem);
+    border-radius:clamp(1rem,2.4vw,2rem);
+    background:radial-gradient(ellipse at 0 0,#661d37,transparent 65%),var(--concert-ink);
+    box-shadow:0 16px 38px #3712221c;
+}
+#discografia .timeline-controls { background:#ebdcd3; }
+#discografia .album-cover { margin-block:.8rem; }
+#unete .join-contact { background:var(--paper); }
+.footer-links { border-bottom:1px solid #ffd5ad40; padding-bottom:1.75rem; max-width:65rem; }
+@media (max-width:45rem) {
+    #conciertos { padding-inline:1.05rem; }
+    #novedades { padding-top:1.7rem; }
+}
+@media(min-width:56.01rem) {
+    #conciertos .concert-background {
+        inset:0 0 0 auto;
+        width:52%;
+        aspect-ratio:1.28;
+        max-height:100%;
+        margin-block:auto;
+        mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 12% 84%,transparent);
+        mask-composite:intersect;
+    }
+    #conciertos .concert-background img { height:100%; transform:none; object-position:50% 40%; }
 }
