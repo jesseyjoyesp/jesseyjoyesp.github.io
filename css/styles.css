@@ -357,24 +357,10 @@ img { display: block; max-width: 100%; height: auto; }
 .timeline-controls select { font-weight: 750; font-variant-numeric: tabular-nums; }
 .timeline-controls option { background: var(--deep); color: var(--paper); }
 
-.joy-stage {
+.joy-stage { display: block; }
+.artist-card .photo--joy .joy-stage img {
     display:block;
-    position:relative;
-    isolation:isolate;
-    overflow:clip;
-    aspect-ratio:16/9;
-    background:radial-gradient(ellipse at 42% 32%,#403d40 0%,#30262b 27%,transparent 62%),linear-gradient(145deg,#270409 15%,#940819 47%,#510510 65%,#200209);
-}
-.artist-card .photo--joy .joy-stage { border-radius:1rem 1rem 0 0; }
-.artist-card .photo--joy .joy-stage img, .project-page .artist-hero .joy-stage img {
-    position:absolute;
-    inset:0 auto auto 24%;
-    width:110%;
-    max-width:none;
     height:auto;
-    max-height:none;
-    aspect-ratio:auto;
-    mask-image:url("../images/joy-mask.svg");
-    mask-size:100% 100%;
-    mask-repeat:no-repeat;
+    aspect-ratio:3/2;
+    object-fit:contain;
 }
