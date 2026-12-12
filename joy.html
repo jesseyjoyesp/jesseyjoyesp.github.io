@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/styles.css?v=8">
     <link rel="stylesheet" href="navegacion.css">
     <link rel="stylesheet" href="artistas.css?v=7">
+    <link rel="stylesheet" href="css/joy.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -37,18 +38,23 @@
         </nav>
     </header>
     <main id="contenido" class="project-page project-page--joy" tabindex="-1">
-        <section class="artist-hero artist-hero--joy">
+        <header class="joy-cover">
+            <img src="images/joy-ticketmaster.jpg" alt="Joy Huerta en la gira El amor de México" fetchpriority="high" width="2048" height="1152">
             <div>
-                <p class="eyebrow">NUEVOS CAMINOS</p>
-                <h1>&amp;Joy</h1>
-                <p class="intro">Joy Huerta sube al escenario como &amp;Joy con la gira <cite>El amor de México</cite>. Aquí encontrarás también sus canciones en solitario, sus colaboraciones y su trabajo en Broadway.</p>
-                <a class="project-button" href="conciertos.html?artista=joy#fechas">Ver las próximas fechas de &amp;Joy</a>
-                <nav class="artist-links" aria-label="En esta página"><a href="#seleccion">Empieza por aquí</a><a href="#broadway">Broadway</a><a href="#canciones">En solitario</a><a href="#colaboraciones">Colaboraciones</a></nav>
+                <p class="joy-kicker">Nuevos caminos</p>
+                <h1><span>&amp;</span>Joy</h1>
+                <p class="joy-tour"><cite>El amor de México</cite> · Gira 2027</p>
+                <a class="joy-dates" href="conciertos.html?artista=joy#fechas">Ver fechas y entradas</a>
             </div>
-            <span class="joy-stage"><img src="images/joy-ticketmaster.jpg" alt="Joy Huerta en la gira El amor de México" fetchpriority="high" decoding="async" width="2048" height="1152"></span>
-        </section>
+        </header>
+        <nav class="joy-nav" aria-label="En esta página">
+            <a href="#seleccion">Selección</a>
+            <a href="#broadway">Broadway</a>
+            <a href="#canciones">En solitario</a>
+            <a href="#colaboraciones">Colaboraciones</a>
+        </nav>
         <section class="project-section" id="seleccion">
-            <h2>Empieza por aquí</h2>
+            <h2>Tres canciones para empezar</h2>
             <div class="project-grid project-grid--three">
                 <a class="project-card project-pick" href="#este-fuego"><span>En solitario</span><strong>Este Fuego</strong></a>
                 <a class="project-card project-pick" href="#eres-mi-religion"><span>Con Maná</span><strong>Eres Mi Religión</strong></a>
@@ -57,10 +63,6 @@
         </section>
         <section class="project-section" id="broadway">
             <div class="project-feature">
-                <figure>
-                    <img src="https://i.ytimg.com/vi/90VAOJu0Mm8/hqdefault.jpg" alt="Miniatura de la interpretación de Make It Work" width="480" height="360" loading="lazy">
-                    <figcaption>Imagen del vídeo de «Make It Work»</figcaption>
-                </figure>
                 <div>
                     <p class="project-label">Broadway · 2025</p>
                     <h2>Real Women Have Curves</h2>
@@ -68,11 +70,11 @@
                     <p>En el EP <cite>Makin’ It Work with Joy</cite>, Joy interpreta cuatro canciones del musical.</p>
                     <div class="project-actions"><a href="https://www.realwomenhavecurvesbroadway.com/espanol">Conocer el musical</a><a href="https://broadwaydirect.com/ep-from-broadways-real-women-have-curves-is-out-now/">Escuchar el EP</a></div>
                 </div>
-            </div>
-            <div class="project-card project-video-feature" id="make-it-work">
+            <div class="project-video-feature" id="make-it-work">
                 <h3>Make It Work · Joy</h3>
                 <iframe src="https://www.youtube-nocookie.com/embed/90VAOJu0Mm8" title="Make It Work · Joy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
                 <div class="project-actions"><a href="https://www.youtube.com/watch?v=90VAOJu0Mm8">Ver en YouTube</a><a href="https://www.youtube.com/watch?v=SzXfvoS32BY">Ver también «Real Women Have Curves»</a></div>
+            </div>
             </div>
         </section>
         <section class="project-section" id="canciones">
