@@ -1,77 +1,222 @@
-"""Añade la noticia a noticias.json y ejecuta python3 tools/noticias.py antes de publicar."""
+"""Genera las páginas públicas del club a partir del contenido aprobado."""
 from pathlib import Path
-from datetime import date
-from html import escape
-import json
-import re
+from html import escape as e, unescape
+from urllib.parse import quote, urljoin
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+from itertools import groupby
+import json,re,os
 
-root = Path(__file__).resolve().parents[1]
-items = json.loads((root/'tools/noticias.json').read_text())
-items.sort(key=lambda i: i['fecha'], reverse=True)
-assert len({i['slug'] for i in items}) == len(items)
-base = 'https://jesseyjoyesp.github.io/'
-template = (root/'joy.html').read_text()
-header = template[template.index('<link rel="icon"'):template.index('    <main')].replace(' aria-current="location"', '')
-footer = template[template.index('    <a class="to-top"'):]
-months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+os.chdir(Path(__file__).resolve().parents[1])
+root='https://jesseyjoyesp.github.io/'
+club='Un Besito Más España'
+news=sorted(json.loads(Path('tools/noticias.json').read_text()),key=lambda n:n['fecha'],reverse=True)
+shows=sorted(json.loads(Path('tools/agenda.json').read_text()),key=lambda n:n['fecha'])
+months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades']}
+assert len({n['slug'] for n in news})==len(news) and not set(pages).intersection(n['slug'] for n in news)
 
-def stamp(iso):
-    d = date.fromisoformat(iso)
-    return f'<time datetime="{d}">{d.day} de {months[d.month-1]} de {d.year}</time>'
+def stamp(iso,long=False):
+    d=date.fromisoformat(iso)
+    month=months[d.month-1]
+    label=f'{d.day} de {month} de {d.year}' if long else f'{d.day} {month[:3]} {d.year}'
+    return f'<time datetime="{iso}">{label}</time>'
 
-cards = []
-for item in items:
-    assert re.fullmatch('[a-z0-9-]+',item['slug'])
-    filename = item['slug']+'.html'
-    n = {k:escape(v) for k,v in item.items() if isinstance(v,str)}
-    title = n['titulo']
-    thumb = f' data-thumbnail="{n["miniatura"]}"' if 'miniatura' in n else ''
-    cards.append(f"""                <a href="{filename}"><img src="{n['foto']}"{thumb} width="480" height="270" alt=""><small>{n['seccion']}</small><span>{n.get('tarjeta',title)}</span></a>""")
-    paragraphs = '\n            '.join('<p>'+escape(t)+'</p>' for t in item['texto'])
-    page = f"""<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
+def replace(s,pattern,value):
+    updated,count=re.subn(pattern,lambda m:value,s,count=1,flags=re.S)
+    if not count: raise ValueError(pattern)
+    return updated
+
+def link(n):
+    assert re.fullmatch('[a-z0-9-]+',n['slug'])
+    return n['slug']+'.html'
+
+def pic(n,lead=False):
+    src=e(n['imagen'])
+    extra=''
+    if src.endswith('960.webp'):
+        extra=' srcset="'+', '.join(src.replace('960',str(w))+' '+str(w)+'w' for w in [480,960,1440])+'" sizes="(max-width:700px) 100vw, 55vw"'
+    alt=e(n['alt']) if lead else ''
+    load='fetchpriority="high"' if lead else 'loading="lazy"'
+    return f'<img src="{src}"{extra} width="960" height="540" alt="{alt}" {load}>'
+
+def today(c):
+    return datetime.now(ZoneInfo(c['zona'])).date()
+
+def concert(c):
+    city=e(c['ciudad'])
+    info=e(c['detalle'])
+    return f"""<li class="concert" data-timezone="{e(c['zona'])}" data-artist="{e(c['artista'])}" data-status="{e(c['estado'])}">
+        {stamp(c['fecha'])}
+        <div><h3>{city}</h3><p>{info} · <strong>{e(c['nombre'])}</strong></p></div>
+        <a href="{e(c['url'])}">{e(c['boton'])}<span class="visually-hidden"> · {city}, {c['fecha']}</span></a>
+    </li>"""
+
+years=[]
+for year,events in groupby(shows,lambda c:c['fecha'][:4]):
+    rows='\n'.join(map(concert,events))
+    years.append(f'<section class="concert-year" aria-labelledby="concert-year-{year}"><h2 id="concert-year-{year}">{year}</h2><ol class="concert-list">{rows}</ol></section>')
+pages['conciertos']=replace(pages['conciertos'],'<section class="concert-year".*?(?=<p class="concert-more")','\n'.join(years)+'\n')
+for page,artist in [('index',''),('joy','joy'),('jesse','supernovas')]:
+    events=[c for c in shows if (not artist or c['artista']==artist) and date.fromisoformat(c['fecha'])>=today(c)]
+    active=[concert(c) for c in events[:3]]
+    pages[page]=re.sub(r'(<ol [^>]*data-next-concerts[^>]*>).*?</ol>(?:<template>.*?</template>)?',lambda m:m[1]+''.join(active)+'</ol>',pages[page],count=1,flags=re.S)
+briefs=[]
+reports=[]
+for n in news:
+    category=e(n['categoria'])
+    title=e(n['titulo'])
+    url=link(n)
+    briefs.append(f"""<li data-act="{n['artista']}"><a href="{url}">
+        <small><b>{category}</b> · {stamp(n['fecha'])}</small><span>{e(n.get('corto',n['titulo']))}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </a></li>""")
+    reports.append(f"""<a class="report" data-category="{category}" href="{url}">
+        {pic(n)}
+        <div><small>{category} · {stamp(n['fecha'])}</small><h2>{title}</h2>
+        <p>{e(n['breve'])}</p><strong>Leer artículo →</strong></div></a>""")
+pages['index']=replace(pages['index'],'<ul class="news-briefs">.*?</ul>','<ul class="news-briefs">\n'+'\n'.join(briefs[:3])+'</ul>')
+filters=''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}">{e(cat)}</button>' for i,cat in enumerate(['Todas',*dict.fromkeys(n['categoria'] for n in news)]))
+pages['novedades']=replace(pages['novedades'],'<div class="filters".*?(?=        <script>)','<div class="filters" role="group" aria-label="Filtrar por categoría" hidden>'+filters+'</div>\n'+'\n'.join(reports)+'\n        </div>\n')
+for artist in ['joy','jesse']:
+    n=next(n for n in news if n['artista']==artist)
+    pages[artist]=replace(pages[artist],'<a class="latest-story".*?</a>',f"""<a class="latest-story" href="{link(n)}"><span><small>Última novedad · {stamp(n['fecha'])}</small><strong>{e(n.get('corto',n['titulo']))}</strong></span><b aria-hidden="true">→</b></a>""")
+
+def nav(name):
+    home='' if name=='index' else 'index.html'
+    links=[('Inicio',home+'#inicio'),('Novedades','novedades.html'),('Nuevos caminos',[
+        ('Ambos proyectos',home+'#proyectos'),('&Joy','joy.html'),('Jesse and the Supernovas','jesse.html')]),
+        ('Conciertos','conciertos.html'),('Discografía',home+'#discografia'),('El club',[
+        ('Nosotros',home+'#nosotros'),('Tu canción',home+'#tu-cancion'),('Canción de la semana',home+'#cancion-semanal')]),('Únete al club',home+'#unete')]
+    def anchor(title,url):
+        attr=' class="nav-button"' if title=='Únete al club' else ''
+        if url==name+'.html' or (name not in ('index','joy','jesse','conciertos') and title=='Novedades'):
+            attr+=' aria-current="page"' if url==name+'.html' else ' aria-current="location"'
+        return f'<a href="{url}"{attr}>{e(title)}</a>'
+    items=[]
+    for title,target in links:
+        if isinstance(target,list):
+            items.append('<details><summary>'+title+'</summary><div>'+''.join(anchor(*pair) for pair in target)+'</div></details>')
+        else: items.append(anchor(title,target))
+    return '<nav id="site-navigation" class="navigation" aria-label="Navegación principal">\n'+'\n'.join(items)+'</nav>'
+
+header=re.search('<header class="header">.*?</header>',pages['index'],re.S)[0]
+footer=re.search('<footer class="footer">.*?</footer>',pages['joy'],re.S)[0]
+if 'href="novedades.html"' not in footer:
+    footer=footer.replace('aria-label="Enlaces del club">','aria-label="Enlaces del club">\n            <a href="novedades.html">Novedades</a>')
+for n in news:
+    url=root+link(n)
+    title=e(n['titulo'])
+    shared=quote(url,safe='')
+    more=sorted([x for x in news if x!=n],key=lambda x:x['artista']!=n['artista'])[:2]
+    related='\n'.join(f'<a href="{link(x)}">{e(x["titulo"])} →</a>' for x in more)
+    pages[n['slug']]=f"""<!doctype html>
+<html lang="es"><head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} | Un Besito Más España</title>
-    <meta name="description" content="{n['entrada']}">
-    <link rel="canonical" href="{base}{filename}">
+    <title>{title} | {club}</title>
+    <meta name="description" content="{e(n['descripcion'])}">
+    <link rel="canonical" href="{url}">
+    <link rel="icon" href="images/icono-club.svg" type="image/svg+xml">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{title}">
-    <meta property="og:description" content="{n['entrada']}">
-    <meta property="og:url" content="{base}{filename}">
-    <meta property="og:image" content="{base}{n['foto']}">
-    <meta property="og:image:alt" content="{n['alt']}">
-    <link rel="stylesheet" href="css/noticias.css">
-    {header}    <main id="contenido" tabindex="-1">
+    <meta property="og:description" content="{e(n['descripcion'])}">
+    <meta property="og:url" content="{url}">
+    <meta property="og:image" content="{urljoin(root,e(n['imagen']))}">
+    <meta property="og:image:alt" content="{e(n['alt'])}">
+    <meta property="article:published_time" content="{n['fecha']}">
+    <script defer src="js/script.js"></script>
+    <script defer src="js/club.js"></script>
+</head>
+<body id="arriba">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {header}
+    <main id="contenido" tabindex="-1">
         <article class="story">
-            <a class="back-news" href="index.html#novedades">← Últimas novedades</a>
-            <header>
-                <p class="eyebrow">{n['seccion']}</p>
+            <a class="back-news" href="novedades.html">← Últimas novedades</a>
+            <header><p class="eyebrow">{e(n['categoria'])} · {'&amp;Joy' if n['artista']=='joy' else 'Jesse and the Supernovas'}</p>
                 <h1>{title}</h1>
-                <p class="byline">Un Besito Más España · {stamp(n['fecha'])}</p>
+                <p class="byline">{club} · {stamp(n['fecha'],True)}</p>
             </header>
-            <img src="{n['foto']}" width="960" height="540" alt="{n['alt']}" fetchpriority="high">
-            <p class="lead">{n['entrada']}</p>
-            {paragraphs}
-            <div class="story-links">
-                <a class="primary-button" href="{n['destino']}">{n['boton']}</a>
-                <a href="{n['mas']}">{n['enlace']}</a>
+            {pic(n,True)}
+            {n['contenido']}
+            <div class="story-links" role="group" aria-label="Compartir artículo">
+                <strong>Compartir</strong>
+                <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={shared}">WhatsApp</a>
+                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u={shared}">Facebook</a>
+                <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url={shared}">X</a>
             </div>
+            <nav class="story-links" aria-label="Artículos relacionados">
+                <h2>También te puede interesar</h2>
+                {related}
+                <a href="novedades.html">Ver todas las novedades</a>
+            </nav>
         </article>
     </main>
-{footer}"""
-    (root/filename).write_text(page)
+    <a class="to-top" href="#arriba" aria-label="Volver arriba" hidden>↑</a>
+    {footer}
+</body></html>
+"""
 
-index = root/'index.html'
-s = index.read_text()
-a = s.index('            <p class="news-date">')
-b = s.index('            </div>',a)
-index.write_text(s[:a] + '            <p class="news-date">Actualizado el '+stamp(items[0]['fecha'])+'</p>\n            <div class="updates-list">\n'+'\n'.join(cards[:3])+'\n'+s[b:])
-sitemap = root/'sitemap.xml'
-xml = sitemap.read_text()
-for i in items:
-    url = base+i['slug']+'.html'
-    if url not in xml:
-        xml = xml.replace('</urlset>',f'  <url><loc>{url}</loc></url>\n</urlset>')
-sitemap.write_text(xml)
+def metadata(name,s):
+    url=root+('' if name=='index' else name+'.html')
+    title=unescape(re.search('<title>(.*?)</title>',s)[1].split(' | ')[0])
+    graph=[]
+    def add(kind,**props): graph.append({'@type':kind,**props})
+    article=next((x for x in news if x['slug']==name),None)
+    if name!='index':
+        crumbs=[('Inicio',root)]
+        if article: crumbs.append(('Novedades',root+'novedades.html'))
+        crumbs.append((title,url))
+        add('BreadcrumbList',itemListElement=[{'@type':'ListItem','position':i,'name':k,'item':v} for i,(k,v) in enumerate(crumbs,1)])
+    if article:
+        add('NewsArticle',headline=article['titulo'],description=article['descripcion'],mainEntityOfPage=url,datePublished=article['fecha'],image=urljoin(root,article['imagen']),author={'@type':'Organization','name':club,'url':root})
+    if name in ('jesse','joy'):
+        artist='Jesse and the Supernovas' if name=='jesse' else '&Joy'
+        add('Person',name='Jesse Huerta' if name=='jesse' else 'Joy Huerta',url=url,alternateName=artist if name=='joy' else 'Jesse')
+        if name=='jesse':
+            add('MusicGroup',name=artist,member={'@type':'Person','name':'Jesse Huerta'},url=url)
+    if name in ('jesse','spiritus-videoclip'):
+        add('VideoObject',name='Jesse and the Supernovas – SPÍRITUS',description='Videoclip oficial de SPÍRITUS, animado cuadro a cuadro.',uploadDate='2026-12-09',thumbnailUrl='https://i.ytimg.com/vi/JYuR_rUD21g/hqdefault.jpg',embedUrl='https://www.youtube-nocookie.com/embed/JYuR_rUD21g')
+    if name=='index':
+        for year,album in re.findall('<li data-album-year="(.*?)">.*?<h3>(.*?)</h3>',s,re.S):
+            add('MusicAlbum',name=unescape(album),datePublished=year,byArtist={'@type':'MusicGroup','name':'Jesse & Joy'},image=root+'images/opt/album-'+year+'.webp')
+    if name=='conciertos':
+        for c in shows:
+            if date.fromisoformat(c['fecha'])<today(c):continue
+            add('MusicEvent',name=c['nombre']+' · '+c['detalle'],startDate=c['fecha'],url=c['url'],location={'@type':'Place','name':c.get('recinto',c['ciudad']),'address':c['ciudad']},performer={'@type':'MusicGroup' if c['artista']=='supernovas' else 'Person','name':c['nombre']})
+    if name=='novedades':
+        add('ItemList',itemListElement=[{'@type':'ListItem','position':i,'url':root+link(n)} for i,n in enumerate(news,1)])
+    tags={'og:title':title,'og:url':url,'og:type':'website','og:site_name':club,'og:locale':'es_ES','og:description':unescape(re.search('<meta name="description" content="([^"]+)',s)[1])}
+    meta=''.join(f'    <meta property="{k}" content="{e(v)}">\n' for k,v in tags.items() if f'property="{k}"' not in s)
+    if 'name="twitter:card"' not in s:meta+='    <meta name="twitter:card" content="summary_large_image">\n'
+    return meta+'    <script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
+
+from hashlib import sha256
+def version(path):
+    return path+'?v='+sha256(Path(path).read_bytes()).hexdigest()[:9]
+
+def render(name,s):
+    head=replace(header,'<nav .*?</nav>',nav(name))
+    if name!='index': head=head.replace('href="#inicio"','href="index.html#inicio"')
+    s=replace(s,'<header class="header">.*?</header>',head)
+    foot=footer.replace('class="footer"','class="footer supernovas-footer"') if name=='jesse' else footer
+    s=replace(s,'<footer class="footer[^"]*">.*?</footer>',foot)
+    s=re.sub(r' *<!-- club:start -->.*?<!-- club:end -->\n?', '',s,flags=re.S)
+    s=re.sub(r' *<link rel="stylesheet"[^>]+>\n?', '',s)
+    s=re.sub(r'src="(js/[\w-]+.js)(?:\?[^"]*)?"',lambda m:'src="'+version(m[1])+'"',s)
+    if name=='index': extra=['css/inicio.css']
+    elif name=='conciertos': extra=['css/agenda.css']
+    elif name in ['jesse','joy']: extra=['artistas.css','css/musica.css']
+    elif name=='novedades': extra=['css/archivo.css']
+    else: extra=['css/noticias.css']
+    styles=['css/base.css',*extra,'css/club.css','css/interfaz.css']
+    block='    <!-- club:start -->\n'+''.join(f'    <link rel="stylesheet" href="{version(file)}">\n' for file in styles)+metadata(name,s)+'\n    <!-- club:end -->\n'
+    return re.sub(r'[ \t]+$', '',s.replace('</head>',block+'</head>'),flags=re.M)
+
+# Un solo recurso compartido para navegación y estilos del club.
+Path('css/base.css').write_text('\n'.join(Path(file).read_text() for file in ('css/styles.css','navegacion.css')))
+output={name:render(name,s) for name,s in pages.items()}
+for name,s in output.items():Path(name+'.html').write_text(s)
+urls=[root+('' if k=='index' else k+'.html') for k in pages]
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n')

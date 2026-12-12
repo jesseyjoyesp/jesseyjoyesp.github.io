@@ -139,3 +139,19 @@
     .project-page--supernovas .music-cover { background:radial-gradient(ellipse at 50% 65%,#254335,transparent 60%),var(--night); }
     .music-nav { flex-wrap:wrap; column-gap:.5rem; }
 }
+
+.project-page .latest-story {display:flex;align-items:center;gap:1.2rem;padding:1.35rem var(--gutter,5%);background:var(--project-bg);color:var(--project-ink);text-decoration:none;border-bottom:1px solid var(--project-line)}
+        .latest-story small {color:var(--project-accent);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+        .latest-story strong {display:block;margin-top:.35rem;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.3}
+        .latest-story:hover strong {text-decoration:underline;text-underline-offset:.2em}
+        .latest-story b {margin-left:auto;color:var(--project-accent);font-size:1.6rem}
+        .footer.supernovas-footer {
+            --gold: #f5ca88;
+            background: #0c1411;
+            color: #fff5e3;
+            border-top: 1px solid #39463d;
+        }
+        .supernovas-footer .footer-links { border-color: #39463d; }
+        .supernovas-footer .copyright { color: #d3d9cf; }
+        .supernovas-footer .social-icons a:hover { background: #f5ca8822; }
+        .supernovas-footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }

@@ -1,0 +1,17 @@
+
+.archive {max-width:70rem;margin:auto;padding:clamp(2rem,5vw,4rem) var(--gutter)}
+    .archive h1 {font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.04em;margin:.55rem 0 1.5rem}
+    .filters {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.6rem}
+    .filters button {font:600 .93rem system-ui;cursor:pointer;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:2rem;padding:.55rem 1rem;min-height:44px}
+    .filters button[aria-pressed=true] {background:var(--accent);color:white}
+    .report {display:grid;grid-template-columns:42% 1fr;align-items:center;gap:clamp(1rem,3vw,2.4rem);padding:1.6rem 0;border-top:1px solid var(--line);color:var(--ink)}
+    .archive [hidden] {display:none}
+    .report img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:1rem}
+    .report h2 {font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.1;margin:.7rem 0}
+    .report p {line-height:1.55;color:var(--muted)}
+    .report small,.report strong {color:var(--accent);font-weight:650}
+    .report strong {display:inline-block;margin-top:.85rem}
+    .archive > a {text-decoration:none}
+    .archive > a:not(.report):is(:hover,:focus-visible),
+    .report:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.2em}
+    @media(max-width:44rem){.report{grid-template-columns:1fr}.filters button{padding:.5rem .75rem}}

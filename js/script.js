@@ -138,45 +138,50 @@ function setupConcertCalendar() {
     if (calendar) {
         for (const year of calendar.querySelectorAll('.concert-year')) {
             const rows = [...year.querySelectorAll('.concert')];
-            for (const row of rows) row.hidden = !isUpcoming(row);
+            for (const row of rows) { row.hidden = !isUpcoming(row); row.dataset.days = daysUntil(row); }
             year.hidden = rows.every(row => row.hidden);
         }
         calendar.querySelector('[data-no-concerts]').hidden = Boolean(calendar.querySelector('.concert:not([hidden])'));
     }
 
     if (preview) {
-        fetch('conciertos.html').then(async response => {
-            if (!response.ok) throw Error('Calendar unavailable');
-            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-            const rows = [...page.querySelectorAll('.concert-calendar .concert')];
-            if (!rows.length) throw Error('Calendar empty');
-            const countdown = document.querySelector('.next-date');
-            let previous;
-            function refresh() {
-                datesByZone.clear();
-                const upcoming = rows.filter(isUpcoming).slice(0, 3);
-                const first = upcoming[0];
-                if (previous !== first || !first) preview.replaceChildren(...upcoming);
-                previous = first;
-                if (!countdown) return;
-                countdown.hidden = false;
-                if (!first) {
-                    countdown.textContent = 'Pronto anunciaremos nuevas fechas.';
-                    return;
-                }
+        const artist = preview.dataset.nextConcerts;
+        const countdown = preview.parentElement.querySelector('.next-date');
+        let rows = [...preview.querySelectorAll('.concert')];
+        let loaded = false;
+        function refresh() {
+            datesByZone.clear();
+            const upcoming = rows.filter(isUpcoming).slice(0,3);
+            // Solo consultar toda la agenda si ha caducado la vista previa.
+            if (!loaded && upcoming.length < rows.length) {
+                loaded = true;
+                fetch('conciertos.html').then(response => {
+                    if (!response.ok) throw Error('Agenda no disponible');
+                    return response.text();
+                }).then(html => {
+                    const page = new DOMParser().parseFromString(html, 'text/html');
+                    rows = [...page.querySelectorAll('.concert-calendar .concert')]
+                        .filter(row => !artist || row.dataset.artist === artist);
+                    refresh();
+                }).catch(() => { loaded = false; });
+            }
+            if (preview.firstElementChild !== upcoming[0] || preview.childElementCount !== upcoming.length) {
+                preview.replaceChildren(...upcoming);
+                for (const row of upcoming) row.hidden = false;
+            }
+            const first = upcoming[0];
+            countdown.hidden = Boolean(artist && first);
+            if (!first) {
+                countdown.textContent = 'Por ahora no hay próximas fechas anunciadas.';
+            } else if (!artist) {
                 const days = daysUntil(first);
                 const when = days === 0 ? 'Hoy' : days === 1 ? 'Mañana' : 'Faltan ' + days + ' días';
-                const city = first.querySelector('p').textContent.includes('El amor de México')
-                    ? first.querySelector('h3').textContent : first.querySelector('p').textContent.split(' · ')[0];
-                const place = first.dataset.cityHeading ? first.querySelector('h3').textContent : city;
-                countdown.textContent = when + ' · ' + place;
+                countdown.textContent = when + ' · ' + first.querySelector('h3').textContent;
             }
-            refresh();
-            setInterval(refresh, 60000);
-            window.addEventListener('pageshow', refresh);
-        }).catch(() => {
-            for (const row of preview.querySelectorAll('.concert')) row.hidden = !isUpcoming(row);
-        });
+        }
+        refresh();
+        setInterval(refresh,60000);
+        window.addEventListener('pageshow',refresh);
     }
 }
 

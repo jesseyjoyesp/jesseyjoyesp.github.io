@@ -3,17 +3,16 @@
     const join = document.querySelector("#unete");
     const sections = [...document.querySelectorAll('#contenido > section[id]')];
     const links = [...document.querySelectorAll('#site-navigation a[href^="#"]')];
-    const targets = { novedades:'inicio', 'cancion-semanal':'tu-cancion' };
     let active;
     function update() {
         top.hidden = window.scrollY < window.innerHeight * .8 || (join && join.getBoundingClientRect().top < innerHeight && join.getBoundingClientRect().bottom > 0);
         if (!links.length) return;
         const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .35).pop();
-        const id = targets[current?.id] || current?.id || 'inicio';
+        const id = current?.id || 'inicio';
         if (id === active) return;
         active = id;
         for (const link of document.querySelectorAll('#site-navigation a')) {
-            if (link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
+            if ((id === 'novedades' && link.pathname.endsWith('/novedades.html')) || link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
                 link.setAttribute('aria-current','location');
             } else link.removeAttribute('aria-current');
         }
@@ -28,17 +27,9 @@
                 observer.unobserve(entry.target);
             }
         });
-        document.querySelectorAll('.section > h2,.project-section h2,.community-intro,.updates-list,.artist-card,.join-contact').forEach(el => observer.observe(el));
+        document.querySelectorAll('.section > h2,.project-section h2,.community-intro,.news-briefs,.artist-card,.join-contact').forEach(el => observer.observe(el));
     }
 })();
-
-for (const cover of document.querySelectorAll('[data-thumbnail]')) {
-    const preview = new Image();
-    preview.onload = () => {
-        if (preview.naturalWidth >= 320) cover.src = preview.src;
-    };
-    preview.src = 'https://i.ytimg.com/vi/' + cover.dataset.thumbnail + '/mqdefault.jpg';
-}
 
 function setupWeeklyPlayer() {
     const play = document.querySelector('[data-week-play]');
@@ -73,3 +64,50 @@ function setupWeeklyPlayer() {
     });
 }
 setupWeeklyPlayer();
+
+// Submenús nativos, también disponibles sin JavaScript.
+(() => {
+    const menu = document.getElementById('site-navigation');
+    if (!menu) return;
+    const groups = menu.querySelectorAll('details');
+    function closeExcept(target) {
+        for (const group of groups) if (!group.contains(target)) group.open = false;
+    }
+    document.addEventListener('click', event => closeExcept(event.target.closest('a') ? null : event.target));
+    document.addEventListener('focusin',event => closeExcept(event.target));
+    menu.addEventListener('keydown',event => {
+        if (event.key !== 'Escape') return;
+        const open = menu.querySelector('details[open]');
+        if (!open) return;
+        event.stopPropagation();
+        open.open = false;
+        open.querySelector('summary').focus();
+    });
+})();
+
+for (const button of document.querySelectorAll('.play-film')) {
+    const image = button.querySelector('img');
+    function fallback() {
+        image.hidden = true;
+        button.dataset.caption = button.getAttribute('aria-label');
+    }
+    image.addEventListener('error',fallback);
+    if (image.complete && !image.naturalWidth) fallback();
+    button.onclick = () => {
+        const video = document.createElement('iframe');
+        video.title = button.getAttribute('aria-label');
+        video.src = 'https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1';
+        video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        video.referrerPolicy = 'strict-origin-when-cross-origin';
+        video.allowFullscreen = true;
+        button.replaceWith(video);
+        video.focus();
+    };
+}
+for (const img of document.querySelectorAll('.story > img, .report img')) {
+    if (!img.src.includes('ytimg.com')) continue;
+    const backup = img.src.includes('qks43VFuzvA') ? 'images/opt/radio1.webp' : 'images/opt/jesse960.webp';
+    const fallback = () => { img.src = backup; };
+    if (img.complete && !img.naturalWidth) fallback();
+    else img.addEventListener('error',fallback,{once:true});
+}

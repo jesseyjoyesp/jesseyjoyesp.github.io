@@ -10,3 +10,13 @@ Web de Un Besito Más España, club de fans de Jesse & Joy.
 4. Publica los cambios y haz una prueba con datos ficticios. La confirmación en la web indica que Formspree aceptó la solicitud. Comprueba también que haya llegado al buzón.
 
 [Configurar el destinatario en Formspree](https://help.formspree.io/articles/form-and-project-settings/changing-a-form-email-address)
+
+## Edición de la web
+
+Añade únicamente información confirmada y aprobada por el club. Las propuestas pendientes se mantienen fuera del repositorio público.
+
+- Edita las noticias en `tools/noticias.json`. Usa un identificador único en `slug`, la fecha del anuncio en `fecha`, el artista (`joy` o `jesse`), la categoría, el titular, los textos y la imagen. El campo `contenido` admite HTML editorial revisado. El campo opcional `corto` sustituye al titular en la portada.
+- Edita los conciertos en `tools/agenda.json`. La fecha se interpreta en la zona horaria del recinto. Los estados de enlace son `anuncio`, `venta`, `preventa`, `pendiente` y `agotado`. Usa los dos últimos solo si hay confirmación. La descarga de calendario reserva el día del concierto y conserva los detalles y el enlace oficial.
+- Ejecuta `python3 tools/noticias.py` con Python 3.10 o posterior y los datos de zonas horarias del sistema. El comando prepara las páginas estáticas, el menú, el pie, las vistas previas, los enlaces relacionados, los datos estructurados y el mapa del sitio. No envía cambios a GitHub.
+- El generador conserva los bloques propios de index, joy, jesse, conciertos y novedades. La cabecera común parte de index y el pie de joy. Los artículos completos se regeneran desde el JSON. La hoja css/base.css se genera desde css/styles.css y navegacion.css.
+- Revisa las diferencias, prueba la navegación y publica las fuentes junto con los archivos generados. Para retirar un artículo, elimina también su HTML y revisa los enlaces que apuntan a él.

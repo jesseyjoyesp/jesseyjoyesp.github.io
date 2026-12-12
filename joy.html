@@ -16,39 +16,36 @@
     <meta property="og:image:alt" content="Joy Huerta en la gira El amor de México">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="images/icono-club.svg?v=2" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css?v=8">
-    <link rel="stylesheet" href="navegacion.css?v=3">
-    <link rel="stylesheet" href="artistas.css?v=7">
-    <link rel="stylesheet" href="css/musica.css">
-    <script src="js/script.js" defer></script>
-    <link rel="stylesheet" href="css/club.css?v=3">
-    <script defer src="js/club.js?v=3"></script>
-    <style>
-        .project-page .latest-story {display:flex;align-items:center;gap:1.2rem;padding:1.35rem var(--gutter,5%);background:var(--project-bg);color:var(--project-ink);text-decoration:none;border-bottom:1px solid var(--project-line)}
-        .latest-story small {color:var(--project-accent);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-        .latest-story strong {display:block;margin-top:.35rem;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.3}
-        .latest-story:hover strong {text-decoration:underline;text-underline-offset:.2em}
-        .latest-story b {margin-left:auto;color:var(--project-accent);font-size:1.6rem}
-    </style>
+    <script src="js/script.js?v=0d582d133" defer></script>
+    <script defer src="js/club.js?v=4d5e98cc8"></script>
+
+    <!-- club:start -->
+    <link rel="stylesheet" href="css/base.css?v=fc21cc851">
+    <link rel="stylesheet" href="artistas.css?v=8f31fa1e8">
+    <link rel="stylesheet" href="css/musica.css?v=2b50d2322">
+    <link rel="stylesheet" href="css/club.css?v=0ddf7ce97">
+    <link rel="stylesheet" href="css/interfaz.css?v=c130aa902">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://jesseyjoyesp.github.io/"},{"@type":"ListItem","position":2,"name":"&Joy (Joy Huerta)","item":"https://jesseyjoyesp.github.io/joy.html"}]},{"@type":"Person","name":"Joy Huerta","url":"https://jesseyjoyesp.github.io/joy.html","alternateName":"&Joy"}]}</script>
+    <!-- club:end -->
 </head>
 <body id="arriba">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
-        <a class="logo" href="index.html"><img src="logo-club.svg?v=2" alt="Un Besito Más España" width="520" height="160"></a>
+        <a href="index.html#inicio" class="logo"><img src="logo-club.svg?v=2" alt="Un Besito Más España" width="520" height="160"></a>
+
         <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menú principal" hidden><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav id="site-navigation" class="navigation" aria-label="Navegación principal">
-            <a href="index.html#inicio">Inicio</a>
-            <a href="index.html#nosotros">Nosotros</a>
-            <a href="index.html#tu-cancion">Tu canción</a>
-            <a href="conciertos.html">Conciertos</a>
-            <a href="index.html#discografia">Discografía</a>
-            <a href="index.html#proyectos" aria-current="location">Nuevos caminos</a>
-            <a href="index.html#unete" class="nav-button">Únete al club</a>
-        </nav>
+<a href="index.html#inicio">Inicio</a>
+<a href="novedades.html">Novedades</a>
+<details><summary>Nuevos caminos</summary><div><a href="index.html#proyectos">Ambos proyectos</a><a href="joy.html" aria-current="page">&amp;Joy</a><a href="jesse.html">Jesse and the Supernovas</a></div></details>
+<a href="conciertos.html">Conciertos</a>
+<a href="index.html#discografia">Discografía</a>
+<details><summary>El club</summary><div><a href="index.html#nosotros">Nosotros</a><a href="index.html#tu-cancion">Tu canción</a><a href="index.html#cancion-semanal">Canción de la semana</a></div></details>
+<a href="index.html#unete" class="nav-button">Únete al club</a></nav>
     </header>
     <main id="contenido" class="project-page project-page--joy" tabindex="-1">
         <header class="music-cover">
-            <img src="images/joy-ticketmaster.jpg" alt="Joy Huerta en la gira El amor de México" fetchpriority="high" width="2048" height="1152">
+            <img src="images/opt/joy960.webp" srcset="images/opt/joy480.webp 480w, images/opt/joy960.webp 960w, images/opt/joy1440.webp 1440w" sizes="(max-width: 700px) 100vw, 60vw" alt="Joy Huerta en la gira El amor de México" fetchpriority="high" width="2048" height="1152">
             <div>
                 <p class="music-kicker">Nuevos caminos</p>
                 <h1><span>&amp;</span>Joy</h1>
@@ -56,16 +53,32 @@
                 <a class="music-button" href="conciertos.html?artista=joy#fechas">Ver fechas y entradas</a>
             </div>
         </header>
-        <a class="latest-story" href="gira-el-amor-de-mexico.html">
-            <span><small>Última novedad</small><strong>&amp;Joy anuncia las primeras 40 fechas de «El amor de México»</strong></span>
-            <b aria-hidden="true">→</b>
-        </a>
+        <a class="latest-story" href="gira-el-amor-de-mexico.html"><span><small>Última novedad · <time datetime="2026-12-11">11 dic 2026</time></small><strong>&amp;Joy presenta «El amor de México»</strong></span><b aria-hidden="true">→</b></a>
         <nav class="music-nav" aria-label="En esta página">
+            <a href="#agenda">Agenda</a>
             <a href="#seleccion">Selección</a>
             <a href="#broadway">Broadway</a>
             <a href="#canciones">En solitario</a>
             <a href="#colaboraciones">Colaboraciones</a>
         </nav>
+        <section class="project-section" id="agenda">
+            <p class="project-label">Gira 2027</p><h2>El amor de México</h2><p>Las primeras 40 fechas recorren México, Estados Unidos y Canadá. Próximamente se anunciarán más países y ciudades.</p>
+            <ol class="mini-tour" data-next-concerts="joy"><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+        <time datetime="2026-12-12">12 dic 2026</time>
+        <div><h3>Guadalajara, México</h3><p>Arena Guadalajara · ¿Con quién se queda el reno? · <strong>Joy Huerta · Jesse &amp; Joy</strong></p></div>
+        <a href="https://www.superboletos.com/landing-evento/hlbXQax5HVeCz1O3LPAK2Q">Ver entradas<span class="visually-hidden"> · Guadalajara, México, 2026-12-12</span></a>
+    </li><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+        <time datetime="2027-02-12">12 feb 2027</time>
+        <div><h3>Toluca, México</h3><p>Teatro Morelos · El amor de México · <strong>&amp;Joy</strong></p></div>
+        <a href="https://www.eticket.mx/masinformacion.aspx?idevento=36243">Ver entradas<span class="visually-hidden"> · Toluca, México, 2027-02-12</span></a>
+    </li><li class="concert" data-timezone="America/Mexico_City" data-artist="joy" data-status="anuncio">
+        <time datetime="2027-02-13">13 feb 2027</time>
+        <div><h3>Guadalajara, México</h3><p>El amor de México · <strong>&amp;Joy</strong></p></div>
+        <a href="https://www.instagram.com/p/Dg1KkwWRlpj/">Ver anuncio de &amp;Joy<span class="visually-hidden"> · Guadalajara, México, 2027-02-13</span></a>
+    </li></ol>
+            <p class="next-date" hidden></p>
+            <a class="music-button" href="conciertos.html?artista=joy#fechas">Ver agenda y entradas</a>
+        </section>
         <section class="project-section" id="seleccion">
             <h2>Tres canciones para empezar</h2>
             <div class="project-grid project-grid--three">
@@ -85,7 +98,7 @@
                 </div>
             <div class="project-video-feature" id="make-it-work">
                 <h3>Make It Work · Joy</h3>
-                <iframe src="https://www.youtube-nocookie.com/embed/90VAOJu0Mm8" title="Make It Work · Joy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <button type="button" class="play-film" data-video="90VAOJu0Mm8" aria-label="Reproducir Make It Work · Joy"><img loading="lazy" src="https://i.ytimg.com/vi/90VAOJu0Mm8/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button>
                 <div class="project-actions"><a href="https://www.youtube.com/watch?v=90VAOJu0Mm8">Ver en YouTube</a><a href="https://www.youtube.com/watch?v=SzXfvoS32BY">Ver también «Real Women Have Curves»</a></div>
             </div>
             </div>
@@ -100,14 +113,17 @@
         <section class="project-section" id="colaboraciones">
             <h2>Colaboraciones</h2>
             <div class="project-grid">
-                <article class="project-card" id="eres-mi-religion"><h3>Eres Mi Religión</h3><p>Joy y Maná revisitan el tema de la banda en esta versión de 2021.</p><iframe src="https://www.youtube-nocookie.com/embed/JdPkgNa9gT0" title="Eres Mi Religión · Maná y Joy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=JdPkgNa9gT0">Ver «Eres Mi Religión» en YouTube</a></article>
-                <article class="project-card"><h3>Quiero Saber Si Es Amor</h3><p>Joy y Foreigner llevan «I Want to Know What Love Is» al español en 2025.</p><iframe src="https://www.youtube-nocookie.com/embed/X8fT5To_IkU" title="Quiero Saber Si Es Amor · Foreigner y Joy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=X8fT5To_IkU">Ver «Quiero Saber Si Es Amor» en YouTube</a></article>
+                <article class="project-card" id="eres-mi-religion"><h3>Eres Mi Religión</h3><p>Joy y Maná revisitan el tema de la banda en esta versión de 2021.</p><button type="button" class="play-film" data-video="JdPkgNa9gT0" aria-label="Reproducir Eres Mi Religión · Maná y Joy"><img loading="lazy" src="https://i.ytimg.com/vi/JdPkgNa9gT0/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button><a href="https://www.youtube.com/watch?v=JdPkgNa9gT0">Ver «Eres Mi Religión» en YouTube</a></article>
+                <article class="project-card"><h3>Quiero Saber Si Es Amor</h3><p>Joy y Foreigner llevan «I Want to Know What Love Is» al español en 2025.</p><button type="button" class="play-film" data-video="X8fT5To_IkU" aria-label="Reproducir Quiero Saber Si Es Amor · Foreigner y Joy"><img loading="lazy" src="https://i.ytimg.com/vi/X8fT5To_IkU/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button><a href="https://www.youtube.com/watch?v=X8fT5To_IkU">Ver «Quiero Saber Si Es Amor» en YouTube</a></article>
             </div>
         </section>
+        <section class="project-section artist-social"><h2>Redes oficiales</h2>
+            <a href="https://www.instagram.com/jesseyjoy/">Instagram · @jesseyjoy</a></section>
     </main>
     <a class="to-top" href="#arriba" aria-label="Volver arriba" hidden>↑</a>
     <footer class="footer">
         <nav class="footer-links" aria-label="Enlaces del club">
+            <a href="novedades.html">Novedades</a>
             <a href="index.html#nosotros">El club</a>
             <a href="conciertos.html">Conciertos</a>
             <a href="index.html#discografia">Discografía</a>

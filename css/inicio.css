@@ -1,0 +1,273 @@
+
+#conciertos {
+            --concert-ink: #171319;
+            --concert-gold: #ffd3ad;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            align-items: center;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+            min-height: 34rem;
+            padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.25rem, 5vw, 5.5rem);
+            background: var(--concert-ink);
+            color: #fff6ed;
+        }
+        .concert-home-content { grid-column: 1; min-width: 0; }
+        .concert-background {
+            position: absolute;
+            z-index: -1;
+            inset: 0 0 0 46%;
+            overflow: hidden;
+            pointer-events: none;
+            mask-image: linear-gradient(90deg, transparent, #000 14%);
+        }
+        .concert-background img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 54% center;
+        }
+        #conciertos .eyebrow {
+            color: var(--concert-gold);
+            margin-bottom: .65rem;
+        }
+        #conciertos h2 {
+            font-size: clamp(2.1rem, 4.65vw, 4.5rem);
+            line-height: 1;
+            letter-spacing: -.045em;
+            text-wrap: balance;
+        }
+        #conciertos .concert-list {
+            gap: 0;
+            border-top: 1px solid #fff6ed50;
+        }
+        #conciertos .concert {
+            grid-template-columns: 6rem minmax(0, 1fr);
+            column-gap: .85rem;
+            padding: .8rem 0;
+            border: 0;
+            border-bottom: 1px solid #fff6ed50;
+            border-radius: 0;
+            background: transparent;
+        }
+        #conciertos .concert time { align-self: start; color: var(--concert-gold); }
+        #conciertos .concert h3 {
+            color: #fff6ed;
+            font-size: clamp(1.02rem, 1.65vw, 1.32rem);
+        }
+        #conciertos .concert p { color: #f0dfda; font-size: .9rem; }
+        #conciertos .concert a {
+            grid-column: 2;
+            min-height: 44px;
+            color: var(--concert-gold);
+            font-size: .875rem;
+        }
+        #conciertos .concert-more .primary-button {
+            background: var(--concert-gold);
+            color: var(--concert-ink);
+        }
+        #conciertos .concert-credit {
+            position: absolute;
+            right: clamp(1rem, 3vw, 3rem);
+            bottom: 1rem;
+            margin: 0;
+            padding: .25rem .55rem;
+            background: #171319dc;
+            color: #f0dfda;
+            font-size: .75rem;
+        }
+        #conciertos .concert-credit a { color: inherit; }
+        @media (max-width: 56rem) {
+            #conciertos { display: block; padding: 2rem 1.25rem; }
+            .concert-background {
+                position: relative;
+                z-index: auto;
+                inset: auto;
+                height: clamp(15rem, 55vw, 25rem);
+                margin: -2rem -1.25rem 1.25rem;
+                mask-image: linear-gradient(#000 84%, transparent);
+            }
+            .concert-background img { object-position: center 45%; }
+            #conciertos .concert-credit {
+                position: static;
+                margin-top: 1rem;
+                padding: 0;
+                background: transparent;
+            }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .concert-background img {
+                height: 118%;
+                transform: translateY(calc(-7.63% + var(--concert-photo-offset, 0%)));
+                opacity: var(--concert-photo-visibility, 1);
+            }
+        }
+        @media (min-width: 52.01rem) {
+            #inicio.hero {
+                align-content: center;
+                grid-template-columns: minmax(0, 1fr);
+                min-height: clamp(32rem, 43vw, 37rem);
+                padding-block: clamp(2.5rem, 5vw, 5rem);
+            }
+            #inicio .hero-content { max-width: min(45%, 36rem); padding-bottom: 0; }
+            #inicio h1 { font-size: clamp(2.6rem, 5.3vw, 5.5rem); }
+            #inicio .photo--duo {
+                position: absolute;
+                inset: 0 max(0px, calc((100% - 93rem) / 2)) 0 auto;
+                display: grid;
+                align-items: center;
+                width: min(68%, 768px);
+                margin: 0;
+            }
+            #inicio .photo--duo img {
+                position: static;
+                display: block;
+                width: 100%;
+                height: auto;
+                mask-image: linear-gradient(90deg, transparent, #000 29% 92%, transparent),
+                            linear-gradient(0deg, transparent, #000 18% 89%, transparent);
+                mask-composite: intersect;
+            }
+            #inicio .photo--duo::after { content: none; }
+        }
+        .song-quiz {
+            background: radial-gradient(ellipse at 92% 10%, #f8d7e2, transparent 56%), #fbf1ed;
+            color: #28182e;
+        }
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+            align-items: start;
+            gap: clamp(1.5rem, 4vw, 4rem);
+            max-width: 74rem;
+            margin: 0 auto;
+        }
+        .quiz-intro h2 {
+            font-size: clamp(2.25rem, 5vw, 4.65rem);
+            line-height: 1;
+            letter-spacing: -.05em;
+            text-wrap: balance;
+        }
+        .quiz-intro p { margin-top: 1rem; max-width: 34ch; }
+        .quiz-card {
+            padding: clamp(1.15rem, 3vw, 2rem);
+            border: 1px solid #e8cdd8;
+            border-radius: 1.3rem;
+            background: #fffaf8;
+            min-width: 0;
+        }
+        .quiz-card [hidden] { display: none; }
+        .quiz-step { color: #833159; font-weight: 750; font-size: .86rem; }
+        .quiz-card h3 { margin: .45rem 0 1rem; font-size: clamp(1.3rem, 2.5vw, 1.9rem); }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+        .quiz-options button {
+            min-height: 3rem;
+            padding: .65rem .8rem;
+            border: 1px solid #e4c4d2;
+            border-radius: .65rem;
+            background: #fff;
+            color: #28182e;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .quiz-options button:hover, .quiz-options button[aria-pressed="true"] { background: #f7e6ee; }
+        .quiz-card button:focus-visible, .quiz-card a:focus-visible { outline: 2px solid #833159; outline-offset: 3px; }
+        .quiz-back {
+            min-height: 44px;
+            padding: .25rem 0;
+            border: 0;
+            background: transparent;
+            color: #833159;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .quiz-result-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+        .quiz-cover { width: clamp(5.5rem, 13vw, 8rem); aspect-ratio: 1; object-fit: cover; border-radius: .65rem; }
+        .quiz-result-top > div { flex: 1 1 12rem; }
+        .quiz-result-top h3 { margin-bottom: .35rem; }
+        .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+        .quiz-result iframe { display: block; width: 100%; margin-top: .75rem; border: 0; border-radius: .75rem; }
+        .quiz-result iframe[hidden] { display: none; }
+        .quiz-lyrics-button { padding: .25rem 0; border: 0; background: transparent; color: #833159; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+        .quiz-lyrics-panel { margin-top: .9rem; }
+        .quiz-lyrics-panel p { margin: 0; font-size: .9rem; }
+        .quiz-result .quiz-lyrics-panel iframe { height: auto; min-height: 200px; aspect-ratio: 16 / 9; background: #28182e; }
+        .quiz-stream-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+        @media (max-width: 52rem) { .quiz-layout { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 28rem) { .quiz-options { grid-template-columns: minmax(0, 1fr); } }
+        main > .section:not(.concerts) {
+            --gutter: max(clamp(1.25rem, 5vw, 4.5rem), calc((100% - 74rem) / 2));
+            padding-block: clamp(2.75rem, 5.5vw, 5rem);
+        }
+        #nosotros { background: #fffaf6; }
+        #discografia { background: #fcf1ec; color: #28182e; }
+        #discografia .eyebrow, #discografia .album-info time { color: #833159; }
+        #discografia .album-info { color: #28182e; }
+        #discografia .album-info .secondary-button { color: #833159; }
+        #discografia .timeline-controls button, #discografia .timeline-controls select {
+            background: #fffaf6;
+            color: #28182e;
+            border-color: #b3809b;
+        }
+        #discografia .timeline-window { scrollbar-color: #a55078 #f3dbe4; }
+        #proyectos { background: #f7e6ed; }
+        #proyectos .artist-card .photo--jesse img { aspect-ratio: 5 / 2.8; }
+        .quiz-result-top {
+            padding: clamp(.85rem, 2vw, 1.15rem);
+            border-radius: .9rem;
+            background: #f7e7ee;
+        }
+        .quiz-result-top .quiz-cover { width: clamp(7rem, 16vw, 11rem); }
+        .quiz-result-top h3 { font-size: clamp(1.65rem, 3.2vw, 2.6rem); }
+        .quiz-share-status { margin-top: .5rem; color: #74314e; }
+        .quiz-share-status:empty { display: none; }
+        .quiz-share-url { width: 100%; padding: .5rem; margin-top: .35rem; font: inherit; }
+        #conciertos .concert time { font-size: clamp(1rem, 1.6vw, 1.17rem); }
+        #conciertos .concert h3 { font-size: clamp(1.2rem, 2vw, 1.52rem); }
+        @media (min-width: 52.01rem) {
+            #inicio.hero { min-height: clamp(29.5rem, 39vw, 34rem); padding-block: clamp(2.25rem, 4vw, 3.75rem); }
+            #inicio .hero-content { max-width: min(52%, 39rem); }
+            #inicio h1 { font-size: clamp(2.6rem, 4.7vw, 5.05rem); text-wrap: balance; }
+        }
+        .weekly-song { background: #f7e6ed; color: #28182e; }
+        .weekly-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); align-items: center; gap: 1.5rem; }
+        .weekly-inner h2 { font-size: clamp(2rem, 5vw, 3.65rem); line-height: 1; letter-spacing: -.035em; }
+        .weekly-inner h3 { margin: .35rem 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+        .weekly-inner [data-week-range] { margin-top: .55rem; color: #783857; }
+        .weekly-inner img { display: block; width: 100%; max-width: 12rem; height: auto; border-radius: .75rem; }
+        .weekly-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .9rem; }
+        .join-benefits { padding-left: 1.2rem; margin-block: .9rem; }
+        .join-benefits li { margin-block: .3rem; }
+        .join-next { margin-top: .5rem; font-size: .9rem; }
+        @media (max-width: 37rem) {
+            .weekly-inner { grid-template-columns: minmax(0, 1fr); }
+            .weekly-inner img { grid-row: 1; width: min(45%, 9rem); }
+        }
+        @media (max-width: 27rem) {
+            #inicio.hero { padding-top: clamp(11rem, 50vw, 14rem); }
+            #inicio h1 { font-size: clamp(1.95rem, 8.6vw, 2.4rem); text-wrap: balance; }
+            #inicio .hero-description { margin-top: .75rem; }
+            #inicio .hero-buttons { gap: .4rem 1rem; margin-top: .8rem; }
+            #conciertos .concert { grid-template-columns: minmax(0, 1fr); }
+            #conciertos .concert a { grid-column: 1; }
+        }
+
+#novedades { padding-bottom:1.25rem }
+        .news-briefs { list-style:none; padding:0; margin:1rem 0 0; text-align:left }
+        .news-briefs li { margin:0; padding:0; border-top:1px solid #ffd5ad40 }
+        .news-briefs li:last-child { border-bottom:1px solid #ffd5ad40 }
+        .news-briefs a { display:grid; grid-template-columns:14rem 1fr auto; align-items:center; gap:1rem; padding:.9rem 0; color:var(--paper); text-decoration:none }
+        .news-briefs small { font-size:.82rem; color:#f1d7de }
+        .news-briefs b { color:var(--gold); text-transform:uppercase; font-size:.75rem; letter-spacing:.08em }
+        .news-briefs span { font:clamp(1.2rem,2vw,1.55rem)/1.2 var(--display) }
+        .news-briefs svg { color:var(--gold); font:1.3rem system-ui }
+        .news-briefs a:is(:hover,:focus-visible) span { color:var(--gold); text-decoration:underline; text-underline-offset:.2em }
+        @media(max-width:50rem){
+            .news-briefs a { grid-template-columns:1fr auto; gap:.3rem .8rem }
+            .news-briefs svg { grid-column:2; grid-row:1/3 }
+        }

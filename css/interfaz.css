@@ -1,0 +1,103 @@
+/* Navegación compartida */
+.navigation details {position:relative}
+.navigation summary,.faq summary {cursor:pointer;font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center;gap:.5em}
+summary::-webkit-details-marker {display:none}
+.navigation summary::after {content:"";width:.44em;height:.44em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-.25em}
+.navigation details[open] summary::after {transform:rotate(225deg);margin-top:.25em}
+.navigation details:has([aria-current]) summary,.navigation summary:hover {color:var(--accent)}
+.navigation details div {position:absolute;background:#fffefa;padding:.55rem 1rem;left:-1rem;min-width:14rem;border-radius:.85rem;box-shadow:0 9px 30px #301d2524;z-index:4;border:1px solid var(--line)}
+.navigation details div a {display:flex;line-height:1.35}
+:where(button,summary,a,select,input):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:68rem){
+    .header .menu-toggle[aria-expanded=true]+.navigation {display:flex;flex-direction:column;align-items:stretch;gap:0;max-height:72dvh;overflow:auto;padding:.45rem}
+    .navigation summary {justify-content:space-between;padding-right:.6rem}
+    .navigation .nav-button {align-self:flex-start;margin-top:.4rem}
+    .navigation details div {position:static;background:var(--rose);box-shadow:none;border:0;min-width:0}
+}
+@media(min-width:68.001rem) and (max-width:79rem){
+    .header .navigation {font-size:.82rem;gap:.55rem}
+    .header .logo {max-width:10rem}
+}
+/* Portada */
+.news-briefs svg {color:var(--gold);grid-column:3;grid-row:1}
+.news-briefs li[data-act=jesse] b {color:#bde1cf}
+@media(max-width:50rem){.news-briefs svg {grid-column:2;grid-row:1/3}}
+#proyectos .artist-card {--stage:#471729;--shine:#ffe7d4;background:var(--stage);color:#fff8ee;box-shadow:none;border:none}
+#proyectos .artist-card:nth-child(2) {--stage:#131f19;--shine:#f5ca88}
+#proyectos .artist-card .photo {background:var(--stage)}
+#proyectos .artist-card .photo img {display:block;mask-image:linear-gradient(black 66%,transparent)}
+#proyectos .artist-content {padding:1rem clamp(1.25rem,3vw,2.1rem) 1.75rem}
+#proyectos .artist-content h3::before {display:none}
+#proyectos .artist-content p,#proyectos .artist-content h3 {color:inherit}
+#proyectos .artist-content p a {color:var(--shine)}
+#proyectos .artist-content>a {color:var(--stage);background:var(--shine);min-height:44px}
+#proyectos .artist-content>a:hover {background:white}
+#unete .faq {max-width:72rem;margin:2.2rem auto 0;border-top:1px solid #fff4;padding-top:1.5rem;color:var(--paper)}
+.faq h3 {font-size:clamp(1.55rem,3vw,2rem);margin-bottom:1rem}
+.faq details {border-bottom:1px solid #fff3;padding:.3rem 0}
+.faq summary {justify-content:space-between}
+.faq summary::after {content:"+";font-size:1.4rem}
+.faq details[open] summary::after {content:"−"}
+.faq p {max-width:70ch;margin:0 0 1rem}
+.faq a {color:var(--gold)}
+/* Artistas */
+.music-nav {flex-wrap:wrap}
+.music-nav a {min-height:44px;display:flex;align-items:center;padding-inline:.35rem}
+.latest-story small {line-height:1.6}
+.play-film {display:grid;place-items:center;isolation:isolate;position:relative;width:100%;aspect-ratio:16/9;align-self:center;cursor:pointer;background:linear-gradient(135deg,#17151e,#39463d);border:0;border-radius:.75rem;overflow:hidden;color:white}
+.play-film img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.play-film img[hidden] {display:none}
+.play-film span {display:grid;place-items:center;border-radius:50%;background:#100c11de;border:1px solid #ffffffa6;width:3.4rem;height:3.4rem;font-size:1.3rem;padding-left:.2rem}
+.play-film:hover span {color:#29111e;background:var(--project-accent)}
+.play-film[data-caption]::after {content:attr(data-caption);font:600 .9rem/1.35 system-ui;padding:0 1rem .5rem}
+.mini-tour {list-style:none;padding:0;margin:1.2rem 0}
+.mini-tour .concert {color:var(--project-ink);background:none;border:0;border-radius:0;border-top:1px solid var(--project-line);padding:1rem 0}
+.mini-tour .concert :is(a,time),.artist-social a,.triptych {color:var(--project-accent)}
+.mini-tour .concert p {color:inherit}
+.project-page #agenda .next-date {color:inherit;margin:1rem 0}
+.project-page #agenda .music-button {margin-top:.8rem}
+.project-page--joy #agenda .music-button {background:#76203e;color:#fff}
+.triptych {display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+.triptych img {width:100%;height:auto;border-radius:.5rem}
+.triptych strong {grid-column:1/-1}
+.story>img {aspect-ratio:16/9;object-fit:cover}
+.story-links h2 {width:100%;font-size:1.65rem}
+.story #fotos {font-size:1.7rem;margin:1.8rem auto 0;max-width:42rem}
+.radio button:focus-visible {outline-offset:2px}
+/* Agenda */
+.calendar-page .month-heading {padding:0}
+.month-heading button,.save-date {background:none;font:inherit;cursor:pointer;min-height:44px;color:var(--wine);border:0;font-weight:650}
+.month-heading button {padding:.6rem .9rem;width:100%;display:flex;align-items:center;justify-content:space-between;text-transform:capitalize;font-size:.95rem}
+.month-heading button::after {content:'−';font-size:1.3rem}
+.month-heading button[aria-expanded=false]::after {content:'+'}
+.calendar-page .concert[hidden],.calendar-filter-status [hidden] {display:none}
+.calendar-page .concert.nearest {background:linear-gradient(90deg,transparent,#f7e9e3,transparent)}
+.concert.spain {box-shadow:inset 4px 0 var(--wine)}
+.save-date {display:block;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
+.calendar-page .concert a[data-status=anuncio],.calendar-page .concert a[data-status=pendiente] {background:transparent;color:var(--wine);border:1px solid currentColor}
+.calendar-page .concert a[data-status=agotado] {background:#504448}
+.calendar-page .concert a[data-status=preventa] {background:#21543c}
+.coming {font-weight:700;color:var(--wine)}
+.calendar-filter-status {flex-wrap:wrap;gap:.75rem;grid-column:1/-1}
+@media(min-width:60rem){.calendar-filters:has([name=temporada]) {grid-template-columns:1.4fr 1fr 1fr .75fr 1fr}}
+@media(max-width:45rem){
+    .calendar-filters label:has([name=mes]) {grid-column:1/-1}
+    .calendar-page .concert {padding:.75rem 0}
+    .calendar-page .concert .save-date {margin-bottom:-.4rem}
+    .music-nav a {font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+.inside-more {margin-top:1.75rem;border-top:1px solid var(--project-line);padding-top:1.25rem}
+.inside-more p {margin:.65rem 0}
+.inside-more a {color:var(--project-accent)}
+.play-film:hover span {color:var(--project-bg)}
+.project-page--joy .play-film:hover span {color:white}
+.navigation details[open] summary:focus-visible {outline-offset:1px}
+.calendar-page .concert a[data-status=anuncio]:hover {background:#f8e4de}
+.calendar-page .concert.spain time {padding-left:.5rem}
+.story .radio-track:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+#unete label {line-height:1.4}
+#unete summary {cursor:pointer;min-height:44px;padding-block:.65rem}
+#unete input {width:100%;font-size:1rem}
