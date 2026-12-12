@@ -133,3 +133,17 @@
         mask-image: linear-gradient(to bottom, #000 64%, transparent 100%);
     }
 }
+
+.project-page .artist-hero.artist-hero--joy img {
+    width: 49%;
+    object-fit: contain;
+    object-position: center;
+    mask-image: none;
+}
+@media (max-width: 48rem) {
+    .project-page .artist-hero.artist-hero--joy img {
+        width: 100%;
+        height: min(100vw, 25rem);
+    }
+}
+@media (min-width: 48.01rem) { .project-page .artist-hero--joy > div { max-width: 48%; } }
