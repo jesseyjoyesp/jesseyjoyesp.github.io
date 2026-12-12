@@ -13,3 +13,7 @@
 .todas {display:none}
 .cronicas:has(.recap:target) .recap:not(:target){display:none}
 .recap:target .todas {display:inline-block;margin-top:1rem}
+.reportaje {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.35rem 1rem;margin:1.6rem 0}
+.reportaje figure {flex:1 1 19rem;max-width:100%;min-width:0;margin:0;text-align:center}
+.reportaje figcaption {margin-top:.45rem;color:#634352;font:400 .86rem/1.5 system-ui}
+.reportaje .getty a {color:#644050!important}
