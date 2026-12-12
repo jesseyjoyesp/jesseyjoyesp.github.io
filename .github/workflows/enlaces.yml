@@ -1,0 +1,16 @@
+name: Comprobar enlaces del club
+on:
+  schedule:
+    - cron: '27 8 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/comprobar.py --externos
