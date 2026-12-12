@@ -293,6 +293,22 @@
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
     <link rel="stylesheet" href="css/club.css?v=5">
     <script defer src="js/club.js?v=3"></script>
+    <style>
+        #novedades { padding-bottom:1.25rem }
+        .news-briefs { list-style:none; padding:0; margin:1rem 0 0; text-align:left }
+        .news-briefs li { margin:0; padding:0; border-top:1px solid #ffd5ad40 }
+        .news-briefs li:last-child { border-bottom:1px solid #ffd5ad40 }
+        .news-briefs a { display:grid; grid-template-columns:14rem 1fr auto; align-items:center; gap:1rem; padding:.9rem 0; color:var(--paper); text-decoration:none }
+        .news-briefs small { font-size:.82rem; color:#f1d7de }
+        .news-briefs b { color:var(--gold); text-transform:uppercase; font-size:.75rem; letter-spacing:.08em }
+        .news-briefs span { font:clamp(1.2rem,2vw,1.55rem)/1.2 var(--display) }
+        .news-briefs i { color:var(--gold); font:1.3rem system-ui }
+        .news-briefs a:is(:hover,:focus-visible) span { color:var(--gold); text-decoration:underline; text-underline-offset:.2em }
+        @media(max-width:50rem){
+            .news-briefs a { grid-template-columns:1fr auto; gap:.3rem .8rem }
+            .news-briefs i { grid-column:2; grid-row:1/3 }
+        }
+    </style>
 </head>
 
 <body id="arriba">
@@ -352,12 +368,20 @@
 
         <section id="novedades" class="section updates" aria-labelledby="latest-title">
             <h2 id="latest-title">Últimas novedades</h2>
-            <p class="news-date">Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
-            <div class="updates-list">
-                <a href="gira-el-amor-de-mexico.html"><img src="images/joy-ticketmaster.jpg" width="480" height="270" alt=""><small>Gira 2027 · &amp;Joy · <time datetime="2026-12-12">12 dic 2026</time></small><span>&amp;Joy presenta «El amor de México»</span></a>
-                <a href="spiritus-videoclip.html"><img src="images/jesse%20and%20the%20supernovas.webp" data-thumbnail="JYuR_rUD21g" width="480" height="270" alt=""><small>Videoclip · Jesse and the Supernovas · <time datetime="2026-12-12">12 dic 2026</time></small><span>SPÍRITUS</span></a>
-                <a href="supernovas-en-directo.html"><img src="https://i.ytimg.com/vi/qks43VFuzvA/hqdefault.jpg" width="480" height="270" alt=""><small>En directo · <time datetime="2026-12-12">12 dic 2026</time></small><span>Jesse and the Supernovas en «Titanes de la Radio»</span></a>
-            </div>
+            <ul class="news-briefs">
+                <li><a href="gira-el-amor-de-mexico.html">
+                    <small><b>Gira</b> · <time datetime="2026-12-12">12 dic 2026</time></small>
+                    <span>&amp;Joy presenta «El amor de México»</span><i aria-hidden="true">↗</i>
+                </a></li>
+                <li><a href="supernovas-en-directo.html">
+                    <small><b>En directo</b> · <time datetime="2026-12-12">12 dic 2026</time></small>
+                    <span>Jesse and the Supernovas en «Titanes de la Radio»</span><i aria-hidden="true">↗</i>
+                </a></li>
+                <li><a href="spiritus-videoclip.html">
+                    <small><b>Videoclip</b> · <time datetime="2026-12-12">12 dic 2026</time></small>
+                    <span>Estreno del videoclip de «SPÍRITUS»</span><i aria-hidden="true">↗</i>
+                </a></li>
+            </ul>
             <a href="novedades.html" style="display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;color:var(--gold);font-weight:650">Ver todas las novedades →</a>
         </section>
 
