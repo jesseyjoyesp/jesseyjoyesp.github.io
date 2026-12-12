@@ -104,12 +104,30 @@ header=re.search('<header class="header">.*?</header>',pages['index'],re.S)[0]
 footer=re.search('<footer class="footer">.*?</footer>',pages['joy'],re.S)[0]
 if 'href="novedades.html"' not in footer:
     footer=footer.replace('aria-label="Enlaces del club">','aria-label="Enlaces del club">\n            <a href="novedades.html">Novedades</a>')
+share_icons=dict(re.findall(r'aria-label="([^"]+)">(<svg.*?</svg>)',footer))
+share_icons['X']=share_icons['X (Twitter)']
+share_icons['WhatsApp']="""<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd" d="M12 1a11 11 0 0 0-9.57 16.42L1 23.2l5.94-1.54A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.77 16.63l-3.45.9.9-3.36A9 9 0 0 1 12 3Z"/>
+    <path d="M8.2 6.7h.72c.27 0 .45.12.58.44l1.02 2.45c.09.25.05.47-.1.68l-.86 1.05c-.14.15-.16.31-.04.52a8.37 8.37 0 0 0 3.86 3.36c.27.11.43.08.59-.12l1.17-1.43c.15-.19.36-.23.61-.12l2.4 1.15c.23.12.32.24.29.55-.13 1.72-1.43 2.7-3.09 2.7-2.85 0-6.12-2.54-7.9-5.06-1.39-1.96-1.94-4.09-.24-5.8.28-.28.6-.37.99-.37Z"/>
+</svg>"""
+def share_buttons(url):
+    services=[('WhatsApp','https://wa.me/?text='),('Facebook','https://www.facebook.com/sharer/sharer.php?u='),('X','https://twitter.com/intent/tweet?url=')]
+    return '\n'.join(f'<a href="{endpoint}{url}" target="_blank" rel="noopener noreferrer" aria-label="Compartir en {brand}" title="Compartir en {brand}">{share_icons[brand]}</a>' for brand,endpoint in services)
+
+def suggestion(item):
+    return f"""<a class="report" href="{link(item)}">
+        {pic(item)}
+        <div><small>{e(item['categoria'])} · {stamp(item['fecha'])}</small>
+        <strong>{e(item.get('corto',item['titulo']))}</strong></div>
+    </a>"""
+
 for n in news:
     url=root+link(n)
     title=e(n['titulo'])
     shared=quote(url,safe='')
     more=sorted([x for x in news if x!=n],key=lambda x:x['artista']!=n['artista'])[:2]
-    related='\n'.join(f'<a href="{link(x)}">{e(x["titulo"])} →</a>' for x in more)
+    related='\n'.join(map(suggestion,more))
+
     pages[n['slug']]=f"""<!doctype html>
 <html lang="es"><head>
     <meta charset="utf-8">
@@ -140,16 +158,14 @@ for n in news:
             </header>
             {pic(n,True)}
             {n['contenido']}
-            <div class="story-links" role="group" aria-label="Compartir artículo">
+            <div class="story-share" role="group" aria-label="Compartir artículo">
                 <strong>Compartir</strong>
-                <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={shared}">WhatsApp</a>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u={shared}">Facebook</a>
-                <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url={shared}">X</a>
+                {share_buttons(shared)}
             </div>
-            <nav class="story-links" aria-label="Artículos relacionados">
-                <h2>También te puede interesar</h2>
-                {related}
-                <a href="novedades.html">Ver todas las novedades</a>
+            <nav class="related" aria-labelledby="related-title">
+                <h2 id="related-title">También te puede interesar</h2>
+                <div class="related-grid">{related}</div>
+                <a class="all-news" href="novedades.html">Ver todas las novedades <span aria-hidden="true">→</span></a>
             </nav>
         </article>
     </main>
