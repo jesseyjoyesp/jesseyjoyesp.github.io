@@ -262,11 +262,6 @@
             .news-briefs a { grid-template-columns:1fr auto; gap:.3rem .8rem }
             .news-briefs svg { grid-column:2; grid-row:1/3 }
         }
-.duo-feature {display:grid;align-items:center;gap:clamp(1.5rem,5vw,5rem)}
-.duo-feature img {width:100%;border-radius:1rem}
-.duo-feature h2 {margin:.4rem 0 1rem}
-.duo-feature a {display:inline-block;margin-top:1rem;font-weight:700}
-@media(min-width:740px){.duo-feature {grid-template-columns:1.2fr 1fr}}
 .music-choice:not([hidden]) {display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem 0}
 .music-choice a {border-radius:1.75rem;text-decoration:none;padding:.75rem 1rem;font-weight:650}
 .music-choice [aria-current] {background:var(--accent);color:white}
@@ -274,45 +269,21 @@
 #proyectos .artist-card {box-shadow:0 .6rem 1.65rem #52182912}
 #proyectos .artist-card .photo {border-bottom:0}
 
-/* Destellos entre capítulos del inicio. */
+/* Transición entre la música y el club */
 .club-home .glint {
-    display:flex;align-items:center;justify-content:center;gap:.65rem;
-    color:#ab785f;height:1rem;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;gap:.8rem;
+    color:#995935;background:#fae3e3;height:1rem;pointer-events:none;
 }
 .glint::before,.glint::after {
-    content:"";width:clamp(3rem,12vw,7.5rem);height:1px;
-    background:linear-gradient(90deg,transparent,currentColor);opacity:.36;
+    content:"";width:clamp(3rem,15vw,8rem);height:1px;
+    background:linear-gradient(90deg,transparent,currentColor);opacity:.42;
 }
 .glint::after {transform:scaleX(-1)}
-.glint svg {width:10px;height:12px}
-.club-home .glint-night {color:#dcba90;background:var(--deep)}
+.glint svg {width:9px;height:11px}
 .club-home #novedades {padding-block:clamp(1.45rem,3vw,2.6rem) clamp(2rem,4vw,3.4rem)}
 .club-home #proyectos>p {max-width:54ch;text-wrap:pretty}
-.club-home #discografia {display:block;background:transparent;padding-block:clamp(2rem,5vw,4rem)}
-.club-home .duo-feature .duo-story {
-    display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem);
-    color:inherit;text-decoration:none;font-weight:400;margin:0;
-}
-.duo-story .story-photo {display:block;position:relative;overflow:hidden;border-radius:1rem;background:#311323}
-.duo-story img {display:block;aspect-ratio:16/9;object-fit:cover;transition:transform .45s ease}
-.duo-story .story-photo svg {
-    padding:.73rem;position:absolute;bottom:1rem;right:1rem;display:grid;place-items:center;
-    width:2.6rem;height:2.6rem;background:#fff8ee;color:#591831;border-radius:50%;
-}
-.duo-story .story-action {display:inline-flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:.8rem 1.3rem;background:#591831;color:#fffaf4;font-weight:650;border-radius:3rem}
-.duo-story:is(:hover,:focus-visible) .story-action {background:#321229}
-.duo-story p {max-width:44ch;text-wrap:pretty}
 .club-home .participa :is(#tu-cancion,#cancion-semanal)::before,
 .club-home .participa :is(#tu-cancion,#cancion-semanal)::after {content:none}
-.club-home .glint-game {margin-block:.5rem 1.4rem}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .duo-story:hover img {transform:scale(1.035)}
-}
-@media(max-width:739px){
- .club-home .duo-feature .duo-story {grid-template-columns:1fr;gap:1.15rem}
- .club-home .duo-story h2 {margin:.3rem 0 .6rem}
-}
-
 /* El contenedor de la foto ocupa todo el ancho, sin márgenes negativos. */
 @media(max-width:56rem){
     .club-home #conciertos {padding:0 0 1.6rem}
@@ -356,25 +327,38 @@
 #proyectos .artist-card {box-shadow:0 15px 28px -17px #35142475}
 
 /* Historia del dúo */
-.club-home #discografia {
-    margin-top:clamp(2rem,4vw,4rem);padding:0;
-    background:#23152c;color:#fff8ee;
+.club-home #discografia.section {
+    background:linear-gradient(#fffaf4 20%,#fae3e3);
+    color:#361727;padding-block:clamp(2.8rem,6vw,5.5rem) clamp(2.2rem,4vw,4rem);
 }
-.club-home #discografia .duo-story {margin:0;padding:0;grid-template-columns:55% 45%;gap:0}
-#discografia .duo-story .story-photo {border-radius:0;height:100%;mask-image:linear-gradient(90deg,black 58%,transparent)}
-#discografia .story-photo img {border-radius:0;display:block;width:100%;height:100%;object-fit:cover}
-#discografia .duo-story>div {padding:3rem var(--gutter) 3rem 0}
-#discografia .duo-story h2 {color:inherit;margin:.5rem 0 1rem;font:clamp(2.6rem,5vw,5rem)/1 var(--display)}
-#discografia .duo-story p {color:#efe4eb;max-width:33ch}
-#discografia .duo-story .eyebrow,#discografia .duo-story .story-action {color:#ffdcaf}
-#discografia .duo-story .story-action {background:none;padding:.55rem 0;border-radius:0;border-bottom:1px solid #ffdcaf80}
-#discografia .duo-story:hover .story-action {border-color:currentColor}
+.duo-story {
+    display:grid;grid-template-columns:1fr 1.28fr;align-items:center;gap:6%;
+    color:inherit;text-decoration:none;font-weight:400;
+}
+.duo-story .story-photo {
+    grid-area:1/2;overflow:hidden;border-radius:clamp(.85rem,2vw,1.5rem);
+    box-shadow:0 15px 32px -18px #3b142c77;
+}
+.duo-story img {width:100%;height:auto;display:block;transition:transform .4s ease}
+.duo-story h2 {color:#691e3b;margin:.55rem 0 1rem;font:clamp(2.45rem,5vw,4.8rem)/1 var(--display)}
+.duo-story p {max-width:34ch;line-height:1.55;text-wrap:pretty}
+.duo-story .eyebrow {color:#822f45}
+.duo-story .story-action {
+    display:inline-flex;align-items:center;gap:.9rem;margin-top:1.3rem;
+    min-height:44px;padding:.7rem 1.35rem;border-radius:2rem;
+    background:#75203f;color:#fffaf4;font-weight:650;
+}
+.duo-story:is(:hover,:focus-visible) .story-action {background:#4b132a}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .duo-story:hover img {transform:scale(1.03)}
+}
 @media(max-width:760px){
-    .club-home #discografia .duo-story {grid-template-columns:1fr}
-    #discografia .duo-story .story-photo {mask-image:linear-gradient(black 58%,transparent)}
-    #discografia .duo-story>div {padding:0 var(--gutter) 2.5rem;position:relative;margin-top:-1.1rem}
+    .club-home #discografia .duo-story {grid-template-columns:1fr;gap:0;justify-items:center;text-align:center}
+    .duo-story>div {display:contents}
+    .duo-story .story-photo {grid-area:3/1;margin:.35rem 0 1.35rem}
+    .duo-story h2 {margin-top:.35rem}
+    .duo-story .story-action {margin-top:1rem}
 }
-.club-home #discografia+.glint {background:linear-gradient(#23152c 50%,#fae3e3 50%);color:#ab634e}
 .club-home #nosotros.section {
     background:linear-gradient(#fae3e3,#fff9f0 85%);
     padding-block:clamp(2.8rem,5vw,5rem);
