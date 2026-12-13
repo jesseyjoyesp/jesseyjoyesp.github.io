@@ -294,20 +294,20 @@
                 </div>
                 <div class="join-contact">
                     <h3 id="solicitud">Tu solicitud</h3>
-                    <p class="join-next">Te contactaremos por correo para continuar con el alta.</p>
+                    <p class="join-next">Todos los campos son obligatorios. Te contactaremos por correo para continuar con el alta.</p>
                     <form id="join-form" method="post" data-formspree="https://formspree.io/f/xwlojqjw">
                         <fieldset disabled>
                             <div class="join-name">
-                                <div><label for="fan-name">Nombre</label><input id="fan-name" name="Nombre" autocomplete="given-name" maxlength="60" required></div>
-                                <div><label for="fan-last-name">Apellidos (opcional)</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90"></div>
+                                <div><label for="fan-name">Nombre</label><input id="fan-name" name="Nombre" autocomplete="given-name" maxlength="60" required pattern=".*\S.*"></div>
+                                <div><label for="fan-last-name">Apellidos</label><input id="fan-last-name" name="Apellidos" autocomplete="family-name" maxlength="90" required pattern=".*\S.*"></div>
                             </div>
                             <label for="fan-email">Correo electrónico</label>
                             <input id="fan-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-                            <label for="fan-country">País (opcional)</label>
-                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60">
+                            <label for="fan-country">País</label>
+                            <input id="fan-country" name="País" autocomplete="country-name" maxlength="60" required pattern=".*\S.*">
                             <details id="privacidad">
                                 <summary>Cómo se usan tus datos</summary>
-                                <p>Un Besito Más España recibe tu nombre y correo, además de los datos opcionales que indiques a través de <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> para gestionar tu solicitud y contactar contigo. No compartas información sensible en este formulario. Para consultar, corregir o pedir que se eliminen tus datos, escribe al <a href="https://www.instagram.com/jesseyjoyesp/">club en Instagram</a>.</p>
+                                <p>Un Besito Más España recibe tu nombre, apellidos, correo electrónico y país a través de <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> para gestionar tu solicitud y contactar contigo. No compartas información sensible en este formulario. Para consultar, corregir o pedir que se eliminen tus datos, escribe al <a href="https://www.instagram.com/jesseyjoyesp/">club en Instagram</a>.</p>
                             </details>
                             <button class="primary-button" type="submit">Enviar solicitud</button>
                         </fieldset>
