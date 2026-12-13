@@ -273,3 +273,49 @@
 .participa .section[hidden] {display:none}
 #proyectos .artist-card {box-shadow:0 .6rem 1.65rem #52182912}
 #proyectos .artist-card .photo {border-bottom:0}
+
+/* Destellos entre capítulos del inicio. */
+.club-home .glint {
+    --shine:#a35943;
+    display:flex;align-items:center;justify-content:center;gap:.9rem;
+    color:var(--shine);width:min(78%,46rem);height:1.75rem;
+    margin-inline:auto;pointer-events:none;
+}
+.glint::before,.glint::after {
+    content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor);
+    opacity:.62;
+}
+.glint::after {transform:scaleX(-1)}
+.glint svg {flex:none;width:3.75rem;height:1.75rem;filter:drop-shadow(0 0 5px #f1ac6466)}
+.club-home .glint-night {
+    --shine:#ffd7a3;width:100%;padding-inline:max(11%,calc((100% - 46rem)/2));
+    background:radial-gradient(ellipse 7rem 100% at center,#a74c412e,transparent),var(--deep);
+}
+.club-home #novedades {padding-block:clamp(1.45rem,3vw,2.6rem) clamp(2rem,4vw,3.4rem)}
+.club-home #proyectos>p {max-width:54ch;text-wrap:pretty}
+.club-home #discografia {display:block;background:transparent;padding-block:clamp(2rem,5vw,4rem)}
+.club-home .duo-feature .duo-story {
+    display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem);
+    color:inherit;text-decoration:none;font-weight:400;margin:0;
+}
+.duo-story .story-photo {display:block;position:relative;overflow:hidden;border-radius:1rem;background:#311323}
+.duo-story img {display:block;aspect-ratio:16/9;object-fit:cover;transition:transform .45s ease}
+.duo-story .story-photo svg {
+    padding:.73rem;position:absolute;bottom:1rem;right:1rem;display:grid;place-items:center;
+    width:2.6rem;height:2.6rem;background:#fff8ee;color:#591831;border-radius:50%;
+}
+.duo-story .story-action {display:inline-flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:.8rem 1.3rem;background:#591831;color:#fffaf4;font-weight:650;border-radius:3rem}
+.duo-story:is(:hover,:focus-visible) .story-action {background:#321229}
+.duo-story p {max-width:44ch;text-wrap:pretty}
+.club-home #inicio .photo--duo:focus-visible {outline:3px solid #ffd7a3;outline-offset:-5px}
+.club-home .participa :is(#tu-cancion,#cancion-semanal)::before,
+.club-home .participa :is(#tu-cancion,#cancion-semanal)::after {content:none}
+.club-home .glint-game {margin-block:.5rem 1.4rem}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .duo-story:hover img {transform:scale(1.035)}
+}
+@media(max-width:739px){
+ .club-home .duo-feature .duo-story {grid-template-columns:1fr;gap:1.15rem}
+ .club-home .duo-story h2 {margin:.3rem 0 .6rem}
+ .club-home .glint {gap:.6rem}
+}
