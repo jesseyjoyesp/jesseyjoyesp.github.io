@@ -297,7 +297,7 @@
     #conciertos .concert-list {margin-top:1rem}
 }
 .club-home #nosotros .participa,.club-home #nosotros .participa .section {background:transparent}
-.club-home #nosotros .participa .weekly-inner {border:0;padding-top:0}
+.club-home #nosotros .participa .weekly-inner {border:0;padding:clamp(1.25rem,4vw,2.4rem);gap:1.35rem}
 
 /* Actualidad */
 .club-home #novedades {
@@ -434,4 +434,20 @@
  .club-home #unete .faq h3 {margin-bottom:.55rem}
  .club-home #novedades>a {margin-top:.4rem!important}
  .club-home .footer {padding-block:1.6rem 2.7rem}
+}
+@media(max-width:37rem){
+    #nosotros #cancion-semanal .weekly-inner {text-align:center;padding-top:1.6rem}
+    #nosotros #cancion-semanal .weekly-inner img {
+        justify-self:center;width:clamp(7rem,32vw,9rem);
+        box-shadow:0 .6rem 1.1rem -.4rem #47182d40;
+    }
+    #cancion-semanal .weekly-inner :is(h2,h3,p) {text-wrap:balance}
+    #cancion-semanal .weekly-actions {
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+        gap:.3rem .6rem;margin-top:1.15rem
+    }
+    #cancion-semanal .weekly-actions :is(a,button) {
+        display:flex;align-items:center;justify-content:center;text-align:center;
+        font-size:.91rem;line-height:1.25;min-height:44px;padding:.4rem .1rem;
+    }
 }
