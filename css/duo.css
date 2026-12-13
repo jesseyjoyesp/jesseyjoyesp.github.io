@@ -198,3 +198,34 @@
 .duo .reel .play-film[data-caption] span {font-family:Arial,sans-serif}
 .duo .reel .play-film[data-caption] {grid-template-rows:1fr 1fr}
 .duo-nav a:focus-visible,.eras button:focus-visible {outline:2px solid #54162d;outline-offset:-3px}
+
+/* Lectura y navegación del dúo */
+.duo .duo-cover {background:#23152c}
+.duo .duo-cover p {margin:1rem 0 1.5rem;max-width:34ch;line-height:1.55;color:#f6e8df}
+.duo .duo-nav {gap:clamp(.65rem,3vw,2.5rem);justify-content:center}
+.duo .duo-nav a {font-size:clamp(.73rem,3.3vw,.98rem)}
+.duo .section {padding-block:clamp(2.6rem,5vw,5rem)}
+.duo #historia .stepper {justify-content:start;margin:1.3rem 0;font:600 .9rem system-ui;color:#762340}
+.duo .stepper button {padding:0;width:44px}
+.duo .stepper span {text-align:center;min-width:9rem}
+.duo .more-story {grid-column:1/-1;max-width:66ch;margin-top:1rem}
+.more-story a,.return-duo {display:inline-block;padding:.65rem 0;font-weight:600;text-underline-offset:.3rem}
+#premios .more-story p {color:#fff7ec;line-height:1.65}
+#giras .more-story {margin:0}
+.duo .era p+p {margin-top:.7rem}
+.duo #espana .archive-button {margin-top:.7rem}
+.memoir {width:min(90%,46rem);margin:auto;padding:3rem 0 5rem;color:#361429;overflow-wrap:anywhere}
+.memoir h1 {margin:1.5rem 0;font:clamp(2.4rem,6vw,4.4rem)/1.06 Georgia}
+.memoir nav {display:flex;flex-wrap:wrap;gap:1rem}
+.memoir section {scroll-margin-top:6rem;margin-top:2rem;padding-top:2rem;border-top:1px solid #d5b9b2}
+.memoir h2 {font:2.1rem Georgia}
+.memoir h3 {margin-top:1.6rem;font:1.4rem Georgia}
+.memoir p,.memoir li {line-height:1.7;margin:.9rem 0}
+.memoir ol,.memoir ul {padding-left:1.3rem}
+.memoir a {color:#762340;text-underline-offset:.22rem}
+.memoir .tracks {display:grid;gap:.3rem}
+@media(max-width:760px){
+    .duo .duo-cover p {margin:.8rem auto 1.1rem}
+    .duo .duo-nav {justify-content:space-evenly;gap:0}
+    .duo .duo-cover>div {padding-bottom:2rem}
+}

@@ -71,37 +71,21 @@ controls.firstElementChild.onclick=()=>chooseRecord(activeRecord-1);
 controls.lastElementChild.onclick=()=>chooseRecord(activeRecord+1);
 const recordParam=new URL(location.href).searchParams.get('disco');
 chooseRecord(Math.max(0,records.findIndex(r=>r.dataset.albumYear===recordParam)),false);
-const dayInSpain=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()).slice(5);
-const milestones=[...document.querySelectorAll('[data-anniversary]')];
-const next=milestones.find(m=>m.dataset.anniversary>=dayInSpain)||milestones[0];
-document.querySelector('#milestone').textContent=(next.dataset.anniversary===dayInSpain?'Hoy recordamos el ':'Próximo aniversario del ')+next.textContent;
-
 const eras = [...document.querySelectorAll('.era')];
-const strip = document.querySelector('.eras');
-const steps=document.createElement('div');
+const steps=document.querySelector('.eras');
 steps.className='stepper';
 steps.innerHTML='<button aria-label="Etapa anterior">←</button><span aria-live="polite"></span><button aria-label="Etapa siguiente">→</button>';
-strip.after(steps);
-eras.forEach((era,i) => {
-    const button = document.createElement('button');
-    button.textContent = era.dataset.era;
-    button.onclick = () => {
-        eras.forEach((panel,j) => {
-            panel.hidden = i !== j;
-            strip.children[j].setAttribute('aria-pressed',String(i===j));
-        });
-        const art=era.querySelector("img");
-        art.src=art.src.replace("-mini.webp",".webp");
-        steps.children[1].textContent=(i+1)+' de '+eras.length;
-        steps.firstChild.disabled=i===0;
-        steps.lastChild.disabled=i===eras.length-1;
-        steps.firstChild.onclick=()=>strip.children[i-1].click();
-        steps.lastChild.onclick=()=>strip.children[i+1].click();
-        strip.scrollLeft = button.offsetLeft - (strip.clientWidth-button.offsetWidth)/2;
-    };
-    strip.append(button);
-});
-strip.firstChild.click();
+function showEra(i){
+    eras.forEach((panel,j)=>panel.hidden=i!==j);
+    const art=eras[i].querySelector('img');
+    art.src=art.src.replace('-mini.webp','.webp');
+    steps.children[1].textContent=eras[i].dataset.era+' · '+(i+1)+' de '+eras.length;
+    steps.firstChild.disabled=i===0;
+    steps.lastChild.disabled=i===eras.length-1;
+    steps.firstChild.onclick=()=>showEra(i-1);
+    steps.lastChild.onclick=()=>showEra(i+1);
+}
+showEra(0);
 const nav = document.querySelector('.duo-nav');
 const links = [...nav.children];
 function updateNav(){
@@ -135,19 +119,3 @@ for(const picture of document.querySelectorAll('.tourcards img')){
     picture.addEventListener('error',unavailable);
     if(picture.complete && !picture.naturalWidth)unavailable();
 }
-const filmToggle = document.createElement('button');
-filmToggle.type='button';
-filmToggle.className='films-toggle';
-const updateToggle=()=>{
-    filmToggle.textContent=period.value==='all'?'Ver solo la última etapa':'Ver los 30 videoclips';
-};
-filmToggle.onclick=()=>{
-    period.selectedIndex=period.value==='all'?0:period.options.length-1;
-    showPeriod();
-    updateToggle();
-    period.scrollIntoView({block:'center'});
-};
-period.addEventListener('change',updateToggle);
-document.querySelectorAll('.watch').forEach(button=>button.addEventListener('click',updateToggle));
-updateToggle();
-document.querySelector('#videos .source').before(filmToggle);

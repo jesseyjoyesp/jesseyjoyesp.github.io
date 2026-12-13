@@ -13,7 +13,7 @@ club='Un Besito Más España'
 news=sorted(json.loads(Path('tools/noticias.json').read_text()),key=lambda n:n['fecha'],reverse=True)
 shows=sorted(json.loads(Path('tools/agenda.json').read_text()),key=lambda n:n['fecha'])
 months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
-pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades','jesse-y-joy','directos-espana']}
+pages={name:Path(name+'.html').read_text() for name in ['index','conciertos','joy','jesse','novedades','jesse-y-joy','directos-espana','memorias']}
 assert len({n['slug'] for n in news})==len(news) and not set(pages).intersection(n['slug'] for n in news)
 
 def stamp(iso,long=False):
@@ -250,7 +250,7 @@ def version(path):
     return path+'?v='+sha256(Path(path).read_bytes()).hexdigest()[:9]
 
 def render(name,s):
-    head=replace(header,'<nav .*?</nav>',nav('directos-espana' if name.startswith('directo-') else name))
+    head=replace(header,'<nav .*?</nav>',nav('directos-espana' if name.startswith('directo-') or name=='memorias' else name))
     if name!='index': head=head.replace('href="#inicio"','href="index.html#inicio"')
     s=replace(s,'<header class="header">.*?</header>',head)
     foot=footer.replace('class="footer"','class="footer supernovas-footer"') if name=='jesse' else footer
@@ -259,14 +259,14 @@ def render(name,s):
     s=re.sub(r' *<link rel="stylesheet"[^>]+>\n?', '',s)
     s=re.sub(r'src="(js/[\w-]+.js)(?:\?[^"]*)?"',lambda m:'src="'+version(m[1])+'"',s)
     if name=='index': extra=['css/inicio.css']
-    elif name=='jesse-y-joy': extra=[]
+    elif name in ('jesse-y-joy','memorias'): extra=[]
     elif name=='directos-espana' or name.startswith('directo-'): extra=['css/directos.css']
     elif name=='conciertos': extra=['css/agenda.css']
     elif name in ['jesse','joy']: extra=['artistas.css','css/musica.css']
     elif name=='novedades': extra=['css/archivo.css']
     else: extra=['css/noticias.css']
     styles=['css/base.css',*extra,'css/club.css','css/interfaz.css']
-    if name=='jesse-y-joy': styles.append('css/duo.css')
+    if name in ('jesse-y-joy','memorias'): styles.append('css/duo.css')
     if name in ('joy','jesse'): styles.append('css/perfiles.css')
     if name=='joy': styles.append('css/joy-escena.css')
     styles.append('css/comun.css')
