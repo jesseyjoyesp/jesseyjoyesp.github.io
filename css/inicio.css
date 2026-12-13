@@ -328,3 +328,63 @@
 }
 .club-home #nosotros .participa,.club-home #nosotros .participa .section {background:transparent}
 .club-home #nosotros .participa .weekly-inner {border:0;padding-top:0}
+
+/* Actualidad */
+.club-home #novedades {
+    --gold:#79213f;
+    background:linear-gradient(115deg,#f9dfcc,#fff2e4 66%,#f9e3db);
+    color:#3e1828;
+    padding-block:clamp(2rem,4vw,4rem);
+}
+#novedades .news-briefs li {border-color:#76213f38}
+#novedades .news-briefs a {color:inherit}
+#novedades .news-briefs small {color:#64414a}
+#novedades .news-briefs li[data-act=jesse] b {color:#215849}
+#novedades .news-briefs svg {box-sizing:content-box;padding:.38rem;background:#fff9f2;border-radius:50%;justify-self:end}
+#novedades .news-briefs a:is(:hover,:focus-visible) svg {color:white;background:#79213f}
+@media(min-width:64rem){
+    .club-home #novedades {display:grid;grid-template-columns:26% 1fr;gap:0 6%;align-items:center}
+    #novedades h2 {align-self:end;font-size:clamp(2.6rem,4vw,4.4rem);line-height:1.04}
+    #novedades .news-briefs {grid-area:1/2/3/3;margin:0}
+    #novedades .news-briefs a {grid-template-columns:1fr auto;gap:.3rem 1rem}
+    #novedades .news-briefs svg {grid-column:2;grid-row:1/3}
+    #novedades>a {align-self:start;justify-self:start}
+}
+.club-home #proyectos {background:#fffaf4;padding-block:clamp(2.6rem,5vw,5rem)}
+.club-home #proyectos>h2,.club-home #proyectos>p {text-align:center;margin-inline:auto}
+.club-home #proyectos>h2 {color:#631c37}
+#proyectos .artist-card {box-shadow:0 15px 28px -17px #35142475}
+
+/* Archivo musical */
+.club-home #discografia {
+    margin-top:clamp(2.5rem,5vw,5rem);
+    background:radial-gradient(ellipse at 16% 40%,#543e69,transparent 58%),#25182f;
+    color:#fff8ee;padding-block:clamp(3rem,6vw,6rem);
+}
+#discografia .duo-story .story-photo {
+    overflow:visible;isolation:isolate;width:84%;box-shadow:0 1.6rem 3rem -1.2rem #10091b;
+}
+#discografia .story-photo::before {
+    content:"";position:absolute;z-index:-1;
+    height:96%;aspect-ratio:1;right:-18%;top:2%;border-radius:50%;
+    background:conic-gradient(from 25deg,#16121b,#625568 12%,#15131a 24% 54%,#594e62 65%,#131219 79%),repeating-radial-gradient(circle,#fff6 0 1px,#111 1px 3px);
+    background-blend-mode:overlay;box-shadow:0 5px 16px #10091b99;
+}
+#discografia .story-photo img {width:100%;height:auto;border-radius:inherit}
+#discografia .story-photo svg {box-sizing:border-box}
+#discografia .duo-story h2 {color:#fff7eb;margin-block:.6rem 1rem}
+#discografia .duo-story p {color:#ede1eb}
+#discografia .duo-story .eyebrow {color:#f8cc9f}
+#discografia .duo-story .story-action {background:#ffdbb2;color:#341627}
+#discografia .duo-story:is(:hover,:focus-visible) .story-action {background:#fff6e8}
+.club-home #discografia+.glint {background:linear-gradient(#25182f 50%,#fae3e3 50%);color:#ab634e}
+.club-home #nosotros.section {
+    background:linear-gradient(#fae3e3,#fff9f0 85%);
+    padding-block:clamp(2.8rem,5vw,5rem);
+}
+#nosotros .community-intro {padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid #79213f33}
+#nosotros .music-choice:not([hidden]) {width:fit-content;margin:auto;padding:.3rem;background:#fffaf4;border:1px solid #8e354725;border-radius:2rem;gap:0}
+#nosotros .music-choice a {padding:.72rem clamp(.68rem,3vw,1.3rem)}
+.club-home #unete .faq {border-top:0;background:#fff5e9;color:#39182b;border-radius:1.3rem;padding:clamp(1.25rem,3vw,3rem)}
+#unete .faq details {border-color:#64203b40}
+#unete .faq a {color:#79213f}
