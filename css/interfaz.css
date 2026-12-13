@@ -9,7 +9,8 @@ summary::-webkit-details-marker {display:none}
 .navigation details div a {display:flex;line-height:1.35}
 :where(button,summary,a,select,input):focus-visible {outline:3px solid currentColor;outline-offset:3px}
 @media(max-width:68rem){
-    .header .menu-toggle[aria-expanded=true]+.navigation {display:flex;flex-direction:column;align-items:stretch;gap:0;max-height:72dvh;overflow:auto;padding:.45rem}
+    .header .menu-toggle[aria-expanded=true]+.navigation {display:flex;flex-flow:column nowrap;align-items:stretch;gap:0;max-height:72dvh;overflow-y:auto;overflow-x:hidden;padding:.45rem}
+    .header .menu-toggle[aria-expanded=true]+.navigation > * {flex:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
     .navigation summary {justify-content:space-between;padding-right:.6rem}
     .navigation .nav-button {align-self:flex-start;margin-top:.4rem}
     .navigation details div {position:static;background:var(--rose);box-shadow:none;border:0;min-width:0}
