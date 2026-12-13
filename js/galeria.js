@@ -45,84 +45,104 @@
 
 (() => {
     const index = document.querySelector('#agenda-duo');
-    const [year, city, format] = index.querySelectorAll('select');
-    const shows = index.querySelector('.shows');
-    const items = [...document.querySelectorAll('.recap')].reverse().map(article=>{
-        const date=article.querySelector('time');
-        const name=article.querySelector('h2').textContent;
-        const place=article.querySelector('strong').textContent;
-        const town=place.startsWith('Paraninfo') || place.startsWith('Polideportivo') ? name : place.split(' · ').length>1 ? place.split(' · ')[0] : name;
-        const card=document.createElement('div');
-        const image=article.querySelector('.fotos img');
-        const embedded=article.querySelector('.reportaje figure');
-        const count=article.querySelectorAll('.fotos img,.reportaje figure').length;
-        const entries=article.querySelectorAll('[data-player]').length;
-        const summary=[count ? count+(count===1?' foto':' fotos') : '',entries ? entries+(entries===1?' publicación':' publicaciones') : ''].filter(Boolean).join(' · ');
-        const kind=article.querySelector('.kind')?.textContent;
-        if(image) {
-            const credit=document.createElement("a");credit.href="#"+article.id;credit.append(image.cloneNode(true));
-            credit.className='cover-photo';
-            card.append(credit);
-        } else if(embedded) card.append(embedded.cloneNode(true));
-        const link=document.createElement('a');
-        link.className='show-name';
-        link.href='#'+article.id;
-        link.innerHTML='<small>'+date.textContent+'</small><b>'+name+' →</b>'+place+'<small>'+(kind?kind+'<br>':'')+(summary||'Crónica')+'</small>';
-        card.append(link);
-        shows.append(card);
-        const formats = new Set();
-        if(count) formats.add('gallery');
-        if(entries) formats.add('media');
-        for (const info of article.querySelectorAll('.media-list small')) {
-            if (/· (Oficial|Televisión|Promotora|Gala de La 1)/.test(info.textContent)) formats.add('official');
-            if (/· (Fans|Club|Fotos de asistentes)/.test(info.textContent)) formats.add('fans');
+    const storageKey='ubm-archivo';
+    if (!index) {
+        const share=document.querySelector('.share-date');
+        share.onclick=()=>shareLink(location.origin+location.pathname,document.title,share);
+        if(document.referrer.startsWith(location.origin+'/directo')){
+            try {
+                const state=JSON.parse(sessionStorage.getItem(storageKey));
+                if(state && state.query.startsWith('?'))document.querySelectorAll('[data-return]').forEach(a=>a.href='directos-espana.html'+state.query);
+            } catch {}
         }
-        return {article,card,town,formats,year:date.dateTime.slice(0,4)};
-    });
-    for(const value of new Set(items.map(item=>item.year))) year.add(new Option(value,value));
-    for(const value of new Set(items.map(item=>item.town).sort())) city.add(new Option(value,value));
+        return;
+    }
+    const cards=[...index.querySelectorAll('.event-card')];
+    for(const card of cards){
+        const img=card.querySelector('img');
+        if(!img)continue;
+        function fallback(){
+            const poster=document.createElement('span');
+            poster.className='poster';
+            poster.textContent=card.dataset.city;
+            const year=document.createElement('em');
+            year.textContent=card.dataset.year;
+            poster.append(year);img.replaceWith(poster);
+        }
+        if(img.complete&&!img.naturalWidth)fallback();
+        else img.addEventListener('error',fallback,{once:true});
+    }
+    function legacy(){
+        const card=cards.find(a=>location.hash==='#'+a.id);
+        if(card)location.replace(card.href);
+    }
+    window.addEventListener('hashchange',legacy);
+    legacy();
+    const [year,city,format]=index.querySelectorAll('select');
+    const search=index.querySelector('#venue'), more=index.querySelector('#load-dates');
+    const fields=[year,city,format,search];
+    const params=new URLSearchParams(location.search);
+    const cities=[...new Set(cards.map(c=>c.dataset.city))].sort();
+    for(const v of new Set(cards.map(c=>c.dataset.year)))year.add(new Option(v,v));
+    for(const v of cities)city.add(new Option(v,v));
+    for(const el of fields)el.value=params.get(el.id)||'';
+    const details=index.querySelector('.archive-tools details');
+    details.open=[year,city,format].some(el=>el.value);
+    let limit=Math.max(8,Number(params.get('limit'))||8);
+    const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     function render(){
-        const params=new URLSearchParams(location.search);
-        year.value=params.get('year')||'';
-        city.value=params.get('city')||'';
-        format.value=params.get('format')||'';
-        const selected=items.find(item=>'#'+item.article.id===location.hash);
-        index.hidden=!!selected;
-        const visible=items.filter(item=>{
-            item.article.hidden=item!==selected;
-            item.card.hidden=!!((city.value && city.value!==item.town)||(year.value && year.value!==item.year)||(format.value && !item.formats.has(format.value)));
-            return !item.card.hidden;
-        });
-        index.querySelector('[role=status]').textContent=visible.length ? visible.length+(visible.length===1?' fecha':' fechas') : 'No hay fechas para esta combinación. Prueba a cambiar los filtros.';
-        if(!selected)return;
-        const list=visible.includes(selected)?visible:items;
-        const pos=list.indexOf(selected);
-        selected.article.querySelector('.adjacent')?.remove();
-        const controls=document.createElement('div');
-        controls.className='adjacent';
-        for(const [item,label] of [[list[pos+1],'← Anterior'],[list[pos-1],'Siguiente →']]){
-            if(!item)continue;
-            const a=document.createElement('a');
-            a.href='#'+item.article.id;
-            a.textContent=label;
-            controls.append(a);
-        }
-        selected.article.append(controls);
-        selected.article.focus({preventScroll:true});
-        selected.article.scrollIntoView({behavior:'instant'});
-    }
-    function filter(){
         const url=new URL(location.href);
-        for(const el of [year,city,format]) el.value?url.searchParams.set(el.id,el.value):url.searchParams.delete(el.id);
+        for(const el of fields)el.value?url.searchParams.set(el.id,el.value):url.searchParams.delete(el.id);
+        if(limit>8)url.searchParams.set('limit',limit);else url.searchParams.delete('limit');
         history.replaceState(null,'',url);
-        render();
+        let count=0;
+        for(const a of cards){
+            const matches=(!year.value||year.value===a.dataset.year)&&(!city.value||city.value===a.dataset.city)&&
+                (!format.value||a.dataset.format.split(' ').includes(format.value))&&clean(a.innerText||a.textContent).includes(clean(search.value.trim()));
+            a.hidden=!matches||++count>limit;
+        }
+        more.hidden=count<=limit;
+        more.textContent='Ver '+Math.min(8,count-limit)+' más';
+        index.querySelector('[role=status]').textContent=count?Math.min(limit,count)+' de '+count+' fichas':'Sin coincidencias. Prueba otra ciudad o cambia los filtros.';
     }
-    index.addEventListener('change',filter);
-    index.querySelector('button').onclick=()=>{year.value=city.value=format.value='';filter()};
-    window.addEventListener('hashchange',render);
+    const update=()=>{limit=8;render()};
+    fields.forEach(el=>el.addEventListener('input',update));
+    index.querySelector('.filters button').onclick=()=>{fields.forEach(el=>el.value='');update()};
+    more.onclick=()=>{
+        const next=cards.filter(a=>!a.hidden).length;
+        limit+=8;render();cards.filter(a=>!a.hidden)[next]?.focus();
+    };
+    for(const a of cards)a.addEventListener('click',()=>{
+        try{sessionStorage.setItem(storageKey,JSON.stringify({query:location.search||'?limit=8',id:a.id}))}catch{}
+    });
     render();
+    try{
+        const saved=JSON.parse(sessionStorage.getItem(storageKey));
+        if(saved && location.search===saved.query && document.referrer.startsWith(location.origin+'/directo-')){
+            document.getElementById(saved.id)?.focus();
+        }
+    }catch{}
+    const positions={'Madrid':[48,42],'Valladolid':[38,24],'Barcelona':[87,28],'Valencia':[72,55],'Alcalá de Guadaíra':[37,77],'Sevilla':[26,71],'Breña Alta':[8,91],'La Laguna':[20,91],'Santa Cruz de Tenerife':[32,91]};
+    const map=index.querySelector('.spain-map');
+    const pins=document.createElement('div');
+    pins.className='pins';
+    pins.innerHTML='<svg viewBox="0 0 400 320" aria-hidden="true"><path fill="#ebd5c6" d="M25 29L70 8 175 18 215 24 263 45 301 50 342 62 385 56 370 95 324 113 294 153 312 170 269 216 238 255 157 265 117 281 90 255 71 249 83 200 71 183 97 117 116 101 109 69 57 59 55 83 23 72Z"/><path stroke="#b48b78" stroke-dasharray="4 4" fill="none" d="M0 268H146V320"/></svg>';
+    map.append(pins);
+    cities.forEach((name,i)=>{
+        const choose=()=>{
+            fields.forEach(el=>el.value='');city.value=name;details.open=true;update();
+            index.querySelector('[role=status]').scrollIntoView({block:'center'});
+        };
+        const key=document.createElement('button');
+        key.textContent=(i+1)+' · '+name;key.onclick=choose;map.append(key);
+        if(!positions[name])return;
+        const pin=document.createElement('button');
+        const [x,y]=positions[name];
+        pin.style.left=x+'%';pin.style.top=y+'%';pin.textContent=i+1;
+        pin.setAttribute('aria-label',name);pin.title=name;pin.onclick=choose;pins.append(pin);
+    });
+    map.insertAdjacentHTML('beforeend','<small>Mapa orientativo · Canarias en el recuadro inferior. Elige una ciudad para ver sus fichas.</small>');
 })();
-
 // El enlace original funciona también sin JavaScript. Solo se carga un visor a la vez.
 (() => {
     const panel = document.createElement('div');
@@ -150,6 +170,19 @@
         const list = section.querySelector('.media-list');
         const options = [...list.children];
         section.querySelector('h3').textContent = 'Vídeos y publicaciones · ' + options.length;
+        if(options.length>4){
+            const field=document.createElement('input');
+            field.type='search';
+            field.placeholder='Canción, autor o plataforma';
+            field.setAttribute('aria-label','Filtrar publicaciones');
+            list.before(field);
+            field.oninput=()=>{
+                stop();
+                const clean=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+                for(const a of options)a.hidden=!clean(a.textContent).includes(clean(field.value.trim()));
+                section.querySelector('h3').textContent='Vídeos y publicaciones · '+options.filter(a=>!a.hidden).length;
+            };
+        }
         options.forEach((link, index) => {
             link.addEventListener('click', event => {
                 if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;

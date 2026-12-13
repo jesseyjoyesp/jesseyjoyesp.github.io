@@ -32,13 +32,14 @@
     </script>
     <meta name="google-site-verification" content="qyy998ncJx2qMyJsGDqADisb4Ymw5-JQdA-LnJyXSxY" />
     <script defer src="js/inicio.js?v=a19d23ef9"></script>
-    <script defer src="js/club.js?v=e890783d3"></script>
+    <script defer src="js/club.js?v=88a215109"></script>
 
     <!-- club:start -->
     <link rel="stylesheet" href="css/base.css?v=6bb199013">
     <link rel="stylesheet" href="css/inicio.css?v=68525c605">
     <link rel="stylesheet" href="css/club.css?v=c2d5c4e29">
     <link rel="stylesheet" href="css/interfaz.css?v=1f2a3cb0d">
+    <link rel="stylesheet" href="css/comun.css?v=305ab5cce">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[]}</script>
     <!-- club:end -->
 </head>
@@ -57,7 +58,7 @@
 <details><summary>Nuevos caminos</summary><div><a href="#proyectos">Ambos proyectos</a><a href="joy.html">&amp;Joy</a><a href="jesse.html">Jesse and the Supernovas</a></div></details>
 <a href="conciertos.html">Conciertos</a>
 <details><summary>El club</summary><div><a href="#nosotros">Nosotros</a><a href="#tu-cancion">Tu canción</a><a href="#cancion-semanal">Canción de la semana</a></div></details>
-<a href="#unete" class="nav-button">Únete al club</a></nav>
+<a href="#solicitud" class="nav-button">Únete al club</a></nav>
     </header>
 
 
@@ -80,11 +81,11 @@
                 <p class="hero-description">El club de fans oficial de Jesse &amp; Joy en España. Celebramos su historia y acompañamos a Jesse y Joy en sus nuevos caminos.</p>
 
                 <div class="hero-buttons">
-                    <a href="#unete" class="primary-button">
+                    <a href="#solicitud" class="secondary-button">
                         Únete al club
                     </a>
 
-                    <a href="conciertos.html" class="secondary-button">
+                    <a href="conciertos.html" class="primary-button">
                         Ver conciertos
                     </a>
                 </div>
@@ -154,11 +155,7 @@
             <p class="eyebrow">Música en directo</p>
             <h2 id="concerts-title">Próximos conciertos</h2>
             <p class="next-date" hidden></p>
-            <ol class="concert-list" data-next-concerts><li class="concert" id="c-2026-12-12-joy-guadalajara-mexico" data-alias="" data-coords="20.67 -103.35" data-venue="Arena Guadalajara" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
-        <time datetime="2026-12-12">12 dic 2026</time>
-        <div><h3>Guadalajara, México</h3><p>Arena Guadalajara · ¿Con quién se queda el reno? · <strong>Joy Huerta · Jesse &amp; Joy</strong></p></div>
-        <a href="https://www.superboletos.com/landing-evento/hlbXQax5HVeCz1O3LPAK2Q">Ver entradas<span class="visually-hidden"> · Guadalajara, México, 2026-12-12</span></a>
-    </li><li class="concert" id="c-2027-02-12-joy-toluca-mexico" data-alias="" data-coords="19.28 -99.66" data-venue="Teatro Morelos" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+            <ol class="concert-list" data-next-concerts><li class="concert" id="c-2027-02-12-joy-toluca-mexico" data-alias="" data-coords="19.28 -99.66" data-venue="Teatro Morelos" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
         <time datetime="2027-02-12">12 feb 2027</time>
         <div><h3>Toluca, México</h3><p>Teatro Morelos · El amor de México · <strong>&amp;Joy</strong></p></div>
         <a href="https://www.eticket.mx/masinformacion.aspx?idevento=36243">Ver entradas<span class="visually-hidden"> · Toluca, México, 2027-02-12</span></a>
@@ -166,6 +163,10 @@
         <time datetime="2027-02-13">13 feb 2027</time>
         <div><h3>Guadalajara, México</h3><p>El amor de México · <strong>&amp;Joy</strong></p></div>
         <a href="https://www.instagram.com/p/Dg1KkwWRlpj/">Ver anuncio de &amp;Joy<span class="visually-hidden"> · Guadalajara, México, 2027-02-13</span></a>
+    </li><li class="concert" id="c-2027-02-14-joy-ciudad-de-mexico" data-alias="CDMX DF Mexico City" data-coords="19.43 -99.13" data-venue="Auditorio Nacional" data-timezone="America/Mexico_City" data-artist="joy" data-status="venta">
+        <time datetime="2027-02-14">14 feb 2027</time>
+        <div><h3>Ciudad de México</h3><p>Auditorio Nacional · El amor de México · <strong>&amp;Joy</strong></p></div>
+        <a href="https://www.ticketmaster.com.mx/jesse-joy-ciudad-de-mexico-14-02-2027/event/3D006550C8B7B593">Ver entradas<span class="visually-hidden"> · Ciudad de México, 2027-02-14</span></a>
     </li></ol>
             <p class="concert-more"><a class="primary-button" href="conciertos.html">Ver la agenda completa de conciertos</a></p>
             </div>
@@ -203,12 +204,6 @@
                     <p><a class="secondary-button" href="#tu-cancion">Descubre tu canción de hoy</a></p>
                 </div>
             </div>
-        </section>
-
-        <div class="glint glint-game" aria-hidden="true">
-            <svg viewBox="0 0 10 12" fill="currentColor"><path d="M5 0Q5.5 5.5 10 6Q5.5 6.5 5 12Q4.5 6.5 0 6Q4.5 5.5 5 0Z"/></svg>
-        </div>
-
         <div class="participa" role="group" aria-label="Música para ti">
         <div class="music-choice" hidden>
             <a href="#tu-cancion">Tu canción</a>
@@ -284,6 +279,7 @@
 
 
         </div>
+        </section>
         <section id="unete" class="section join" aria-labelledby="join-title">
             <div class="join-panel">
                 <div>
@@ -297,7 +293,7 @@
                     </ul>
                 </div>
                 <div class="join-contact">
-                    <h3>Tu solicitud</h3>
+                    <h3 id="solicitud">Tu solicitud</h3>
                     <p class="join-next">Te contactaremos por correo para continuar con el alta.</p>
                     <form id="join-form" method="post" data-formspree="https://formspree.io/f/xwlojqjw">
                         <fieldset disabled>

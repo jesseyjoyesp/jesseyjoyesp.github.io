@@ -28,3 +28,9 @@ El generador comprueba automáticamente enlaces internos, identificadores y arch
 En la agenda, `alias` permite buscar por el nombre del área metropolitana. `coordenadas` guarda la latitud y longitud aproximadas de la ciudad, separadas por un espacio. El mapa de Norteamérica usa datos de dominio público de Natural Earth a escala 1:110 millones. Cada concierto conserva el nombre que figura en su ficha al exportar el calendario. Las fechas pasadas se excluyen del marcado al generar y al cargar la página según la zona horaria del recinto.
 
 Las fotografías del archivo del dúo mantienen los créditos y las licencias de Wikimedia Commons en cada pie. Para incorporar una portada local autorizada, guarda la imagen en images y actualiza imagen y dimensiones en tools/noticias.json antes de generar la web.
+
+## Archivo de actuaciones en España
+
+El contenido de cada ficha se edita en los artículos de `tools/directos.html`. Conserva los identificadores de fecha, fuentes y créditos originales. Ejecuta `python3 tools/noticias.py` para regenerar el índice, las fichas individuales, la agenda vigente, el buscador y el mapa del sitio. El enlace anterior con `#fecha-` sigue abriendo la ficha correspondiente. Las fechas incompletas se mantienen con precisión de mes.
+
+Los favoritos se guardan en el navegador de cada visitante. El buscador descarga `busqueda.json` al abrirlo. Las búsquedas de la agenda y del archivo se pueden compartir mediante la dirección de la página.

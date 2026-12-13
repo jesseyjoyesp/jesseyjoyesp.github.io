@@ -33,7 +33,7 @@ records.forEach((card, i) => {
     button.onclick = () => chooseRecord(i);
     const thumb=new Image(144,144);
     thumb.alt="";
-    thumb.src=card.querySelector("img").src.replace(".webp","-mini.webp");
+    thumb.src=card.querySelector("img").src;
     button.prepend(thumb);
     years.append(button);
     const target = reels.findIndex(reel => reel.dataset.year === year);
@@ -53,6 +53,10 @@ function chooseRecord(index, updateURL=true) {
     selectAlbum(activeRecord);
     document.querySelector("#discografia").style.backgroundColor=palette[activeRecord];
     const card=records[activeRecord];
+    const art=card.querySelector("img");
+    art.src=art.src.replace("-mini.webp",".webp");
+    const match=reels.findIndex(r=>r.dataset.year===card.dataset.albumYear);
+    if(match>=0){period.selectedIndex=match;showPeriod();}
     controls.querySelector('span').textContent=card.dataset.albumYear+' · '+card.querySelector('h3').textContent;
     if(updateURL) {
         const url=new URL(location.href);
@@ -74,6 +78,10 @@ document.querySelector('#milestone').textContent=(next.dataset.anniversary===day
 
 const eras = [...document.querySelectorAll('.era')];
 const strip = document.querySelector('.eras');
+const steps=document.createElement('div');
+steps.className='stepper';
+steps.innerHTML='<button aria-label="Etapa anterior">←</button><span aria-live="polite"></span><button aria-label="Etapa siguiente">→</button>';
+strip.after(steps);
 eras.forEach((era,i) => {
     const button = document.createElement('button');
     button.textContent = era.dataset.era;
@@ -82,6 +90,13 @@ eras.forEach((era,i) => {
             panel.hidden = i !== j;
             strip.children[j].setAttribute('aria-pressed',String(i===j));
         });
+        const art=era.querySelector("img");
+        art.src=art.src.replace("-mini.webp",".webp");
+        steps.children[1].textContent=(i+1)+' de '+eras.length;
+        steps.firstChild.disabled=i===0;
+        steps.lastChild.disabled=i===eras.length-1;
+        steps.firstChild.onclick=()=>strip.children[i-1].click();
+        steps.lastChild.onclick=()=>strip.children[i+1].click();
         strip.scrollLeft = button.offsetLeft - (strip.clientWidth-button.offsetWidth)/2;
     };
     strip.append(button);

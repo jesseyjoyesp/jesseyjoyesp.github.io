@@ -89,6 +89,7 @@ for (const button of document.querySelectorAll('.play-film')) {
     const image = button.querySelector('img');
     function fallback() {
         image.hidden = true;
+        if(button.closest('.film-cover, .project-section') && document.querySelector('#galeria,.film-cover'))button.style.background='linear-gradient(#14202266,#142022bb),url(images/opt/jesse960.webp) center 30%/cover';
         button.dataset.caption = button.getAttribute('aria-label');
     }
     image.addEventListener('error',fallback);
@@ -150,3 +151,42 @@ if (announcement) {
         observer.observe(announcement);
     } else loadPost();
 }
+
+(() => {
+    const nav=document.querySelector('#site-navigation');
+    const trigger=document.createElement('button');
+    trigger.className='open-search';
+    trigger.textContent='Buscar';
+    const modal=document.createElement('dialog');
+    modal.className='finder';
+    modal.setAttribute('aria-label','Buscar en el club');
+    modal.innerHTML='<form method="dialog"><button>Cerrar</button><label>Buscar en el club<input autofocus type="search" placeholder="Canción, ciudad, artista…" /></label></form><p role="status"></p><div></div>';
+    document.body.append(modal);
+    nav.lastElementChild.before(trigger);
+    const input=modal.querySelector('input'),status=modal.querySelector('p'),results=modal.lastElementChild;
+    const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    let entries;
+    function find(){
+        if(!entries)return;
+        const words=clean(input.value.trim()).split(/\s+/);
+        results.replaceChildren();
+        const matches=entries.filter(([label])=>words.every(w=>clean(label).includes(w)));
+        status.textContent=matches.length?matches.length+' resultados':'Sin resultados. Prueba otro término.';
+        for(const [label,url] of matches){
+            const a=document.createElement('a');
+            a.textContent=label;a.href=url;
+            a.onclick=()=>modal.close();
+            results.append(a);
+        }
+    }
+    input.oninput=find;
+    input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.firstChild?.click()}};
+    trigger.onclick=async()=>{
+        modal.showModal();
+        status.textContent='Buscando…';
+        try{
+            entries??=await (await fetch('busqueda.json')).json();
+            find();
+        }catch{status.textContent='No hay conexión con el buscador. Vuelve a intentarlo.'}
+    };
+})();

@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let saved=new Set();
+    try {saved=new Set(JSON.parse(localStorage.getItem('ubm-dates')))} catch {}
     function setupMonth(button, label, rows) {
         button.type = 'button';
         button.textContent = label;
@@ -34,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'UID:'+day+'-'+row.dataset.artist+'-'+encodeURIComponent(place)+'@jesseyjoyesp.github.io',
                 'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day.replaceAll('-',''),
                 'SUMMARY:'+clean(performer+' · '+place),
-                'LOCATION:'+clean([row.dataset.venue,place].filter(Boolean).join(', ')),'DESCRIPTION:'+clean(details),'URL:'+row.querySelector('a').href,
+                'LOCATION:'+clean([row.dataset.venue,place].filter(Boolean).join(', ')),'DESCRIPTION:'+clean(details),'URL:'+row.querySelector(':scope > a').href,
                 'END:VEVENT','END:VCALENDAR',''];
             // RFC 5545: cada línea física admite como máximo 75 octetos.
             const encoder = new TextEncoder();
@@ -56,7 +58,23 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         const actions = document.createElement('div');
         actions.className = 'date-actions';
-        actions.append(save, share);
+        const star=document.createElement('button');
+        star.type='button';
+        star.setAttribute('aria-label','Favorito · '+place+' · '+day);
+        function mark(){
+            star.textContent=saved.has(row.id)?'★ Guardado':'☆ Guardar';
+            star.setAttribute('aria-pressed',String(saved.has(row.id)));
+        }
+        mark();
+        star.onclick=()=>{
+            saved.has(row.id)?saved.delete(row.id):saved.add(row.id);
+            try{localStorage.setItem('ubm-dates',JSON.stringify([...saved]))}catch{}
+            mark();if(only.checked) filterDates();
+        };
+        const map=document.createElement('a');
+        map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([row.dataset.venue,place].filter(Boolean).join(', '));
+        map.textContent=row.dataset.venue?'Ver recinto':'Ver ciudad';
+        actions.append(save,share,star,map);
         if(navigator.share) {
             const copy=share.cloneNode();
             copy.textContent='Copiar';
@@ -105,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = row.dataset.artist;
             if (countryCode === 'es') row.classList.add('spain');
             addCalendar(row);
-            const sale = row.querySelector('a');
+            const sale = row.querySelector(':scope > a');
             const saleText = sale.firstChild.textContent.trim();
             sale.dataset.status = row.dataset.status || (/anuncio/i.test(saleText) ? 'anuncio' : 'venta');
             const labels = {agotado:'Agotadas',preventa:'Preventa',pendiente:'Venta por anunciar'};
@@ -136,6 +154,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.agenda-tools').hidden = false;
     document.querySelector('#spain-status').textContent = all.some(c=>c.country==='es')
         ? 'Hay fechas en España. Selecciona España en el filtro de país.' : 'Sin próximas fechas anunciadas en España.';
+    const favorites=document.createElement('label');
+    favorites.className='favorite-filter';
+    favorites.innerHTML='<input type="checkbox"> Solo mis favoritos';
+    form.append(favorites);
+    const only=favorites.firstChild;
     const fields = [country,artist,season,month,search];
     const expanded = new Map();
     function focusDate(row) {
@@ -172,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
             year.querySelectorAll('.month-heading').forEach(el => el.remove());
             for (const concert of concerts) {
                 concert.row.classList.remove("nearest");
-                const visible = concert.month.startsWith(season.value) && (!month.value || month.value === concert.month) &&
+                const visible = (!only.checked||saved.has(concert.row.id)) && concert.month.startsWith(season.value) && (!month.value || month.value === concert.month) &&
                     concert.text.includes(query) && (!country.value || concert.country === country.value) &&
                     (!artist.value || concert.artist === artist.value);
                 concert.row.hidden = !visible;
@@ -211,12 +234,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const days = Number(first.dataset.days);
             const when = days === 0 ? 'Hoy' : days === 1 ? 'Mañana' : 'En ' + days + ' días';
             coming.textContent = when + ' · ' + first.querySelector('h3').textContent;
+            const ticket=first.querySelector(':scope > a').cloneNode(true);
+            coming.append(' · ',first.querySelector('time').getAttribute('aria-label'),' · ',ticket);
         }
         const artistEmpty = artist.value && !groups.some(group => group.concerts.some(c => c.artist === artist.value));
         const empty = artistEmpty ? 'Por ahora no hay próximas fechas de ' + artist.selectedOptions[0].textContent + '. Consulta la agenda completa.' : 'No hay conciertos con estos filtros. Prueba otro mes o ciudad.';
         summary.textContent = total === 0 ? empty :
             total === 1 ? '1 concierto' : total + ' conciertos';
-        reset.hidden = !season.value && !country.value && !artist.value && !month.value && !search.value;
+        const tour=matchesList.filter(c=>c.row.textContent.includes('El amor de México')).length;
+        if(tour && total===tour+1 && matchesList.some(c=>c.row.textContent.includes('Christmas Edition')))
+            summary.textContent=total+' citas · '+tour+' de El amor de México y una actuación navideña';
+        reset.hidden = !season.value && !country.value && !artist.value && !month.value && !search.value && !only.checked;
     }
 
     const includedCountries = new Set(groups.flatMap(group => group.concerts.map(concert => concert.country)));

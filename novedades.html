@@ -11,12 +11,13 @@
 
     <link rel="icon" href="images/icono-club.svg?v=2" type="image/svg+xml">
     <script src="js/script.js?v=210332a82" defer></script>
-    <script defer src="js/club.js?v=e890783d3"></script>
+    <script defer src="js/club.js?v=88a215109"></script>
     <!-- club:start -->
     <link rel="stylesheet" href="css/base.css?v=6bb199013">
     <link rel="stylesheet" href="css/archivo.css?v=ba7b43a6e">
     <link rel="stylesheet" href="css/club.css?v=c2d5c4e29">
     <link rel="stylesheet" href="css/interfaz.css?v=1f2a3cb0d">
+    <link rel="stylesheet" href="css/comun.css?v=305ab5cce">
     <meta property="og:url" content="https://jesseyjoyesp.github.io/novedades.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Un Besito Más España">
@@ -39,17 +40,17 @@
 <details><summary>Nuevos caminos</summary><div><a href="index.html#proyectos">Ambos proyectos</a><a href="joy.html">&amp;Joy</a><a href="jesse.html">Jesse and the Supernovas</a></div></details>
 <a href="conciertos.html">Conciertos</a>
 <details><summary>El club</summary><div><a href="index.html#nosotros">Nosotros</a><a href="index.html#tu-cancion">Tu canción</a><a href="index.html#cancion-semanal">Canción de la semana</a></div></details>
-<a href="index.html#unete" class="nav-button">Únete al club</a></nav>
+<a href="index.html#solicitud" class="nav-button">Únete al club</a></nav>
     </header>
     <main id="contenido" tabindex="-1">
         <div class="archive">
             <a href="index.html#novedades">← Inicio</a>
             <h1>Últimas novedades</h1>
-            <div id="news-tools" hidden>
+            <details class="news-options"><summary>Buscar y filtrar noticias</summary><div id="news-tools" hidden>
                 <label>Buscar noticias<input type="search" placeholder="Canción, gira, artista…" id="news-query"></label>
                 <label>Artista<select id="news-artist"><option value="">Todos</option><option value="joy">&amp;Joy</option><option value="jesse">Jesse and the Supernovas</option></select></label>
-                <p id="news-count" role="status"></p></div>
-            <div class="filters" role="group" aria-label="Filtrar por categoría" hidden><button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">Gira</button><button type="button" aria-pressed="false">En directo</button><button type="button" aria-pressed="false">Videoclip</button></div>
+                </div>
+            <div class="filters" role="group" aria-label="Filtrar por categoría" hidden><button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">Gira</button><button type="button" aria-pressed="false">En directo</button><button type="button" aria-pressed="false">Videoclip</button></div></details><p id="news-count" role="status"></p>
 <a class="report" data-category="Gira" data-act="joy" href="gira-el-amor-de-mexico.html">
         <img src="images/compartir-cartel-joy-2027.jpg" width="960" height="540" alt="" loading="lazy">
         <div><small>&amp;Joy · Gira · <time datetime="2026-12-11">11 dic 2026</time></small><h2>&amp;Joy presenta «El amor de México»</h2>
@@ -72,6 +73,12 @@
             const reports=[...document.querySelectorAll('.archive .report')];
             function updateNews(){
                 const current=options.find(b=>b.getAttribute('aria-pressed')==='true');
+                const url=new URL(location.href);
+                for(const [key,value] of [['q',search.value],['artista',artist.value],['tipo',current===options[0]?'':current.textContent]]){
+                    if(value)url.searchParams.set(key,value);
+                    else url.searchParams.delete(key);
+                }
+                history.replaceState(null,'',url);
                 let count=0;
                 for (const item of reports) {
                     item.hidden=(current!==options[0] && item.dataset.category!==current.textContent)
@@ -87,7 +94,12 @@
             });
             search.oninput=artist.onchange=updateNews;
             filters.hidden=document.querySelector('#news-tools').hidden=false;
-            updateNews();
+            const params=new URLSearchParams(location.search);
+            search.value=params.get('q')||'';
+            artist.value=params.get('artista')||'';
+            const selected=options.find(b=>b.textContent===params.get('tipo'));
+            document.querySelector('.news-options').open=!!(search.value||artist.value||selected);
+            if(selected)selected.click();else updateNews();
         </script>
     </main>
     <a class="to-top" href="#arriba" aria-label="Volver arriba" hidden>↑</a>
