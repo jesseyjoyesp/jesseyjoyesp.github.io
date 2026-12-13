@@ -1,7 +1,11 @@
 
 (() => {
     const frame = document.querySelector('#conciertos');
-    const photo = frame.querySelector('.concert-background img');
+    const template = frame.querySelector('.concert-background template');
+    const photo = template.content.querySelector('img');
+    function mountPhoto(){
+        if(template.isConnected)template.replaceWith(photo);
+    }
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     let scheduled = false;
     let nearViewport = !('IntersectionObserver' in window);
@@ -29,9 +33,10 @@
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
             nearViewport = entry.isIntersecting;
+            if(nearViewport)mountPhoto();
             schedulePhoto();
-        }, { rootMargin: '100px 0px' }).observe(frame);
-    }
+        }, { rootMargin: '500px 0px' }).observe(frame);
+    } else mountPhoto();
     schedulePhoto();
 })();
 
