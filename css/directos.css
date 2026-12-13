@@ -17,3 +17,13 @@
 .reportaje figure {flex:1 1 19rem;max-width:100%;min-width:0;margin:0;text-align:center}
 .reportaje figcaption {margin-top:.45rem;color:#634352;font:400 .86rem/1.5 system-ui}
 .reportaje .getty a {color:#644050!important}
+.fotos + small {display:block;margin-bottom:1.5rem}
+.fotos a {cursor:zoom-in}
+body:has(.visor[open]) {overflow:hidden}
+.visor {position:fixed;inset:0;margin:auto;padding:.75rem;width:min(96vw,62rem);max-width:96vw;max-height:96dvh;background:#21121a;color:#fffaf4;border:0;border-radius:1rem;text-align:center}
+.visor::backdrop {background:#140912ed}
+.visor img {display:block;width:100%;height:clamp(8rem,100dvh - 13rem,42rem);object-fit:contain}
+.visor button {color:inherit;background:#52283b;border:0;border-radius:2rem;padding:.5rem 1rem;min-height:44px;font:inherit;cursor:pointer}
+.visor .cerrar {display:block;margin:0 0 .4rem auto}
+.visor div {display:flex;align-items:center;justify-content:center;gap:1.4rem;margin:.5rem auto}
+.visor a {color:inherit;text-decoration:underline;font-size:.9rem}
