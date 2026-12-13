@@ -1,3 +1,4 @@
+let featuredReady=false;
 const palette = ["#e7ebea","#f5e3d8","#ede2da","#ebe6ef","#e1ecea","#f7e3dd","#e9dfd8"];
 const period = document.querySelector('#epoca');
 const reels = [...document.querySelectorAll('.reel')];
@@ -6,8 +7,15 @@ reels.forEach((reel, i) => {
     period.add(new Option(reel.querySelector('h3').textContent, i));
 });
 function showPeriod() {
+    if(!featuredReady)return;
+    const selected=period.value==="featured";
+    highlights.hidden=!selected;
+    for(const {figure,marker} of picks){
+        figure.querySelector("iframe")?.replaceWith(players.get(figure));
+        if(selected)selection.append(figure);else marker.after(figure);
+    }
     reels.forEach((reel, i) => {
-        reel.hidden = period.value !== "all" && i !== period.selectedIndex;
+        reel.hidden = selected || (period.value !== "all" && i !== period.selectedIndex);
         reel.querySelectorAll("iframe").forEach(frame => frame.replaceWith(players.get(frame.parentElement)));
         reel.querySelector('h3').className = period.value === "all" ? "" : "visually-hidden";
     });
@@ -79,13 +87,28 @@ function showEra(i){
     eras.forEach((panel,j)=>panel.hidden=i!==j);
     const art=eras[i].querySelector('img');
     art.src=art.src.replace('-mini.webp','.webp');
-    steps.children[1].textContent=eras[i].dataset.era+' · '+(i+1)+' de '+eras.length;
+    steps.children[1].textContent=eras[i].dataset.era;
+    const dots=document.createElement('span');
+    dots.className='era-dots';
+    dots.setAttribute('aria-hidden','true');
+    eras.forEach((_,j)=>dots.append(document.createElement(i===j?'b':'i')));
+    steps.children[1].append(dots);
     steps.firstChild.disabled=i===0;
     steps.lastChild.disabled=i===eras.length-1;
     steps.firstChild.onclick=()=>showEra(i-1);
     steps.lastChild.onclick=()=>showEra(i+1);
 }
 showEra(0);
+let start;
+const historyPanel=document.querySelector('#historia');
+historyPanel.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
+historyPanel.addEventListener('touchend',e=>{
+    if(!start)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(end.clientY-start.clientY))
+        (dx>0?steps.firstChild:steps.lastChild).click();
+    start=null;
+},{passive:true});
 const nav = document.querySelector('.duo-nav');
 const links = [...nav.children];
 function updateNav(){
@@ -119,3 +142,22 @@ for(const picture of document.querySelectorAll('.tourcards img')){
     picture.addEventListener('error',unavailable);
     if(picture.complete && !picture.naturalWidth)unavailable();
 }
+
+// Mover las fichas originales evita descargar los vídeos dos veces.
+const highlights=document.createElement('div');
+highlights.className='reel featured-films';
+const selection=document.createElement('div');
+highlights.append(selection);
+reels[0].before(highlights);
+const picks=[];
+for(const [figure,button] of players){
+    if(['¡Corre!','Espacio Sideral','Un Besito Más','Accidente'].includes(button.dataset.title)){
+        const marker=document.createComment('vídeo destacado');
+        figure.before(marker);
+        picks.push({figure,marker});
+    }
+}
+period.add(new Option('Selección del club','featured'));
+featuredReady=true;
+if(!recordParam)period.value='featured';
+showPeriod();

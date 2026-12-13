@@ -3,16 +3,24 @@
     const join = document.querySelector("#unete");
     const sections = [...document.querySelectorAll('#contenido > section[id], .participa > section[id]')];
     const links = [...document.querySelectorAll('#site-navigation a[href^="#"]')];
+    const header=document.querySelector('.header');
+    const localNav=[...document.querySelectorAll('.music-nav a[href^="#"],.memoir nav a')];
     let active;
     function update() {
         top.hidden = window.scrollY < window.innerHeight * .8 || (join && join.getBoundingClientRect().top < innerHeight && join.getBoundingClientRect().bottom > 0);
+        if(scrollY>100)header.classList.add('compact');
+        else if(scrollY<30)header.classList.remove('compact');
+        if(localNav.length){
+            const current=localNav.filter(a=>document.querySelector(a.hash)?.getBoundingClientRect().top<innerHeight*.4).pop();
+            localNav.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+        }
         if (!links.length) return;
         const current = sections.filter(section => !section.hidden && section.getBoundingClientRect().top <= innerHeight * .35).pop();
         const id = current?.id || 'inicio';
         if (id === active) return;
         active = id;
         for (const link of document.querySelectorAll('#site-navigation a')) {
-            if ((id === 'discografia' && link.pathname.endsWith('/jesse-y-joy.html')) || (id === 'novedades' && link.pathname.endsWith('/novedades.html')) || link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
+            if ((id === 'discografia' && link.pathname.endsWith('/jesse-y-joy.html')) || (id === 'novedades' && link.pathname.endsWith('/novedades.html')) || (id==='unete' && link.hash==='#solicitud') || link.hash === '#' + id || (id === 'conciertos' && link.pathname.endsWith('/conciertos.html'))) {
                 link.setAttribute('aria-current','location');
             } else link.removeAttribute('aria-current');
         }
@@ -89,7 +97,10 @@ for (const button of document.querySelectorAll('.play-film')) {
     const image = button.querySelector('img');
     function fallback() {
         image.hidden = true;
-        if(button.closest('.film-cover, .project-section') && document.querySelector('#galeria,.film-cover'))button.style.background='linear-gradient(#14202266,#142022bb),url(images/opt/jesse960.webp) center 30%/cover';
+        if(button.matches('.film-cover')||button.closest('.project-page--supernovas')){
+            const art=button.dataset.video==='qks43VFuzvA'?'radio1':'jesse960';
+            button.style.background='linear-gradient(#14202266,#142022cc),url(images/opt/'+art+'.webp) center 30%/cover';
+        }
         button.dataset.caption = button.getAttribute('aria-label');
     }
     image.addEventListener('error',fallback);

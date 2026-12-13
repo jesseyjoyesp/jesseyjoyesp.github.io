@@ -105,8 +105,8 @@ html { scroll-padding-top:5.7rem; }
     html { scroll-behavior:smooth; }
     .arrived { animation:rise-in .45s ease-out; }
     @keyframes rise-in { from { opacity:.45; transform:translateY(.6rem); } }
-    .album-cover img,.primary-button,.artist-content > a { transition:transform .2s; }
-    .album-cover:hover img,.primary-button:hover,.artist-content > a:hover { transform:translateY(-3px); }
+    .album-cover img,.primary-button { transition:transform .2s; }
+    .album-cover:hover img,.primary-button:hover { transform:translateY(-3px); }
 }
 
 /* Un mismo fondo para las secciones de lectura. */

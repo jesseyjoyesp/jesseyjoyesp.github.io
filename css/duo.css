@@ -5,8 +5,6 @@
 .duo-cover>div {grid-area:1/1;padding:3rem 0 3rem var(--gutter);z-index:1}
 .duo-cover .eyebrow,#premios .eyebrow {color:var(--gold)}
 .duo-cover h1 img {width:clamp(10rem,16vw,15rem)}
-.duo-title {font:clamp(2.4rem,5.25vw,6rem)/.99 Georgia,serif;letter-spacing:-.05em;margin:1.2rem 0 2rem}
-.duo-title i {color:var(--gold)}
 .duo-cover a,.duo-next>a {display:inline-block;padding:.75rem 1.3rem;border-radius:4rem;background:var(--gold);color:var(--deep);text-decoration:none;font-weight:650}
 .duo-nav {display:flex;justify-content:center;flex-wrap:wrap;gap:0 1.65rem;background:var(--rose);padding:.55rem 1rem}
 .duo-nav a,.tracks a {font-weight:650;text-decoration:none;padding:.75rem 0}
@@ -14,9 +12,6 @@
 .duo h2 {margin:.4rem 0 1.3rem}
 .duo .section {padding:clamp(2.6rem,5vw,5.5rem) max(var(--gutter),calc((100% - 68rem)/2))}
 .duo p+p {margin-top:1rem}
-.duo summary {padding:1rem 0;font-weight:650;cursor:pointer}
-.duo details {border-block-start:1px solid #98647755}
-.duo details[open] {padding-bottom:1rem}
 .duo .source {display:inline-block;margin-top:1.2rem;font-size:.94rem;font-weight:600}
 #historia,#premios,#giras,#espana {display:grid;grid-template-columns:4fr 5fr;gap:1.5rem 6%;align-items:center}
 #historia h2 {margin-bottom:0}
@@ -39,20 +34,15 @@
 .reel .play-film[data-caption] {background:linear-gradient(#280c20a6,#280c20ed),var(--art) center/cover;color:white}
 .duo figcaption {margin-top:.55rem;font-size:.95rem}
 #premios a,.duo-next p a,.duo-next .eyebrow {color:var(--gold)}
-#premios details {border-color:#ffffff50}
 .tally {display:flex;gap:2rem}
 .tally b {display:block;font:clamp(3rem,6vw,5rem) Georgia,serif;color:var(--gold)}
 #giras figure img {width:100%;border-radius:1rem}
-#giras details {grid-column:1/-1}
 .duo dl {display:grid;grid-template-columns:auto 1fr;gap:1rem}
 .duo dd {margin:0}
-#espana details {margin-top:1.25rem}
 .archive-jump {display:inline-block;margin-bottom:1rem;font-weight:650}
 .spain-intro h3,.spain-archive h3 {margin:.5rem 0 1rem}
 .spain-archive {grid-column:1/-1;border-top:1px solid #98647755;padding-top:2rem}
 .dates {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 1.5rem;align-items:start}
-#espana .dates details {background:var(--paper);padding:0 clamp(1rem,2.4vw,2rem);border:0;border-radius:1rem;box-shadow:0 .6rem 1.4rem #4a172609}
-.dates summary {color:var(--accent);font-size:1.05rem}
 .dates ol {list-style:none;padding:0;margin:0}
 .dates p {font-size:.94rem;margin-bottom:.75rem}
 .dates li {border-top:1px solid var(--line);display:flex;align-items:center;gap:1rem}
@@ -73,7 +63,6 @@
     .duo-cover>img {mask-image:linear-gradient(#000 58%,transparent);height:auto}
     .duo-cover>div {position:relative;text-align:center;padding:0 var(--gutter) 2rem;margin-top:-1.6rem}
     .duo-cover h1 img {margin:auto}
-    .duo-title {margin:.6rem 0 1.3rem}
     #historia,#premios,#giras,#espana,.records li:not([hidden]) {grid-template-columns:100%;gap:1.4rem}
     .duo dl,.tracks {display:block}
     .duo dt {font-weight:650;margin-top:.8rem}
@@ -87,7 +76,7 @@
     .duo-nav a {font-size:.92rem}
 }
 @media(max-width:380px){.reel>div {grid-template-columns:1fr}}
-.duo .duo-next p:not(.eyebrow),#premios details p {color:var(--paper)}
+.duo .duo-next p:not(.eyebrow) {color:var(--paper)}
 .duo .reel .play-film[data-caption]::after {display:none}
 .duo .reel .play-film span {font-family:Arial,sans-serif}
 .duo .years:not([hidden]) {display:flex;position:relative;overflow-x:auto;padding:.45rem;gap:.6rem;scrollbar-width:thin}
@@ -95,29 +84,20 @@
 .years img {width:100%;height:auto;aspect-ratio:1;border-radius:.45rem;margin-bottom:.3rem}
 .record-controls:not([hidden]) {display:flex;align-items:center;justify-content:center;text-align:center;gap:1rem;margin-top:1rem;font-weight:600}
 .record-controls button {border:1px solid var(--accent);border-radius:50%;background:var(--paper);color:var(--accent);font-size:1.35rem;flex:0 0 44px;height:44px;cursor:pointer}
-.memories {background:var(--rose)}
-.memories-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem;margin:2rem 0}
-.memories-grid img {width:auto;max-height:12rem;margin:auto;border-radius:.65rem}
-.memories-grid figure {text-align:center;align-content:center}
-.memories summary,#milestone {color:var(--accent);font-weight:650}
-.memories li {margin-bottom:.65rem}
+
 .duo {background:#faf6f0;--accent:#54162d;--rose:#f2e7df;--deep:#29111e;--gold:#e7c595}
 .duo :is(section,[id]) {scroll-margin-top:calc(var(--top,70px) + 60px)}
 .duo .section {padding-block:clamp(2rem,4.2vw,4rem)}
 .duo-cover h1 img {width:min(72%,18rem)}
-.duo-title {font-size:clamp(2.15rem,4.3vw,5rem);margin:.6rem 0}
 .duo-cover p+p {margin:0 auto 1.2rem;max-width:38ch;color:#fff4ea}
 .duo-cover a {padding:.72rem 1rem}
 .duo-cover a+a {background:none;border:1px solid;color:#fff}
-.numbers,.duo-nav,.eras,.tourcards,.paths {display:flex;align-items:center;gap:1rem}
-.numbers {background:#29111e;color:#f4d5ac;justify-content:center;gap:4vw;padding:1rem 3%;font:clamp(.85rem,2vw,1.35rem) Georgia;text-align:center}
+.duo-nav,.tourcards,.paths {display:flex;align-items:center;gap:1rem}
 .duo-nav {position:sticky;top:var(--top,68px);z-index:10;justify-content:center;gap:5vw;padding:0;background:#faf6f0fa;border-bottom:1px solid var(--line)}
 .duo-nav a {border-bottom:3px solid transparent}
 .duo-nav [aria-current] {border-color:#a5683f;color:#752747}
 #historia,#espana {display:block}
-.eras,.tourcards,.duo .reel>div {position:relative;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:.6rem}
-.eras button {flex:none;cursor:pointer;background:none;font:600 .96rem system-ui;padding:.75rem .45rem;border:0;border-bottom:2px solid #cab19f;color:var(--accent)}
-.eras [aria-pressed=true] {border-color:#71283b;background:#f2e7df}
+.tourcards,.duo .reel>div {position:relative;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:.6rem}
 .era:not([hidden]) {display:grid;grid-template-columns: minmax(10rem,22%) 1fr;gap:5%;align-items:center;margin:1.2rem 0;max-width:56rem}
 .era img,#premios img {width:100%;height:auto;max-height:14rem;object-fit:contain;border-radius:.5rem}
 .era h3,#giras h3 {font:1.65rem Georgia;margin-bottom:.6rem}
@@ -178,7 +158,6 @@
 #discografia {position:relative}
 .duo .years button {flex-basis:clamp(4rem,8vw,6rem)}
 #discografia .records {min-height:20rem}
-.duo .eras {gap:clamp(.65rem,2vw,2rem)}
 @media(max-width:760px){
  #giras .tourcards>* {flex-basis:78%}
  .duo .tourcards {margin-block:.75rem}
@@ -189,7 +168,6 @@
  .duo .section {padding-block:1.55rem}
  .duo #premios figure {margin:.8rem 0}
  .duo #premios img {width:4.5rem}
- .duo #premios summary {padding-block:.8rem}
  .duo .album-info .watch:not([hidden]) {margin:.5rem 0 0 .45rem}
 }
 .tourcards .no-photo {background:#532338;color:white;padding:1rem;border-radius:1rem;align-content:center}
@@ -197,7 +175,7 @@
 .films-toggle {justify-self:start;display:block;padding:.7rem 1rem;background:#54162d;color:#fff;border:0;border-radius:2rem;font:600 .94rem system-ui;cursor:pointer;margin-top:.7rem}
 .duo .reel .play-film[data-caption] span {font-family:Arial,sans-serif}
 .duo .reel .play-film[data-caption] {grid-template-rows:1fr 1fr}
-.duo-nav a:focus-visible,.eras button:focus-visible {outline:2px solid #54162d;outline-offset:-3px}
+.duo-nav a:focus-visible,.stepper button:focus-visible {outline:2px solid #54162d;outline-offset:-3px}
 
 /* Lectura y navegación del dúo */
 .duo .duo-cover {background:#23152c}
@@ -229,3 +207,20 @@
     .duo .duo-nav {justify-content:space-evenly;gap:0}
     .duo .duo-cover>div {padding-bottom:2rem}
 }
+.era-dots {display:flex;justify-content:center;gap:.42rem;margin-top:.4rem}
+.era-dots>* {width:.45rem;height:.45rem;background:#ccb2ad;border-radius:100%}
+.era-dots b {background:#72213d}
+.duo .years button[aria-pressed=true] {background:#fff9f3;color:#63243d;box-shadow:inset 0 0 0 2px #78203d;border-radius:.65rem}
+.duo .era img {max-height:17rem}
+.duo .recent-shows {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin-block:1rem}
+.recent-shows a {padding:.92rem;background:#fffaf5;color:#631e39;border-radius:.7rem;text-decoration:none;font-size:.92rem}
+.recent-shows b {display:block;font:1.45rem Georgia;margin-bottom:.3rem}
+.recent-shows a:hover b {text-decoration:underline}
+.memoir nav a {display:inline-flex;align-items:center;min-height:44px}
+.memoir figure {display:flex;align-items:center;gap:1.2rem;margin:1.5rem 0;background:#f6e8df;padding:1rem;border-radius:1rem}
+.memoir figure img {width:40%;height:auto;border-radius:.6rem}
+.memoir figcaption {line-height:1.5}
+.memoir h3,.memoir figcaption strong {color:#7a2241}
+.memoir li::marker {color:#9e6142}
+.memoir #fechas li a {font-weight:650}
+@media(max-width:420px){.memoir figure{display:block}.memoir figure img{width:100%;margin-bottom:.75rem}.memoir nav{gap:.65rem}}

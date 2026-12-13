@@ -65,3 +65,11 @@
 .related .report {padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .related .report strong {line-height:1.2}
 @media(max-width:390px){.story-share strong {position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
+.story>header h1 {text-wrap:balance;line-height:1.08;margin-block:.6rem 1.15rem}
+.story>header .byline {line-height:1.6;margin-bottom:1.55rem}
+.story>.radio,.story>img,.story>.film-cover {border-radius:.9rem;overflow:hidden}
+.story .story-share svg {width:20px;height:20px}
+.story .related-grid .report {display:grid;grid-template-columns:30% 1fr;gap:.8rem;align-items:center}
+.story .related-grid .report img {aspect-ratio:1.3;object-fit:cover}
+.story .related-grid .report strong {font-size:1.08rem;line-height:1.25}
+@media(max-width:700px){.story .related-grid {grid-template-columns:1fr}}

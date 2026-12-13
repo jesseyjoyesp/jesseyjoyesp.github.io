@@ -43,3 +43,15 @@
 #news-count{min-height:1.55rem}
 .calendar-page .concert .date-actions a{background:transparent;color:#73243f;padding:.6rem 0;font:600 .85rem system-ui;min-width:auto;width:auto}
 .calendar-page .concert .date-actions button[aria-pressed=true]{color:#73243f;font-weight:700}
+.header.compact {padding-block:.35rem}
+.header.compact .logo img {max-height:42px;width:auto;max-width:100%}
+.to-top:not([hidden]) {font-size:1.1rem;background:#fffaf5;color:#711b3a;border:1px solid #e6cdc8}
+:where(a,button,summary):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+.music-nav a[aria-current],.memoir nav a[aria-current] {text-decoration:underline;text-underline-offset:.4em}
+@media(max-width:68rem){
+ .header .menu-toggle[aria-expanded=true]+.navigation {gap:.4rem 1rem;max-height:72dvh;overflow-y:auto}
+ .header .navigation :is(a,summary,button) {min-height:44px;align-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .primary-button,.secondary-button,.artist-card,.recent-shows a,.event-card,.report,.story-action {transition:background-color .2s,color .2s,box-shadow .2s}
+}

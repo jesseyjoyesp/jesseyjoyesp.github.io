@@ -10,14 +10,14 @@
     <meta property="og:image" content="https://jesseyjoyesp.github.io/compartir-club.jpg">
 
     <link rel="icon" href="images/icono-club.svg?v=2" type="image/svg+xml">
-    <script src="js/script.js?v=210332a82" defer></script>
-    <script defer src="js/club.js?v=88a215109"></script>
+    <script src="js/script.js?v=f8f786aef" defer></script>
+    <script defer src="js/club.js?v=9ecb5e284"></script>
     <!-- club:start -->
     <link rel="stylesheet" href="css/base.css?v=6bb199013">
     <link rel="stylesheet" href="css/archivo.css?v=ba7b43a6e">
-    <link rel="stylesheet" href="css/club.css?v=c2d5c4e29">
+    <link rel="stylesheet" href="css/club.css?v=9ca9a171a">
     <link rel="stylesheet" href="css/interfaz.css?v=1f2a3cb0d">
-    <link rel="stylesheet" href="css/comun.css?v=305ab5cce">
+    <link rel="stylesheet" href="css/comun.css?v=b56042633">
     <meta property="og:url" content="https://jesseyjoyesp.github.io/novedades.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Un Besito Más España">
@@ -71,6 +71,18 @@
             const options=[...filters.querySelectorAll('button')];
             const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
             const reports=[...document.querySelectorAll('.archive .report')];
+            const more=document.createElement('button');
+            more.className='primary-button';
+            more.type='button';
+            more.textContent='Ver más noticias';
+            reports.at(-1).after(more);
+            let limit=6;
+            more.onclick=()=>{
+                const next=limit;
+                limit+=6;
+                updateNews();
+                reports.filter(a=>!a.hidden)[next]?.focus();
+            };
             function updateNews(){
                 const current=options.find(b=>b.getAttribute('aria-pressed')==='true');
                 const url=new URL(location.href);
@@ -84,15 +96,17 @@
                     item.hidden=(current!==options[0] && item.dataset.category!==current.textContent)
                         || (artist.value!=='' && artist.value!==item.dataset.act)
                         || !clean(item.textContent).includes(clean(search.value));
-                    if(!item.hidden) count++;
+                    if(!item.hidden)item.hidden=++count>limit;
                 }
+                more.hidden=count<=limit;
                 document.querySelector('#news-count').textContent=count ? count+(count===1?' noticia':' noticias') : 'Sin coincidencias. Cambia la búsqueda o los filtros.';
             }
             options.forEach(b=>b.onclick=()=>{
+                limit=6;
                 options.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
                 updateNews();
             });
-            search.oninput=artist.onchange=updateNews;
+            search.oninput=artist.onchange=()=>{limit=6;updateNews()};
             filters.hidden=document.querySelector('#news-tools').hidden=false;
             const params=new URLSearchParams(location.search);
             search.value=params.get('q')||'';

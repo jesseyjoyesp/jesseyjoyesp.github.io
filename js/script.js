@@ -101,6 +101,13 @@ function setupConcertCalendar() {
         function refresh() {
             datesByZone.clear();
             const upcoming = rows.filter(isUpcoming).slice(0,3);
+            if(!artist)for(const row of upcoming){
+                const time=row.querySelector('time');
+                const link=row.querySelector('a');
+                time.setAttribute('aria-label',time.dateTime);
+                time.textContent=time.textContent.split(' ').slice(0,2).join(' ');
+                link.firstChild.textContent=({anuncio:'Anuncio',venta:'Entradas',agotado:'Agotadas',preventa:'Preventa',pendiente:'Próximamente'})[row.dataset.status]||link.firstChild.textContent;
+            }
             if (preview.dataset.tour) {
                 for (const row of upcoming) {
                     const details = row.querySelector('p');

@@ -87,7 +87,6 @@
     .calendar-page .concert-calendar { padding-top:1rem; }
 }
 .agenda-tools {padding:1rem 0;color:var(--ink);font-size:.95rem}
-.agenda-tools summary {padding:.9rem 0;cursor:pointer;font-weight:650;color:var(--wine)}
 .agenda-tools select {font:inherit;max-width:100%;padding:.6rem;border-radius:.6rem;color:var(--ink);background:white}
 .planner-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem;align-items:center}
 .days {display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center;margin-top:1rem}
@@ -111,7 +110,6 @@
 .more-filters>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .calendar-page .month-heading button {text-transform:none}
 @media(min-width:60rem){
- .more-filters summary {display:none}
 }
 @media(max-width:59.99rem){
  .calendar-filters label.city-search {grid-column:1/-1}
@@ -121,8 +119,6 @@
 .calendar-page .more-filters summary {display:list-item}
 .calendar-page .more-filters .favorite-filter {margin-block:.7rem}
 .calendar-page .calendar-filter-status {min-height:0;gap:.45rem;flex-wrap:wrap}
-.calendar-page .date-extra summary {cursor:pointer;color:var(--wine);font:600 .86rem system-ui;padding:.55rem 0}
-.calendar-page .date-extra {margin-top:.15rem}
 .calendar-page .concert .date-extra .date-actions {gap:.3rem 1rem}
 .calendar-page .archive-note {margin:2rem 0;font-size:.95rem;line-height:1.6}
 .calendar-page .agenda-tools {margin-block:.3rem}
@@ -131,3 +127,40 @@
 .calendar-page .month-heading button span{text-align:left}
 .calendar-page .month-heading button small{display:block;font-weight:400;margin-top:.18rem;letter-spacing:normal}
 .calendar-page .concert .performer[hidden]{display:none}
+
+/* Reservar el espacio de la agenda mientras se organizan los meses. */
+.agenda-loading,.concert-calendar.grid-view .concert-year {display:none}
+@media (scripting:enabled) {
+ .concert-calendar:not(.ready) .agenda-loading {
+    display:block;position:absolute;color:var(--wine);font-weight:600;
+    animation:retirar 0s 4s forwards;
+ }
+ .concert-calendar:not(.ready) .concert-year {visibility:hidden;animation:mostrar 0s 4s forwards}
+}
+@keyframes mostrar {to{visibility:visible}}
+@keyframes retirar {to{visibility:hidden}}
+.calendar-page .calendar-filters {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.45rem 1rem}
+.calendar-page .calendar-filters .city-search {grid-column:1}
+.calendar-page .more-filters {grid-column:2}
+.calendar-page .more-filters[open] {grid-column:1/-1}
+.calendar-page .more-filters summary {min-height:44px}
+.calendar-page .views:not([hidden]) {display:flex;gap:.25rem;flex-wrap:wrap}
+.calendar-page .views button {min-height:44px;padding:.5rem 1rem;background:transparent;color:var(--wine);font-size:.875rem}
+.calendar-page .views [aria-pressed=true] {background:var(--wine);color:white}
+.calendar-page #planner:not([hidden]) {margin-top:1rem}
+.calendar-page .concert {position:relative}
+.calendar-page .date-extra summary {list-style:none}
+.date-extra summary::-webkit-details-marker {display:none}
+.calendar-page .date-extra[open] summary {background:#f4e3df;border-radius:50%}
+.calendar-page .concert .date-extra {margin:0}
+.calendar-page .date-extra summary {position:absolute;right:0;top:50%;transform:translateY(-50%);cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:44px;letter-spacing:.14em}
+.calendar-page .concert-list .concert:not([hidden]) {padding-right:3rem}
+.calendar-page .concert .date-actions {padding-block:.4rem}
+.calendar-page .date-actions button {min-height:44px}
+@media(max-width:44rem){
+ .calendar-page .concert-list .concert:not([hidden]) {column-gap:.6rem;grid-template-columns:3rem minmax(0,1fr)}
+ .calendar-page .concert time {padding-right:.55rem}
+ .calendar-page .concert h3 {font-size:1.16rem}
+ .calendar-page .concert a {font-size:.82rem}
+ .calendar-page .calendar-filter-status {font-size:.82rem}
+}

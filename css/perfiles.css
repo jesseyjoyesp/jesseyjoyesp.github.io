@@ -12,3 +12,9 @@
 .project-page--supernovas #agenda:has(.mini-tour:empty) h2 {font-size:1.6rem}
 .project-page--supernovas #agenda:has(.mini-tour:empty) .music-button {display:none}
 .project-page--supernovas #agenda:has(.mini-tour:empty) .live-jump {display:inline-block;color:var(--project-accent);padding:.6rem 0}
+.music-nav {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(.6rem,2.2vw,1.8rem)}
+.music-nav a {min-height:44px;display:inline-flex;align-items:center}
+.project-page--supernovas #agenda {padding-block:2rem}
+.project-page--supernovas #agenda .mini-tour:empty {display:none}
+.project-page--supernovas .play-film[data-caption] {color:white}
+@media(max-width:520px){.music-nav a {font-size:.82rem}}

@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const extra=document.createElement('details');
         extra.className='date-extra';
         const label=document.createElement('summary');
-        label.textContent='Más opciones';
+        label.textContent='•••';label.title='Más opciones';
         label.setAttribute('aria-label','Más opciones · '+place+' · '+day);
         extra.append(label,actions);
         row.querySelector('div').append(extra);
@@ -173,7 +173,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const only=favorites.firstChild;
     const fields = [country,artist,season,month,search];
     const expanded = new Map();
+    const views=document.querySelector('.views');
+    const planner=document.querySelector('#planner');
+    const calendar=document.querySelector('.concert-calendar');
+    let calendarView=false;
+    let currentEvents=[];
+    function setView(grid){
+        calendarView=grid;
+        calendar.classList.toggle('grid-view',grid);
+        planner.hidden=!grid;
+        [...views.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===Number(grid))));
+        if(grid)renderPlanner(currentEvents,focusDate,months);
+    }
+    views.children[0].onclick=()=>setView(false);
+    views.children[1].onclick=()=>setView(true);
     function focusDate(row) {
+        setView(false);
         const panel = row.closest('ol');
         let marker = row.previousElementSibling;
         while (marker && !marker.matches('.month-heading')) marker = marker.previousElementSibling;
@@ -250,12 +265,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 text.hidden=!text.textContent;
                 row.querySelector('.performer').hidden=!!shared;
             }
-            const open = !!query || !!month.value || (expanded.get(key) ?? index < 1);
+            const open = !!query || only.checked || !!month.value || (expanded.get(key) ?? index < 1);
             if (!open) toggle.click();
             toggle.addEventListener('click',()=>expanded.set(key,toggle.getAttribute('aria-expanded')==='true'));
             index++;
         }
-        renderPlanner(matchesList, focusDate, months);
+        currentEvents=matchesList;
+        views.hidden=!total;
+        setView(calendarView && total>0);
         first?.classList.add('nearest');
         const artistEmpty = artist.value && !groups.some(group => group.concerts.some(c => c.artist === artist.value));
         const empty = artistEmpty ? 'Por ahora no hay próximas fechas de ' + artist.selectedOptions[0].textContent + '. Consulta la agenda completa.' : 'No hay conciertos con estos filtros. Prueba otro mes o ciudad.';
@@ -297,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(filterDates);
     });
     filterDates();
+    calendar.classList.add('ready');
     function visitDate() {
         if (!location.hash.startsWith('#c-')) return;
         const target = document.getElementById(location.hash.slice(1));
