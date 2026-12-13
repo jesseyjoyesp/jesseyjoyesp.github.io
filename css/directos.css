@@ -42,3 +42,35 @@ body:has(.visor[open]) {overflow:hidden}
 .show-name b {font:1.5rem Georgia}
 .show-name:hover b {text-decoration:underline}
 .adjacent {justify-content:space-between;margin-top:1rem}
+.recap .kind {color:#772641;font-weight:650;font-size:.95rem}
+.recap h3 {margin:1.55rem 0 .85rem;font:normal clamp(1.3rem,3vw,1.75rem) Georgia,serif}
+.recordings {margin:1.6rem 0;min-width:0}
+.media-list {position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem;max-height:21rem;overflow:auto;scrollbar-color:#916879 #f7ede5;padding:3px}
+.media-list a {display:grid;align-content:center;position:relative;min-height:4.7rem;border:1px solid #e6d2ca;border-radius:.75rem;padding:.8rem 2.4rem .8rem 1rem;background:#fff;text-decoration:none;line-height:1.35}
+.media-list a::after {position:absolute;content:'›';font:1.7rem Georgia;right:1rem;top:calc(50% - 1rem)}
+.media-list a:hover,.media-list a[aria-current] {background:#f6e5de;border-color:#873851}
+.media-list small,.player-panel small {display:block;margin-top:.35rem;color:#66454c}
+.player-panel {scroll-margin-top:6rem;text-align:center;padding:1rem .5rem;margin-bottom:.75rem;border-radius:.9rem;background:#f4e8e0}
+.player-panel button {cursor:pointer;background:#591c30;color:#fff;border:0;border-radius:2rem;padding:.6rem 1rem;min-height:44px;font:inherit}
+.player-panel>button {display:block;margin-left:auto}
+.player-panel h4 {font:1.3rem Georgia;margin:.4rem 0 1rem}
+.player-panel :is(iframe,video) {display:block;margin:auto;border:0;width:100%;aspect-ratio:16/9;background:#191016}
+.player-panel:is([data-site="Instagram"],[data-site="Threads"],[data-site="Facebook"]) iframe {max-width:28rem;aspect-ratio:auto;height:min(75dvh,44rem);min-height:22rem;background:white}
+.player-panel>a {display:inline-block;padding:.65rem}
+.player-panel .adjacent {margin:0 auto;max-width:28rem}
+.recap .fotos:has(>a:nth-child(12)) {grid-template-columns:repeat(auto-fit,minmax(min(42%,11rem),1fr));max-height:70dvh;overflow:auto}
+.fotos a:only-child img {height:auto}
+@media(max-width:420px) {
+ .player-panel {margin-inline:-.9rem}
+ .filters label {min-width:0;flex-basis:100%}
+ .filters select {max-width:100%}
+ .media-list a {font-size:.95rem}
+}
+.filters select {width:100%;min-width:0}
+.filters label {flex:1 1 11rem;min-width:0}
+#agenda-duo>p:first-child {margin:0 0 1.6rem;line-height:1.55;max-width:65ch}
+@media(max-width:460px){
+ .filters label {flex-basis:40%}
+ .filters label:last-of-type {flex-basis:100%}
+}
+.player-panel .adjacent {margin-bottom:.75rem}
