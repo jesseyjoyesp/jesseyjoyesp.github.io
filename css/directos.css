@@ -27,3 +27,18 @@ body:has(.visor[open]) {overflow:hidden}
 .visor .cerrar {display:block;margin:0 0 .4rem auto}
 .visor div {display:flex;align-items:center;justify-content:center;gap:1.4rem;margin:.5rem auto}
 .visor a {color:inherit;text-decoration:underline;font-size:.9rem}
+.memoria {padding-top:3rem}
+.filters,.adjacent {display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}
+.filters label {display:grid;gap:.3rem;font-weight:600;flex:1}
+.filters select,.filters button {font:inherit;border:1px solid #98586b;padding:.7rem;border-radius:.6rem;background:#fffaf4;color:#54162d;cursor:pointer}
+#agenda-duo [role=status] {margin:1rem 0}
+.shows {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem}
+.shows>div:not([hidden]) {display:flex;flex-direction:column;background:#fffaf4;border:1px solid #e8d8d1;border-radius:1rem;overflow:hidden}
+.shows img {width:100%;aspect-ratio:1.5;object-fit:cover}
+.shows figure {margin:auto;padding:.6rem;text-align:center;font-size:.8rem}
+.shows .getty a {color:#54162d!important}
+.shows .show-name {display:grid;gap:.45rem;padding:1.2rem;text-decoration:none;margin-top:auto;border-top:1px solid #eee0d5}
+.show-name:only-child {background:#54162d;color:#fff4df;min-height:16rem;align-content:center;flex:1}
+.show-name b {font:1.5rem Georgia}
+.show-name:hover b {text-decoration:underline}
+.adjacent {justify-content:space-between;margin-top:1rem}
