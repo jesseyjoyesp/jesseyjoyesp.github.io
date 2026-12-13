@@ -83,14 +83,20 @@ document.addEventListener('DOMContentLoaded', () => {
             copy.onclick=()=>shareLink(url.href,performer,copy);
             actions.append(copy);
         }
-        row.querySelector('div').append(actions);
+        const extra=document.createElement('details');
+        extra.className='date-extra';
+        const label=document.createElement('summary');
+        label.textContent='Más opciones';
+        label.setAttribute('aria-label','Más opciones · '+place+' · '+day);
+        extra.append(label,actions);
+        row.querySelector('div').append(extra);
     }
     const bar = document.querySelector('[data-filters]');
     const form = bar.querySelector('form');
     const country = form.elements.pais;
     const month = form.elements.mes;
     const season = form.elements.temporada;
-    const coming = form.querySelector('.coming');
+
     const search = form.elements.buscar;
     const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const months = new Map();
@@ -134,6 +140,12 @@ document.addEventListener('DOMContentLoaded', () => {
             badge.textContent = row.querySelector('strong').textContent;
             details.textContent = details.textContent.trim().split(' · ').filter(item => !['Jesse and the Supernovas','&Joy','Joy Huerta','Jesse & Joy'].includes(item)).join(' · ');
             details.after(badge);
+            const tour=details.textContent.split(' · ').find(part=>['El amor de México','The Christmas Edition'].includes(part));
+            if(tour){
+                row.dataset.tour=tour;
+                row.dataset.program=badge.textContent+' · '+tour;
+                row.dataset.details=details.textContent;
+            }
             return {
                 month: key,
                 text: normalize(content + ' ' + row.dataset.alias),
@@ -157,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const favorites=document.createElement('label');
     favorites.className='favorite-filter';
     favorites.innerHTML='<input type="checkbox"> Solo mis favoritos';
-    form.append(favorites);
+    form.querySelector('.more-filters').append(favorites);
     const only=favorites.firstChild;
     const fields = [country,artist,season,month,search];
     const expanded = new Map();
@@ -222,27 +234,35 @@ document.addEventListener('DOMContentLoaded', () => {
         let index = 0;
         for (const [key,{toggle,batch}] of batches) {
             setupMonth(toggle, months.get(key) + ' · ' + batch.length, batch);
-            const open = !!query || !!month.value || (expanded.get(key) ?? index < 2);
+            const program=batch[0].dataset.program;
+            const shared=program && batch.every(row=>row.dataset.program===program);
+            if(shared){
+                const heading=document.createElement('span');
+                const subtitle=document.createElement('small');
+                subtitle.textContent=program;
+                heading.append(toggle.textContent,subtitle);
+                toggle.replaceChildren(heading);
+            }
+            for(const row of batch){
+                if(!row.dataset.program)continue;
+                const text=row.querySelector('p');
+                text.textContent=shared?row.dataset.details.split(' · ').filter(part=>part!==row.dataset.tour).join(' · '):row.dataset.details;
+                text.hidden=!text.textContent;
+                row.querySelector('.performer').hidden=!!shared;
+            }
+            const open = !!query || !!month.value || (expanded.get(key) ?? index < 1);
             if (!open) toggle.click();
             toggle.addEventListener('click',()=>expanded.set(key,toggle.getAttribute('aria-expanded')==='true'));
             index++;
         }
         renderPlanner(matchesList, focusDate, months);
-        coming.hidden = !first;
-        if (first) {
-            first.classList.add('nearest');
-            const days = Number(first.dataset.days);
-            const when = days === 0 ? 'Hoy' : days === 1 ? 'Mañana' : 'En ' + days + ' días';
-            coming.textContent = when + ' · ' + first.querySelector('h3').textContent;
-            const ticket=first.querySelector(':scope > a').cloneNode(true);
-            coming.append(' · ',first.querySelector('time').getAttribute('aria-label'),' · ',ticket);
-        }
+        first?.classList.add('nearest');
         const artistEmpty = artist.value && !groups.some(group => group.concerts.some(c => c.artist === artist.value));
         const empty = artistEmpty ? 'Por ahora no hay próximas fechas de ' + artist.selectedOptions[0].textContent + '. Consulta la agenda completa.' : 'No hay conciertos con estos filtros. Prueba otro mes o ciudad.';
         summary.textContent = total === 0 ? empty :
             total === 1 ? '1 concierto' : total + ' conciertos';
-        const tour=matchesList.filter(c=>c.row.textContent.includes('El amor de México')).length;
-        if(tour && total===tour+1 && matchesList.some(c=>c.row.textContent.includes('Christmas Edition')))
+        const tour=matchesList.filter(c=>c.row.dataset.tour==='El amor de México').length;
+        if(tour && total===tour+1 && matchesList.some(c=>c.row.dataset.tour==='The Christmas Edition'))
             summary.textContent=total+' citas · '+tour+' de El amor de México y una actuación navideña';
         reset.hidden = !season.value && !country.value && !artist.value && !month.value && !search.value && !only.checked;
     }
@@ -261,10 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (value && (field===search || [...field.options].some(o=>o.value===value))) field.value = value;
     }
     const more = form.querySelector('.more-filters');
-    const wide = matchMedia('(min-width: 60rem)');
-    const syncFilters = () => { more.open=wide.matches || fields.some(f=>f!==search && f.value); };
-    syncFilters();
-    wide.addEventListener('change',syncFilters);
+    more.open=fields.some(f=>f!==search && f.value);
     bar.hidden = !groups.length;
     form.addEventListener('submit', event => event.preventDefault());
     search.addEventListener('input', filterDates);

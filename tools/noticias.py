@@ -65,7 +65,7 @@ years=[]
 for year,events in groupby(shows,lambda c:c['fecha'][:4]):
     rows='\n'.join(map(concert,events))
     years.append(f'<section class="concert-year" aria-labelledby="concert-year-{year}"><h2 id="concert-year-{year}">{year}</h2><ol class="concert-list">{rows}</ol></section>')
-pages['conciertos']=replace(pages['conciertos'],'(?:<section class="concert-year"|<!-- sin fechas -->).*?(?=<p class="concert-more")','\n'.join(years or ['<!-- sin fechas -->'])+'\n')
+pages['conciertos']=replace(pages['conciertos'],'(?:<section class="concert-year"|<!-- sin fechas -->).*?(?=<div class="archive-note")','\n'.join(years or ['<!-- sin fechas -->'])+'\n')
 for page,artist in [('index',''),('joy','joy'),('jesse','supernovas')]:
     events=[c for c in shows if (not artist or c['artista']==artist) and (page!='joy' or 'El amor de México' in c['detalle']) and date.fromisoformat(c['fecha'])>=today(c)]
     active=[concert(c) for c in events[:3]]

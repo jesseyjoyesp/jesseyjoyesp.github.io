@@ -118,3 +118,16 @@
  .more-filters:has(label[hidden]) label:last-child {grid-column:1/-1}
 }
 @media(max-width:310px){.more-filters>div {grid-template-columns:1fr}}
+.calendar-page .more-filters summary {display:list-item}
+.calendar-page .more-filters .favorite-filter {margin-block:.7rem}
+.calendar-page .calendar-filter-status {min-height:0;gap:.45rem;flex-wrap:wrap}
+.calendar-page .date-extra summary {cursor:pointer;color:var(--wine);font:600 .86rem system-ui;padding:.55rem 0}
+.calendar-page .date-extra {margin-top:.15rem}
+.calendar-page .concert .date-extra .date-actions {gap:.3rem 1rem}
+.calendar-page .archive-note {margin:2rem 0;font-size:.95rem;line-height:1.6}
+.calendar-page .agenda-tools {margin-block:.3rem}
+.calendar-page .concert .performer {background:none;padding:0;color:var(--wine)}
+.calendar-page .concert .date-extra a::after {display:none}
+.calendar-page .month-heading button span{text-align:left}
+.calendar-page .month-heading button small{display:block;font-weight:400;margin-top:.18rem;letter-spacing:normal}
+.calendar-page .concert .performer[hidden]{display:none}

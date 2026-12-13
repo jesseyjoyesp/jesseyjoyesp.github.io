@@ -312,3 +312,19 @@
  .club-home .duo-feature .duo-story {grid-template-columns:1fr;gap:1.15rem}
  .club-home .duo-story h2 {margin:.3rem 0 .6rem}
 }
+
+/* El contenedor de la foto ocupa todo el ancho, sin márgenes negativos. */
+@media(max-width:56rem){
+    .club-home #conciertos {padding:0 0 1.6rem}
+    .club-home #conciertos .concert-background {
+        margin:0;width:100%;max-width:none;
+        mask-image:linear-gradient(#000 66%,transparent);
+    }
+    .club-home #conciertos .concert-background img {width:100%;height:100%;max-width:none;display:block}
+    #conciertos .concert-home-content {padding:0 clamp(1rem,5vw,2rem)}
+    #conciertos .concert-credit {padding-inline:1rem}
+    .club-home #conciertos .next-date:not([hidden]) {background:none;color:var(--concert-gold);padding:0;margin:.8rem 0 0;font-weight:500}
+    #conciertos .concert-list {margin-top:1rem}
+}
+.club-home #nosotros .participa,.club-home #nosotros .participa .section {background:transparent}
+.club-home #nosotros .participa .weekly-inner {border:0;padding-top:0}
