@@ -59,15 +59,11 @@
     }
     const cards=[...index.querySelectorAll('.event-card')];
     for(const card of cards){
-        const img=card.querySelector('img');
+        const img=card.querySelector('img[data-backup]');
         if(!img)continue;
         function fallback(){
-            const poster=document.createElement('span');
-            poster.className='poster';
-            poster.textContent=card.dataset.city;
-            const year=document.createElement('em');
-            year.textContent=card.dataset.year;
-            poster.append(year);img.replaceWith(poster);
+            img.nextElementSibling.textContent=img.dataset.credit;
+            img.src=img.dataset.backup;
         }
         if(img.complete&&!img.naturalWidth)fallback();
         else img.addEventListener('error',fallback,{once:true});
@@ -98,7 +94,7 @@
         let count=0;
         for(const a of cards){
             const matches=(!year.value||year.value===a.dataset.year)&&(!city.value||city.value===a.dataset.city)&&
-                (!format.value||a.dataset.format.split(' ').includes(format.value))&&clean(a.innerText||a.textContent).includes(clean(search.value.trim()));
+                (!format.value||a.dataset.format.split(' ').includes(format.value))&&clean(a.lastElementChild.textContent).includes(clean(search.value.trim()));
             a.hidden=!matches||++count>limit;
         }
         more.hidden=count<=limit;
