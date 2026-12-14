@@ -59,18 +59,17 @@
     }
     const cards=[...index.querySelectorAll('.event-card')];
     for(const card of cards){
-        const img=card.querySelector('img[data-backup]');
+        const img=card.querySelector('.event-photo img');
         if(!img)continue;
         function fallback(){
-            img.nextElementSibling.textContent=img.dataset.credit;
-            img.src=img.dataset.backup;
+            img.parentElement.replaceWith(img.previousElementSibling);
         }
         if(img.complete&&!img.naturalWidth)fallback();
         else img.addEventListener('error',fallback,{once:true});
     }
     function legacy(){
         const card=cards.find(a=>location.hash==='#'+a.id);
-        if(card)location.replace(card.href);
+        if(card)location.replace(card.querySelector('.open-event').href);
     }
     window.addEventListener('hashchange',legacy);
     legacy();
@@ -106,7 +105,7 @@
     index.querySelector('.filters button').onclick=()=>{fields.forEach(el=>el.value='');update()};
     more.onclick=()=>{
         const next=cards.filter(a=>!a.hidden).length;
-        limit+=8;render();cards.filter(a=>!a.hidden)[next]?.focus();
+        limit+=8;render();cards.filter(a=>!a.hidden)[next]?.querySelector('.open-event').focus();
     };
     for(const a of cards)a.addEventListener('click',()=>{
         try{sessionStorage.setItem(storageKey,JSON.stringify({query:location.search||'?limit=8',id:a.id}))}catch{}
@@ -115,7 +114,7 @@
     try{
         const saved=JSON.parse(sessionStorage.getItem(storageKey));
         if(saved && location.search===saved.query && document.referrer.startsWith(location.origin+'/directo-')){
-            document.getElementById(saved.id)?.focus();
+            document.getElementById(saved.id)?.querySelector('.open-event').focus();
         }
     }catch{}
     const positions={'Madrid':[48,42],'Valladolid':[38,24],'Barcelona':[87,28],'Valencia':[72,55],'Alcalá de Guadaíra':[37,77],'Sevilla':[26,71],'Breña Alta':[8,91],'La Laguna':[20,91],'Santa Cruz de Tenerife':[32,91]};
