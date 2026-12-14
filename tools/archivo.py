@@ -8,6 +8,7 @@ def plain(value):
 
 # La portada solo puede proceder de la propia ficha.
 covers={
+    '2017-09-08':(0,'Publicada por Joy Huerta · Facebook'),
     '2026-11-12':(0,'Sonia Ochoa · PhotoShows'),
     '2017-09-10':(4,'WowssipWorld'),
     '2017-09-09':(0,'MyiPop'),
@@ -67,7 +68,7 @@ def build(pages, root):
         start=re.sub('<title>.*?</title>',lambda m:'<title>'+full+' | Un Besito Más España</title>',prefix)
         start=re.sub('<meta name="description".*?>',lambda m:f'<meta name="description" content="{desc}">',start)
         start=start.replace(root+'directos-espana.html',root+slug+'.html')
-        start=start.replace(root+'compartir-club.jpg',image[1] if image else root+'compartir-agenda.jpg')
+        start=start.replace(root+'compartir-club.jpg',(image[1] if image[1].startswith("http") else root+image[1]) if image else root+'compartir-agenda.jpg')
         start=start[:start.index('<a href="jesse-y-joy.html#conciertos-espana">')]
         start+='<a href="directos-espana.html" data-return>← Archivo de España</a>'
         a=a.replace('<h2>','<h1>').replace('</h2>','</h1>')
