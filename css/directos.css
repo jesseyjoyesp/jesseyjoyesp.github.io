@@ -89,4 +89,7 @@ body:has(.visor[open]) {overflow:hidden}
 .event-photo>img {position:absolute;inset:0}
 .shows .agency-cover {position:relative;z-index:1;text-align:center;background:white;line-height:1.25}
 .shows .agency-cover small {font-size:.77rem;padding:.5rem}
-.shows .agency-cover:has(iframe[height="594"]) .getty {max-width:45%!important}
+.shows .agency-cover:not(.paired-portraits):has(iframe[height="594"]) .getty {max-width:45%!important}
+.shows .paired-portraits {display:grid;grid-template-columns:minmax(0,351fr) minmax(0,391fr);gap:2px;align-items:start}
+.shows .agency-cover.paired-portraits .getty {min-width:0;justify-self:center}
+.paired-portraits small {grid-column:1/-1}

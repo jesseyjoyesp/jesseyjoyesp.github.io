@@ -26,6 +26,10 @@ def card_cover(d,article,city,date):
         src=re.findall('<img [^>]*src="([^"]+)',article)[n]
         return f'<span class="event-photo">{ticket}<img loading="lazy" decoding="async" src="{src}" alt=""><small>{credit}</small></span>'
     embed=re.search('<figure>(<div class="getty embed image".*?</div></div>)<figcaption>(.*?)</figcaption>',article,re.S)
+    if d == '2017-06-24':
+        portraits=re.findall(r'<figure>(<div class="getty embed image".*?</div></div>)<figcaption>',article,re.S)
+        if len(portraits)==2:
+            return f'<div class="agency-cover paired-portraits">{"".join(portraits)}<small>Europa Press y Fotonoticias · Getty Images</small></div>'
     if embed:
         return f'<div class="agency-cover">{embed[1]}<small>{embed[2]}</small></div>'
     return ticket
