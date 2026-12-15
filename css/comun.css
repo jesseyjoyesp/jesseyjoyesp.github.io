@@ -35,8 +35,8 @@
 .archive .report~.report h2{font-size:clamp(1.15rem,3vw,1.65rem)}
 @media(max-width:600px){.archive .report~.report p{display:none}.story-share{gap:.15rem}.story-share strong{width:100%}}
 .media-list a[hidden]{display:none}
-#nosotros .participa{margin-top:2rem}
-#nosotros .participa .section{padding-inline:0}
+#musica-club .participa{margin-top:2rem}
+#musica-club .participa .section{padding-inline:0}
 #news-count{min-height:1.55rem}
 .calendar-page .concert .date-actions a{background:transparent;color:#73243f;padding:.6rem 0;font:600 .85rem system-ui;min-width:auto;width:auto}
 .calendar-page .concert .date-actions button[aria-pressed=true]{color:#73243f;font-weight:700}
@@ -52,3 +52,42 @@
 @media(prefers-reduced-motion:no-preference){
  .primary-button,.secondary-button,.artist-card,.recent-shows a,.event-card,.report,.story-action {transition:background-color .2s,color .2s,box-shadow .2s}
 }
+
+/* Identidad común */
+:root{--burdeos:#701d3c;--papel:#fffaf4;--filete:#7b25402b}
+body :is(h1,h2,h3){text-wrap:balance}
+body p{text-wrap:pretty}
+body .header{box-shadow:0 1px 0 #4910260c}
+body .footer{padding-block:2rem 1.5rem;row-gap:1rem}
+body .footer-brand img{max-width:11rem}
+body :is(a,button,summary):focus-visible{outline:3px solid #ae633a;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes aparecer{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+ .hero-content h1,.music-cover h1,.duo-cover h1,.story h1{animation:aparecer .48s ease-out}
+ :is(.primary-button,.music-button,.story-action,button):active{scale:.98}
+ .header .logo img{transition:width .22s}
+ .report img,.sleeves img,.event-photo img{transition:scale .35s}
+ @media(hover:hover){
+  .report:hover img,.sleeves a:hover img,.event-card:hover .event-photo img{scale:1.025}
+ }
+}
+@media(max-width:44rem){
+ .header nav a,.header nav summary{min-height:44px}
+ body .footer-links{gap:.2rem 1.1rem}
+}
+/* Edición y archivo */
+.archive .report:first-of-type img,.archive .report[data-act] img{border-radius:.7rem}
+.archive .report[data-act] small,.story .related small{letter-spacing:.025em;line-height:1.55}
+.archive .report:not(.report~.report){background:#f8eae4;border:0;border-radius:1rem;padding:clamp(.85rem,2.4vw,1.8rem);margin-block:1.3rem 2rem}
+.archive .report:not(.report~.report) h2{color:var(--burdeos);font-size:clamp(1.95rem,3.8vw,3.5rem);letter-spacing:-.04em}
+.archive .report~.report img{aspect-ratio:16/10}
+.archive .report strong:after{content:"  ↗"}
+.story h1,.memoria h1,.archive h1{letter-spacing:-.04em;line-height:1.08}
+.story>p{max-width:65ch;margin:1.45rem auto;line-height:1.76}
+.story>p.lead{font:clamp(1.22rem,2.25vw,1.6rem)/1.45 Georgia;color:var(--burdeos);max-width:52ch}
+.story .byline{line-height:1.55}
+.story .related{border-top:1px solid var(--filete);padding-top:2rem}
+.story .related h3{line-height:1.2}
+.story .radio-track{scrollbar-width:thin}
+.story .radio-track img{scroll-snap-stop:always}
+.story .radio figcaption,.recap figcaption{font-size:.85rem;line-height:1.5}

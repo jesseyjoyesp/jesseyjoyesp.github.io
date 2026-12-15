@@ -61,7 +61,7 @@ def build(pages, root):
         label=status[1] if status else 'En directo'
         image=re.search('<img [^>]*src="([^"]+)',a)
         cover=card_cover(d,a,city,date)
-        counts=' · '.join(v for v in [f'{photos} foto'+('s' if photos>1 else '') if photos else '',f'{posts} '+('publicaciones' if posts>1 else 'publicación') if posts else ''] if v)
+        counts=' '.join(f'<span>{v}</span>' for v in [f'{photos} foto'+('s' if photos>1 else '') if photos else '',f'{posts} '+('publicaciones' if posts>1 else 'publicación') if posts else ''] if v)
         cards.append(f'''<div id="fecha-{d}" class="event-card" data-year="{d[:4]}" data-city="{city}" data-format="{' '.join(tags)}">{cover}
         <a class="open-event" href="directo-{d}.html">{date}<b>{title}</b>{place}<small>{label}</small><small>{counts}</small></a></div>''')
         slides.append((d,title,place,city,date,a,photos,posts,image))

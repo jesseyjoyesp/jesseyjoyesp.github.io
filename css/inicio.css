@@ -204,7 +204,7 @@
             --gutter: max(clamp(1.25rem, 5vw, 4.5rem), calc((100% - 74rem) / 2));
             padding-block: clamp(2.75rem, 5.5vw, 5rem);
         }
-        #nosotros { background: #fffaf6; }
+        #musica-club { background: #fffaf6; }
         #discografia { background: #fcf1ec; color: #28182e; }
         #proyectos { background: #f7e6ed; }
         #proyectos .artist-card .photo--jesse img { aspect-ratio: 5 / 2.8; }
@@ -296,8 +296,8 @@
     .club-home #conciertos .next-date:not([hidden]) {background:none;color:var(--concert-gold);padding:0;margin:.8rem 0 0;font-weight:500}
     #conciertos .concert-list {margin-top:1rem}
 }
-.club-home #nosotros .participa,.club-home #nosotros .participa .section {background:transparent}
-.club-home #nosotros .participa .weekly-inner {border:0;padding:clamp(1.25rem,4vw,2.4rem);gap:1.35rem}
+.club-home #musica-club .participa,.club-home #musica-club .participa .section {background:transparent}
+.club-home #musica-club .participa .weekly-inner {border:0;padding:clamp(1.25rem,4vw,2.4rem);gap:1.35rem}
 
 /* Actualidad */
 .club-home #novedades {
@@ -357,13 +357,13 @@
     .duo-story h2 {margin-top:.35rem}
     .duo-story .story-action {margin-top:1rem}
 }
-.club-home #nosotros.section {
+.club-home #musica-club.section {
     background:linear-gradient(#fae3e3,#fff9f0 85%);
     padding-block:clamp(2.8rem,5vw,5rem);
 }
-#nosotros .community-intro {padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid #79213f33}
-#nosotros .music-choice:not([hidden]) {width:fit-content;margin:auto;padding:.3rem;background:#fffaf4;border:1px solid #8e354725;border-radius:2rem;gap:0}
-#nosotros .music-choice a {padding:.72rem clamp(.68rem,3vw,1.3rem)}
+#nosotros.community-intro {padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid #79213f33}
+#musica-club .music-choice:not([hidden]) {width:fit-content;margin:auto;padding:.3rem;background:#fffaf4;border:1px solid #8e354725;border-radius:2rem;gap:0}
+#musica-club .music-choice a {padding:.72rem clamp(.68rem,3vw,1.3rem)}
 .club-home #unete .faq {border-top:0;background:#fff5e9;color:#39182b;border-radius:1.3rem;padding:clamp(1.25rem,3vw,3rem)}
 #unete .faq details {border-color:#64203b40}
 #unete .faq a {color:#79213f}
@@ -387,24 +387,24 @@
 #proyectos .artist-content>a::after {content:"";position:absolute;inset:0;z-index:1}
 #proyectos .artist-content p a {position:relative;z-index:2}
 #proyectos .artist-card:focus-within {outline:3px solid #ab7251;outline-offset:3px}
-#nosotros .community-intro {display:block;text-align:center;padding-bottom:1.6rem}
-#nosotros .community-intro>div+div {margin:1rem auto 0;max-width:57ch}
-#nosotros .community-intro h2 {margin-top:.45rem}
+#nosotros.community-intro {display:block;text-align:center;padding-bottom:1.6rem}
+#nosotros.community-intro>div+div {margin:1rem auto 0;max-width:57ch}
+#nosotros.community-intro h2 {margin-top:.45rem}
 #inicio .hero-buttons a {display:inline-flex;align-items:center;justify-content:center;min-height:46px}
 #novedades .news-briefs li:first-child b:before {content:"";display:inline-block;width:.43rem;height:.43rem;margin-right:.45rem;border-radius:50%;background:#812344;vertical-align:middle}
 #novedades .news-briefs a {padding-block:.72rem}
 #novedades .news-briefs a svg {background:transparent;padding:0;color:#75203f}
 #novedades .news-briefs a:is(:hover,:focus-visible) svg {color:#531129;background:transparent}
 @media(max-width:700px){
- .club-home #novedades.section,.club-home #proyectos.section,.club-home #nosotros.section,.club-home #discografia.section {padding-block:1.7rem}
+ .club-home #novedades.section,.club-home #proyectos.section,.club-home #musica-club.section,.club-home #discografia.section {padding-block:1.7rem}
  #novedades .news-briefs a {padding-block:.58rem;gap:.18rem .6rem}
  #novedades .news-briefs span {font-size:1.1rem}
- .club-home #nosotros .participa {padding:0;margin-top:1.35rem}
- #nosotros .quiz-card {padding:.95rem}
- #nosotros .quiz-options {gap:.4rem}
- #nosotros .quiz-options button {padding:.46rem .7rem;min-height:44px;font-size:.95rem}
- #nosotros .quiz-intro h2 {font-size:clamp(1.65rem,7.3vw,2.1rem)}
- #nosotros .quiz-layout {gap:1rem}
+ .club-home #musica-club .participa {padding:0;margin-top:1.35rem}
+ #musica-club .quiz-card {padding:.95rem}
+ #musica-club .quiz-options {gap:.4rem}
+ #musica-club .quiz-options button {padding:.46rem .7rem;min-height:44px;font-size:.95rem}
+ #musica-club .quiz-intro h2 {font-size:clamp(1.65rem,7.3vw,2.1rem)}
+ #musica-club .quiz-layout {gap:1rem}
  #unete .join-panel {gap:1.2rem}
  #unete .join-contact {padding:1.1rem}
  #unete .join-contact input {font-size:1rem;min-height:44px}
@@ -426,8 +426,8 @@
 @media(max-width:700px){
  .club-home #inicio .hero-content {padding-bottom:1.45rem}
  .club-home #inicio .hero-description {max-width:100%;font-size:.95rem}
- #nosotros .community-intro {padding-bottom:1.2rem}
- .club-home #nosotros .participa .section {padding-bottom:.25rem}
+ #nosotros.community-intro {padding-bottom:1.2rem}
+ .club-home #musica-club .participa .section {padding-bottom:.25rem}
  .club-home #unete .join-name {grid-template-columns:repeat(2,minmax(0,1fr))}
  .club-home #unete .faq {padding:1rem}
  #unete .faq details {padding:0}
@@ -436,8 +436,8 @@
  .club-home .footer {padding-block:1.6rem 2.7rem}
 }
 @media(max-width:37rem){
-    #nosotros #cancion-semanal .weekly-inner {text-align:center;padding-top:1.6rem}
-    #nosotros #cancion-semanal .weekly-inner img {
+    #musica-club #cancion-semanal .weekly-inner {text-align:center;padding-top:1.6rem}
+    #musica-club #cancion-semanal .weekly-inner img {
         justify-self:center;width:clamp(7rem,32vw,9rem);
         box-shadow:0 .6rem 1.1rem -.4rem #47182d40;
     }
@@ -450,4 +450,50 @@
         display:flex;align-items:center;justify-content:center;text-align:center;
         font-size:.91rem;line-height:1.25;min-height:44px;padding:.4rem .1rem;
     }
+}
+
+/* Portada y titulares */
+.club-home #inicio .hero-content h1{letter-spacing:-.043em;line-height:1.04}
+.club-home #inicio .hero-content h1 span{color:#ffdcc4}
+.club-home #novedades.section{background:#fffaf4;border-bottom:1px solid var(--filete)}
+.club-home #novedades .news-briefs li{border-color:var(--filete)}
+#novedades .news-briefs small{letter-spacing:.045em;font-size:.73rem}
+#novedades .news-briefs small b{color:var(--burdeos);text-transform:uppercase;letter-spacing:.1em}
+#novedades .news-briefs span{line-height:1.24}
+#novedades .news-briefs a:after{font:1.2rem system-ui;color:var(--burdeos)}
+#proyectos .artist-card{--fondo:#371223;display:flex;flex-direction:column;justify-content:end;overflow:hidden;border:0;background:var(--fondo);box-shadow:none;border-radius:1.15rem}
+#proyectos .artist-card+article{--fondo:#0e211b}
+#proyectos .artist-card .photo{width:100%;margin:0;position:relative;mask-image:linear-gradient(black 58%,transparent 100%)}
+#proyectos .artist-card .photo :is(a,span,img){display:block;width:100%;height:auto;inset:auto;position:static;mask:none;transform:none}
+#proyectos .artist-card .photo img{aspect-ratio:16/9;object-fit:contain}
+#proyectos .artist-card .artist-content{position:relative;z-index:1;margin-top:clamp(-4.3rem,-6vw,-2.2rem);padding:0 clamp(1.15rem,3vw,2rem) 1.55rem;background:none;flex:1}
+#proyectos .artist-content h3{font-size:clamp(1.75rem,3.2vw,2.85rem);line-height:1.04;letter-spacing:-.035em;color:white}
+#proyectos .artist-content p{margin:.65rem 0 .85rem;color:#fff4ec;font-size:.98rem;line-height:1.48}
+#proyectos .artist-card .artist-content>a{background:none;color:#ffd9ac;padding:0;border:0;font-size:.94rem;min-height:44px;display:inline-flex;align-items:center;gap:.7rem}
+#proyectos .artist-content>a::before{content:"→";order:1;font-size:1.3rem}
+.club-home #conciertos.section{box-shadow:none}
+.club-home #conciertos .concert-list .concert{border-color:#ffffff30}
+.club-home #conciertos .concert-list .concert a{color:#ffdeb6;text-underline-offset:.25em}
+.club-home #nosotros.community-intro{display:block;color:var(--burdeos);padding:clamp(2rem,4vw,4rem) 6%;background:var(--papel);border:none;scroll-margin-top:6rem}
+#nosotros.community-intro h2{font:italic clamp(2.2rem,4vw,3.7rem)/1.08 Georgia}
+#nosotros.community-intro p:not(.eyebrow){color:#49313c;line-height:1.6}
+.club-home #musica-club.section{background:linear-gradient(#fffaf4,#faeae4);padding-top:0}
+.club-home #musica-club .participa{margin-top:0}
+.club-home #musica-club .quiz-card{box-shadow:none;border:1px solid var(--filete)}
+.club-home #musica-club .weekly-inner{background:#fffcf8;border-radius:1.2rem}
+.club-home .duo-story .story-photo{box-shadow:none}
+.club-home .duo-story .story-action{background:none;color:var(--burdeos);padding:0;font-weight:650}
+@media(min-width:48rem){
+ .club-home .duo-story{grid-template-columns:2fr 3fr;gap:4%}
+ .club-home #inicio .photo--duo{mask-image:linear-gradient(90deg,transparent,#000 33%)}
+}
+@media(max-width:44rem){
+ .club-home #inicio .photo--duo{mask-image:linear-gradient(#000 58%,transparent)}
+ #proyectos .artist-card .artist-content{margin-top:-2rem;padding-bottom:1rem}
+ #proyectos .artist-content p{margin-bottom:.25rem}
+ .club-home .duo-story .story-photo{grid-area:1/1;margin:0 0 1rem}
+ .club-home .duo-story{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .club-home .duo-story>div{display:block}
+ .club-home .duo-story h2{margin:.4rem 0}
+ .club-home .duo-story .story-action{margin-top:.5rem}
 }

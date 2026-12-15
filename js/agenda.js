@@ -133,6 +133,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const saleText = sale.firstChild.textContent.trim();
             sale.dataset.status = row.dataset.status || (/anuncio/i.test(saleText) ? 'anuncio' : 'venta');
             const labels = {agotado:'Agotadas',preventa:'Preventa',pendiente:'Venta por anunciar'};
+            if(saleText==="Información de entradas") sale.dataset.status="info";
+            if(sale.dataset.status==="venta" && saleText==="Ver entradas"){
+                sale.title=saleText;
+                sale.firstChild.textContent='Entradas';
+            }
             if (labels[sale.dataset.status]) sale.firstChild.textContent = labels[sale.dataset.status];
             const details = row.querySelector('p');
             const badge = document.createElement('span');

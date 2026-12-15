@@ -1,7 +1,7 @@
 (() => {
     const top = document.querySelector('.to-top');
     const join = document.querySelector("#unete");
-    const sections = [...document.querySelectorAll('#contenido > section[id], .participa > section[id]')];
+    const sections = [...document.querySelectorAll('#contenido > section[id], #nosotros, .participa > section[id]')];
     const links = [...document.querySelectorAll('#site-navigation a[href^="#"]')];
     const header=document.querySelector('.header');
     const localNav=[...document.querySelectorAll('.music-nav a[href^="#"],.memoir nav a')];

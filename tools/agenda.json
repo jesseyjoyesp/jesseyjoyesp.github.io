@@ -71,12 +71,15 @@
     "zona": "America/Mexico_City",
     "artista": "joy",
     "nombre": "&Joy",
-    "ciudad": "Guadalajara, México",
-    "detalle": "El amor de México",
-    "url": "https://www.instagram.com/p/Dg1KkwWRlpj/",
-    "boton": "Ver anuncio de &Joy",
-    "estado": "anuncio",
-    "coordenadas": "20.67 -103.35"
+    "ciudad": "Guadalajara (Zapopan), México",
+    "detalle": "Auditorio Telmex · 21:00 (hora local) · El amor de México",
+    "url": "https://www.ticketmaster.com.mx/joy-el-amor-de-mexico-zapopan-13-02-2027/event/1400658BC7ACB828",
+    "boton": "Información de entradas",
+    "estado": "venta",
+    "coordenadas": "20.67 -103.35",
+    "alias": "Guadalajara Zapopan",
+    "recinto": "Auditorio Telmex",
+    "slug": "guadalajara-mexico"
   },
   {
     "fecha": "2027-02-14",

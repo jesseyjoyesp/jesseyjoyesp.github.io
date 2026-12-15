@@ -18,3 +18,30 @@
 .project-page--supernovas #agenda .mini-tour:empty {display:none}
 .project-page--supernovas .play-film[data-caption] {color:white}
 @media(max-width:520px){.music-nav a {font-size:.82rem}}
+
+/* Dos escenarios */
+.project-page--joy{--scene:#361321;--light:#ffe3d7;--wash:#faefea}
+.project-page--supernovas{--scene:#0e201a;--light:#ffdfa9;--wash:#1b3027;--scene-ink:#fff8e9}
+.project-page .music-cover{background-color:var(--scene)}
+.project-page a.latest-story{background:var(--scene);color:var(--light);border:0;border-top:1px solid #fff3;padding-block:1.15rem;gap:1rem}
+.project-page a.latest-story :is(small,strong,b){color:inherit}
+.project-page a.latest-story small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.project-page a.latest-story strong{display:block;font:normal clamp(1.16rem,2vw,1.7rem)/1.22 Georgia;margin-top:.35rem}
+.project-page .music-nav{background:var(--papel);color:var(--scene);box-shadow:none;border-bottom:1px solid var(--filete)}
+.project-page .music-nav a{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.project-page .music-nav a:is(:hover,:focus-visible){color:var(--light);background:var(--scene)}
+.project-page #canciones{background:var(--wash);color:var(--scene-ink,var(--scene))}
+.project-page--supernovas #canciones{max-width:none;padding-inline:max(5%,calc((100% - 64rem)/2))}
+.project-page #canciones h2{color:inherit}
+.project-page .sleeves img{aspect-ratio:1;object-fit:cover;border-radius:.5rem;box-shadow:0 6px 15px #27101b16}
+.project-page .play-film,.project-page iframe{border-radius:.85rem;overflow:hidden}
+.project-page .project-card{box-shadow:none;border:0}
+.project-page #lanzamiento .project-label{letter-spacing:.16em}
+.project-page #redes{border-top:1px solid var(--filete);text-align:center}
+.project-page #redes .social-group{justify-content:center}
+.project-page .triptych{gap:.5rem}
+@media(max-width:44rem){
+ .project-page .music-nav{gap:.1rem;justify-content:space-evenly}
+ .project-page .music-nav a{padding:.35rem .28rem;font-size:.81rem}
+ .project-page .project-grid{gap:1.7rem}
+}

@@ -54,6 +54,8 @@ def concert(c):
     city=e(c['ciudad'])
     info=e(c['detalle'])
     key=c['fecha']+'-'+c['artista']+'-'+re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',c['ciudad']).encode('ascii','ignore').decode().lower()).strip('-')
+    if c.get('slug'):
+        key=c['fecha']+'-'+c['artista']+'-'+c['slug']
     return f"""<li class="concert" id="c-{key}" data-alias="{e(c.get('alias',''))}" data-coords="{e(c.get('coordenadas',''))}" data-venue="{e(c.get('recinto',''))}" data-timezone="{e(c['zona'])}" data-artist="{e(c['artista'])}" data-status="{e(c['estado'])}">
         {stamp(c['fecha'])}
         <div><h3>{city}</h3><p>{info} · <strong>{e(c['nombre'])}</strong></p></div>
@@ -265,16 +267,33 @@ def render(name,s):
     elif name in ['jesse','joy']: extra=['artistas.css','css/musica.css']
     elif name=='novedades': extra=['css/archivo.css']
     else: extra=['css/noticias.css']
-    styles=['css/base.css',*extra,'css/club.css','css/interfaz.css']
+    styles=['css/base.css',*extra,'css/shared.css']
     if name in ('jesse-y-joy','memorias'): styles.append('css/duo.css')
     if name in ('joy','jesse'): styles.append('css/perfiles.css')
     if name=='joy': styles.append('css/joy-escena.css')
-    styles.append('css/comun.css')
+    if name in ('jesse-y-joy','memorias','joy','jesse'):
+        styles.append('css/comun.css')
+    else:
+        styles[-1]='css/edicion.css'
+    if name=='novedades':
+        s=s.replace('alt="" loading="lazy"', 'alt="" fetchpriority="high"',1)
+    if name in ('joy','jesse','jesse-y-joy','conciertos'):
+        hero=re.search('<main .*?<img ([^>]+)>',s,re.S)
+        if hero and 'fetchpriority="high"' in hero[1]:
+            attrs=' '.join(k.replace('srcset=', 'imagesrcset=').replace('sizes=', 'imagesizes=').replace('src=', 'href=') for k in re.findall(r'(?:srcset|src|sizes)="[^"]+"',hero[1]))
+            s=s.replace('</head>',f'<!-- club:start --><link rel="preload" as="image" {attrs} fetchpriority="high"><!-- club:end -->\n</head>')
     block='    <!-- club:start -->\n'+''.join(f'    <link rel="stylesheet" href="{version(file)}">\n' for file in styles)+metadata(name,s)+'\n    <!-- club:end -->\n'
     return re.sub(r'[ \t]+$', '',s.replace('</head>',block+'</head>'),flags=re.M)
 
 # Un solo recurso compartido para navegación y estilos del club.
-Path('css/base.css').write_text('\n'.join(Path(file).read_text() for file in ('css/styles.css','navegacion.css')))
+def bundle(target,files):
+    css='\n'.join(Path(file).read_text() for file in files)
+    css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
+    Path('css/'+target+'.css').write_text('\n'.join(line.strip() for line in css.splitlines() if line.strip())+'\n')
+bundle('base',['css/styles.css','navegacion.css'])
+shared=['css/club.css','css/interfaz.css']
+bundle('shared',shared)
+bundle('edicion',shared+['css/comun.css'])
 from archivo import build
 build(pages,root)
 output={name:render(name,s) for name,s in pages.items()}

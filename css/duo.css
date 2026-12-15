@@ -224,3 +224,15 @@
 .memoir li::marker {color:#9e6142}
 .memoir #fechas li a {font-weight:650}
 @media(max-width:420px){.memoir figure{display:block}.memoir figure img{width:100%;margin-bottom:.75rem}.memoir nav{gap:.65rem}}
+.duo .timeline{position:relative;display:flex;gap:.3rem;overflow:auto;scrollbar-width:thin;margin:1.6rem 0 1rem;padding:0 0 .45rem}
+.timeline button{flex:1 0 auto;padding:.6rem .9rem;min-height:44px;background:transparent;color:#673146;border:0;border-bottom:2px solid #e4d4cc;font:600 .94rem system-ui;cursor:pointer}
+.timeline button[aria-pressed=true]{border-color:#842044;background:#f8e9e3;color:#711836;border-radius:.65rem .65rem 0 0}
+.timeline button:focus-visible{outline-offset:-3px}
+.duo #historia .era h3,.memoir h2{color:#701d3c}
+.duo #discografia{background:#f9eee8}
+.duo .tally{flex-wrap:wrap;gap:1.1rem 2rem;border-block:1px solid #ffffff36;padding-block:1.2rem}
+.duo .tally b{color:#ffdcab}
+.duo .reel figure,.tourcards>*{scroll-snap-stop:always}
+.duo .reel figure img{border-radius:.7rem}
+.memoir section+section{padding-block:2rem;border-top:1px solid #882e4822}
+.memoir p{line-height:1.75;max-width:66ch}

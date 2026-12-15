@@ -1,0 +1,396 @@
+:root {
+--paper:#fffbf6;
+--accent:#76203e;
+--deep:#2c1025;
+--ink:#301d25;
+--gold:#ffd5ad;
+--rose:#faeee8;
+--line:#e6d6d1;
+--muted:#66515a;
+}
+html { scroll-padding-top:5.7rem; }
+.header {
+position:sticky; top:0; z-index:20;
+background:#fffefa;
+padding-block:.7rem;
+box-shadow:0 3px 20px #34132b09;
+}
+.header .navigation a[aria-current]:not(.nav-button) {
+color:var(--accent); text-decoration:underline; text-underline-offset:.45em;
+text-decoration-thickness:2px;
+}
+.navigation .nav-button[aria-current] { background:var(--deep); }
+.header .navigation .nav-button, .primary-button { border-radius:3rem; }
+.eyebrow,.agenda-label,.music-kicker { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; }
+.section h2,.footer h2 { letter-spacing:-.035em; text-wrap:balance; }
+#inicio.hero {
+background:radial-gradient(ellipse at 10% 110%,#792443,transparent 65%),#200e21;
+overflow:hidden;
+}
+#inicio h1 span,#inicio .eyebrow { color:var(--gold); }
+#inicio .primary-button { background:var(--gold); color:var(--deep); }
+#inicio .secondary-button { color:var(--paper); text-underline-offset:.35em; }
+#inicio .hero-description { max-width:32ch; }
+@media(min-width:52.01rem) {
+#inicio.hero { min-height:clamp(30rem,42vw,42rem); }
+#inicio .photo--duo { right:0; width:64%; }
+#inicio .photo--duo img {
+height:100%; min-height:0; object-position:50% 25%;
+mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(0deg,#0009,#000 32%);
+}
+#inicio .hero-content { max-width:48%; }
+}
+@media(max-width:52rem) {
+#inicio.hero { padding:0; display:flex; flex-direction:column-reverse; gap:0; min-height:0; }
+#inicio .photo--duo, #inicio .photo--duo img { position:static; width:100%; height:auto; }
+#inicio .photo--duo img { mask-image:linear-gradient(#000 56%,transparent); }
+#inicio .photo--duo::after { content:none; }
+#inicio .hero-content { margin-top:-11vw; padding:0 var(--gutter) 2rem; }
+#inicio h1 { font-size:clamp(2.15rem,7vw,3.8rem); }
+}
+#novedades { background:var(--deep); color:var(--paper); padding-block:2rem 2.4rem; }
+#novedades h2 { font-size:clamp(1.7rem,3vw,2.4rem); }
+#nosotros,#proyectos,#discografia,#cancion-semanal { background:transparent; }
+#nosotros .community-intro { align-items:center; }
+#nosotros h2 { color:var(--accent); font-style:italic; }
+#nosotros .secondary-button { color:var(--accent); }
+#tu-cancion { background:transparent; color:var(--deep); }
+#tu-cancion .quiz-card { background:#fff; border-color:var(--line); }
+#conciertos .next-date:not([hidden]) { display:inline-block; padding:.45rem 1rem; border-radius:2rem; color:var(--deep); background:var(--gold); font-weight:700; margin-block:1rem; }
+#discografia .album-cover { width:min(100%,21rem); box-shadow:0 .9rem 2rem #4a17262b; border-radius:.7rem; }
+#discografia .album-info time { color:var(--accent); letter-spacing:.12em; }
+#discografia .album-info .secondary-button, .artist-content > a {
+background:var(--accent); color:var(--paper); padding:.65rem 1.15rem;
+border-radius:3rem; text-decoration:none; font-weight:650;
+}
+#discografia .album-info .secondary-button:hover,.artist-content > a:hover { background:var(--deep); }
+@media(min-width:45.01rem) {
+}
+.artist-card { display:flex; flex-direction:column; overflow:hidden; }
+.artist-content { flex:1; display:flex; flex-direction:column; align-items:start; }
+.artist-content h3 { font-size:clamp(1.8rem,3vw,2.65rem); letter-spacing:-.03em; }
+.artist-content p { margin-bottom:1.35rem; }
+.artist-content p a { display:inline; margin:0; }
+.artist-content > a { margin-top:auto; }
+#proyectos .artist-card .photo img { aspect-ratio:16/9; object-fit:contain; }
+.artist-card .photo { position:relative; }
+#unete { background:radial-gradient(ellipse at 18% 0%,#702039,transparent 72%),var(--deep); color:var(--paper); }
+#unete .join-panel { background:none; padding:0; max-width:72rem; margin:auto; }
+#unete .eyebrow { color:var(--gold); }
+#unete .join-benefits { padding-left:1.3rem; }
+#unete li { margin-block:.6rem; }
+#unete li::marker { color:var(--gold); }
+.join-contact { color:var(--ink); background:var(--paper); }
+#join-form input { min-width:0; font-size:1rem; border-radius:.6rem; padding:.7rem; }
+#join-form input:focus { outline:2px solid var(--accent); }
+#join-form .primary-button { width:100%; }
+.footer { text-align:center; background:var(--deep); color:var(--paper); }
+.footer-links,.footer .social-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.footer-links { margin:0 auto 2rem; gap:.5rem 1.6rem; }
+.footer .footer-links a,.footer .social-links a { color:var(--gold); margin:0; }
+.footer .copyright { font-size:.83rem; color:#dfcfd7; margin-top:1.5rem; }
+.to-top:not([hidden]) {
+position:fixed; z-index:12; bottom:calc(1rem + env(safe-area-inset-bottom)); right:1rem;
+display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+color:white; background:var(--accent); border:1px solid #ffffff99; text-decoration:none; font-size:1.4rem;
+box-shadow:0 .25rem .9rem #2c102529;
+}
+@media(max-width:45rem) {
+#discografia .album-cover { width:min(100%,17rem); justify-self:center; }
+.header .navigation { max-height:65dvh; overflow-y:auto; }
+.footer { padding-bottom:5rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+html { scroll-behavior:smooth; }
+.arrived { animation:rise-in .45s ease-out; }
+@keyframes rise-in { from { opacity:.45; transform:translateY(.6rem); } }
+.album-cover img,.primary-button { transition:transform .2s; }
+.album-cover:hover img,.primary-button:hover { transform:translateY(-3px); }
+}
+.club-home {
+background:
+radial-gradient(ellipse 75vw 38rem at 0 24%,#f8dfcf99,transparent),
+radial-gradient(ellipse 70vw 36rem at 100% 38%,#efd8e57a,transparent),
+radial-gradient(ellipse 80vw 40rem at 8% 66%,#f3d9cd99,transparent),
+radial-gradient(ellipse 65vw 42rem at 100% 82%,#f5e1c680,transparent),
+var(--paper);
+}
+#inicio.hero::after {
+content:""; position:absolute; inset:auto 0 0; height:26%;
+background:linear-gradient(transparent,var(--deep)); pointer-events:none;
+}
+#novedades { padding-top:1rem; }
+#tu-cancion, #cancion-semanal, #proyectos { position:relative; }
+:is(#tu-cancion,#cancion-semanal,#proyectos)::before {
+content:""; position:absolute; inset:0 var(--gutter) auto; height:1px;
+background:linear-gradient(90deg,transparent,#b5836f70 25% 75%,transparent);
+}
+:is(#tu-cancion,#cancion-semanal)::after {
+content:""; position:absolute; top:-.5rem; left:calc(50% - .5rem);
+width:1rem; height:1rem; background:#b36142;
+clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+#tu-cancion .quiz-card,.artist-card,.join-contact {
+background:#fffefa; border:1px solid #6f382718;
+box-shadow:0 12px 36px #582a3110;
+}
+#cancion-semanal .weekly-inner { max-width:74rem; margin:auto; }
+#cancion-semanal img { box-shadow:0 .8rem 2rem #4a172629; }
+#conciertos {
+--concert-ink:#250f20;
+margin-inline:clamp(.85rem,4vw,4rem);
+border-radius:clamp(1rem,2.4vw,2rem);
+background:radial-gradient(ellipse at 0 0,#661d37,transparent 65%),var(--concert-ink);
+box-shadow:0 16px 38px #3712221c;
+}
+#discografia .album-cover { margin-block:.8rem; }
+#unete .join-contact { background:var(--paper); }
+.footer-links { border-bottom:1px solid #ffd5ad40; padding-bottom:1.75rem; max-width:65rem; }
+@media (max-width:45rem) {
+#conciertos { padding-inline:1.05rem; }
+#novedades { padding-top:1.7rem; }
+}
+@media(min-width:56.01rem) {
+#conciertos .concert-background {
+inset:0 0 0 auto;
+width:52%;
+aspect-ratio:16/9;
+max-height:100%;
+margin-block:auto;
+mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 12% 84%,transparent);
+mask-composite:intersect;
+}
+#conciertos .concert-background img { height:100%; transform:none; object-position:50% 40%; }
+}
+#novedades .news-date { color:#f1d7de; font-size:.85rem; margin:.4rem 0; }
+#inicio.hero::after { height:32%; }
+#quiz-progress { display:block; width:100%; height:.4rem; margin:.7rem 0 1.1rem; accent-color:var(--accent); }
+.weekly-inner {
+background:linear-gradient(120deg,#fffcf8,#f5ded7);
+border:1px solid #e6d6d1; border-radius:1.2rem; padding:clamp(1rem,3vw,2.4rem);
+}
+#weekly-title { font-size:clamp(1.7rem,3.8vw,3rem); }
+.weekly-actions button { font:600 1rem system-ui; cursor:pointer; }
+.weekly-actions button.secondary-button { background:transparent; border:0; padding:0; text-decoration:underline; }
+.weekly-actions [data-week-play]::before { content:""; border:6px solid transparent; border-left:10px solid; }
+.weekly-actions [aria-expanded=true]::before { display:none; }
+#week-audio iframe { width:100%; height:152px; border:none; margin-top:.75rem; }
+[data-week-status] { overflow-wrap:anywhere; }
+#album-position { font-size:.85rem; font-weight:650; padding-inline:.65rem; }
+#discografia .album-cover {
+isolation:isolate; position:relative; width:78%; margin-left:1%;
+}
+.album-cover::before {
+content:""; position:absolute; inset:3% -25% 3% auto; width:94%; border-radius:50%; z-index:-1;
+background:radial-gradient(circle,#fff 2%,#9f3553 3% 30%,transparent 31%),
+repeating-radial-gradient(circle,#fff1 0 1px,transparent 1px 3px),
+conic-gradient(#101015,#46434a,#17151a,#37333a,#101015);
+}
+#proyectos .artist-card { position:relative; }
+#proyectos .artist-content h3 {
+margin:0;
+line-height:1.12;
+text-wrap:balance;
+font-size:clamp(1.7rem,2.7vw,2.45rem);
+color:var(--deep);
+}
+#proyectos .artist-content h3::before {
+content:"";
+display:block;
+width:2.5rem;
+height:2px;
+background:var(--accent);
+margin-bottom:.8rem;
+}
+#proyectos .artist-card:nth-child(2) h3::before { background:#35604b; }
+#proyectos > p { max-width:76ch; }
+#proyectos .artist-content h3 a:hover { text-decoration:underline; }
+#proyectos .artist-content h3 a { color:inherit; }
+#proyectos .artist-content { padding:1.3rem; }
+#privacidad { margin-top:.5rem; font-size:.9rem; }
+#privacidad summary { color:var(--accent); font-weight:650; cursor:pointer; padding:.4rem 0; }
+.footer .footer-brand { width:min(14rem,70%); margin:0; }
+.footer-brand img { width:100%; }
+.music-nav a { min-height:44px; display:inline-flex; align-items:center; }
+.project-section iframe { border:1px solid var(--project-line); border-radius:.8rem; }
+.project-section a:not(.project-pick) { text-underline-offset:.25em; }
+.calendar-page .month-heading {
+font:700 .8rem/1.5 system-ui; color:var(--accent);
+letter-spacing:.14em; text-transform:uppercase;
+background:#f7ede7; padding:.55rem .85rem; margin-top:1rem; border-radius:.45rem;
+}
+.country-flag { font-size:.8em; margin-right:.45rem; }
+.performer {
+display:inline-block; padding:.1rem .65rem; margin-top:.4rem;
+color:#76203e; background:#f5e1e9; border-radius:2rem; font-size:.81rem; font-weight:650;
+}
+.performer.supernovas { background:#e1eee5; color:#204633; }
+.calendar-filter-reset { min-height:44px; }
+@media(max-width:45rem) {
+.club-home :is(#nosotros,#tu-cancion,#cancion-semanal,#discografia,#proyectos,#unete) { padding-block:1.9rem; }
+#discografia .album-cover { width:min(76%,15rem); justify-self:start; margin-left:3%; }
+.calendar-filters .city-search,.calendar-filters label:has([name=artista]) { grid-column:1/-1; }
+.calendar-filters label:has([name=artista]) { grid-row:2; }
+.calendar-filters .calendar-filter-status { flex-wrap:wrap; }
+.calendar-filters label { font-size:.8rem; }
+.calendar-filters :is(input,select) { height:2.8rem; }
+#cancion-semanal .weekly-inner { gap:.85rem; }
+#cancion-semanal .weekly-inner img { width:32%; }
+.weekly-actions { font-size:.9rem; gap:.3rem .9rem; }
+.footer { padding-block:2rem 4rem; }
+}
+@media(max-width:56rem) {
+#conciertos .concert-background { height:auto; aspect-ratio:16/9; margin-inline:-1.05rem; }
+#conciertos .concert-background img { height:auto; transform:none; }
+}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#nosotros details {margin:1rem 0}
+#nosotros summary {font-weight:650;color:var(--accent);cursor:pointer;padding:.6rem 0}
+.club-home .participa {background:var(--rose);padding-block:1rem}
+.club-home .participa .section {padding-block:clamp(1.2rem,3vw,2.4rem)}
+.club-home .participa .weekly-inner {border-top:1px solid var(--line);padding-top:2rem}
+.club-home .duo-feature {padding-block:clamp(2rem,4vw,4rem)}
+@media(max-width:700px){
+.club-home .section:is(#proyectos,#nosotros,#unete) {padding-block:1.65rem}
+.club-home .participa .section {padding-block:1.2rem}
+.club-home .participa .weekly-inner {padding-top:1.5rem}
+}
+.navigation details {position:relative}
+.navigation summary,.faq summary {cursor:pointer;font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center;gap:.5em}
+summary::-webkit-details-marker {display:none}
+.navigation summary::after {content:"";width:.44em;height:.44em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-.25em}
+.navigation details[open] summary::after {transform:rotate(225deg);margin-top:.25em}
+.navigation details:has([aria-current]) summary,.navigation summary:hover {color:var(--accent)}
+.navigation details div {position:absolute;background:#fffefa;padding:.55rem 1rem;left:-1rem;min-width:14rem;border-radius:.85rem;box-shadow:0 9px 30px #301d2524;z-index:4;border:1px solid var(--line)}
+.navigation details div a {display:flex;line-height:1.35}
+:where(button,summary,a,select,input):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:68rem){
+.header .menu-toggle[aria-expanded=true]+.navigation {display:flex;flex-flow:column nowrap;align-items:stretch;gap:0;max-height:72dvh;overflow-y:auto;overflow-x:hidden;padding:.45rem}
+.header .menu-toggle[aria-expanded=true]+.navigation > * {flex:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.navigation summary {justify-content:space-between;padding-right:.6rem}
+.navigation .nav-button {align-self:flex-start;margin-top:.4rem}
+.navigation details div {position:static;background:var(--rose);box-shadow:none;border:0;min-width:0}
+}
+@media(min-width:68.001rem) and (max-width:79rem){
+.header .navigation {font-size:.82rem;gap:.55rem}
+.header .logo {max-width:10rem}
+}
+.news-briefs svg {color:var(--gold);grid-column:3;grid-row:1}
+.news-briefs li[data-act=jesse] b {color:#bde1cf}
+@media(max-width:50rem){.news-briefs svg {grid-column:2;grid-row:1/3}}
+#proyectos .artist-card {--stage:#471729;--shine:#ffe7d4;background:var(--stage);color:#fff8ee;box-shadow:none;border:none}
+#proyectos .artist-card:nth-child(2) {--stage:#131f19;--shine:#f5ca88}
+#proyectos .artist-card .photo {background:var(--stage)}
+#proyectos .artist-card .photo img {display:block;mask-image:linear-gradient(black 66%,transparent)}
+#proyectos .artist-content {padding:1rem clamp(1.25rem,3vw,2.1rem) 1.75rem}
+#proyectos .artist-content h3::before {display:none}
+#proyectos .artist-content p,#proyectos .artist-content h3 {color:inherit}
+#proyectos .artist-content p a {color:var(--shine)}
+#proyectos .artist-content>a {color:var(--stage);background:var(--shine);min-height:44px}
+#proyectos .artist-content>a:hover {background:white}
+#unete .faq {max-width:72rem;margin:2.2rem auto 0;border-top:1px solid #fff4;padding-top:1.5rem;color:var(--paper)}
+.faq h3 {font-size:clamp(1.55rem,3vw,2rem);margin-bottom:1rem}
+.faq details {border-bottom:1px solid #fff3;padding:.3rem 0}
+.faq summary {justify-content:space-between}
+.faq summary::after {content:"+";font-size:1.4rem}
+.faq details[open] summary::after {content:"−"}
+.faq p {max-width:70ch;margin:0 0 1rem}
+.faq a {color:var(--gold)}
+.music-nav {flex-wrap:wrap}
+.music-nav a {min-height:44px;display:flex;align-items:center;padding-inline:.35rem}
+.latest-story small {line-height:1.6}
+.play-film {display:grid;place-items:center;isolation:isolate;position:relative;width:100%;aspect-ratio:16/9;align-self:center;cursor:pointer;background:linear-gradient(135deg,#17151e,#39463d);border:0;border-radius:.75rem;overflow:hidden;color:white}
+.play-film img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.play-film img[hidden] {display:none}
+.play-film span {display:grid;place-items:center;border-radius:50%;background:#100c11de;border:1px solid #ffffffa6;width:3.4rem;height:3.4rem;font-size:1.3rem;padding-left:.2rem}
+.play-film:hover span {color:#29111e;background:var(--project-accent)}
+.play-film[data-caption]::after {content:attr(data-caption);font:600 .9rem/1.35 system-ui;padding:0 1rem .5rem}
+.mini-tour {list-style:none;padding:0;margin:1.2rem 0}
+.mini-tour .concert {color:var(--project-ink);background:none;border:0;border-radius:0;border-top:1px solid var(--project-line);padding:1rem 0}
+.mini-tour .concert :is(a,time),.artist-social a,.triptych {color:var(--project-accent)}
+.mini-tour .concert p {color:inherit}
+.project-page #agenda .next-date {color:inherit;margin:1rem 0}
+.project-page #agenda .music-button {margin-top:.8rem}
+.project-page--joy #agenda .music-button {background:#76203e;color:#fff}
+.triptych {display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+.triptych img {width:100%;height:auto;border-radius:.5rem}
+.triptych strong {grid-column:1/-1}
+.story>img {aspect-ratio:16/9;object-fit:cover}
+.story-links h2 {width:100%;font-size:1.65rem}
+.story #fotos {font-size:1.7rem;margin:1.8rem auto 0;max-width:42rem}
+.radio button:focus-visible {outline-offset:2px}
+.calendar-page .month-heading {padding:0}
+.month-heading button,.save-date {background:none;font:inherit;cursor:pointer;min-height:44px;color:var(--wine);border:0;font-weight:650}
+.month-heading button {padding:.6rem .9rem;width:100%;display:flex;align-items:center;justify-content:space-between;text-transform:capitalize;font-size:.95rem}
+.month-heading button::after {content:'−';font-size:1.3rem}
+.month-heading button[aria-expanded=false]::after {content:'+'}
+.calendar-page .concert[hidden],.calendar-filter-status [hidden] {display:none}
+.calendar-page .concert.nearest {background:linear-gradient(90deg,transparent,#f7e9e3,transparent)}
+.concert.spain {box-shadow:inset 4px 0 var(--wine)}
+.save-date {display:block;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
+.calendar-page .concert a[data-status=anuncio],.calendar-page .concert a[data-status=pendiente] {background:transparent;color:var(--wine);border:1px solid currentColor}
+.calendar-page .concert a[data-status=agotado] {background:#504448}
+.calendar-page .concert a[data-status=preventa] {background:#21543c}
+.coming {font-weight:700;color:var(--wine)}
+.calendar-filter-status {flex-wrap:wrap;gap:.75rem;grid-column:1/-1}
+@media(min-width:60rem){.calendar-filters:has([name=temporada]) {grid-template-columns:1.4fr 1fr 1fr .75fr 1fr}}
+@media(max-width:45rem){
+.calendar-page .concert {padding:.75rem 0}
+.calendar-page .concert .save-date {margin-bottom:-.4rem}
+.music-nav a {font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+.inside-more {margin-top:1.75rem;border-top:1px solid var(--project-line);padding-top:1.25rem}
+.inside-more p {margin:.65rem 0}
+.inside-more a {color:var(--project-accent)}
+.play-film:hover span {color:var(--project-bg)}
+.project-page--joy .play-film:hover span {color:white}
+.navigation details[open] summary:focus-visible {outline-offset:1px}
+.calendar-page .concert a[data-status=anuncio]:hover {background:#f8e4de}
+.calendar-page .concert.spain time {padding-left:.5rem}
+.story .radio-track:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+#unete label {line-height:1.4}
+#unete summary {cursor:pointer;min-height:44px;padding-block:.65rem}
+#unete input {width:100%;font-size:1rem}
+@media(max-width:310px){
+body {overflow-wrap:anywhere}
+body * {min-width:0}
+.calendar-page .calendar-filters,.calendar-page .concert-list .concert:not([hidden]),.project-page .mini-tour .concert:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+.project-page .music-nav,.calendar-filter-status {flex-wrap:wrap}
+.calendar-page .calendar-filters select,.calendar-page .calendar-filters input {max-width:100%}
+}
+@media(min-width:60rem){
+.calendar-page .calendar-filters:has([name=temporada]) {grid-template-columns:1.4fr 3.75fr}
+.calendar-page .calendar-filters .more-filters {display:block;grid-column:2;min-width:0}
+.calendar-page .more-filters>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
+}
+@media(max-width:52rem){
+body:has(.club-home) .to-top {display:none}
+.club-home #inicio .hero-content {margin:0;max-width:none;width:100%;padding:0 var(--gutter) 1.8rem}
+.club-home #inicio .photo--duo {margin:0;flex:none}
+.club-home #inicio .photo--duo img {display:block;mask-image:linear-gradient(#000 64%,transparent 100%)}
+.club-home #inicio h1 {font-size:clamp(1.75rem,8vw,3.55rem);text-wrap:balance;line-height:1.13}
+.club-home #inicio .hero-buttons,.club-home .weekly-actions,.club-home .quiz-actions {display:flex;flex-wrap:wrap;gap:.65rem 1rem}
+.club-home :is(section,.hero-content,.quiz-card,.join-contact,.quiz-options,fieldset,.join-name,.artist-content,.weekly-inner,.community-intro,.concert-home-content,.music-choice)>* {min-width:0;max-width:100%}
+.club-home :is(a,button,label,summary) {white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.club-home :is(input,select) {font-size:1rem;min-width:0;max-width:100%}
+.club-home :is(#tu-cancion,#cancion-semanal)::before,.club-home :is(#tu-cancion,#cancion-semanal)::after {content:none}
+.club-home .music-choice {gap:.4rem;padding-inline:.5rem}
+.club-home .music-choice a {padding:.72rem .85rem}
+.club-home .news-briefs a {grid-template-columns:minmax(0,1fr) 1.25rem;gap:.4rem .8rem}
+.club-home .news-briefs svg {grid-column:2;grid-row:1/3}
+.club-home .news-briefs :is(small,span) {grid-column:1;overflow-wrap:anywhere}
+.club-home .news-briefs span {line-height:1.28}
+.club-home .concert-list .concert {gap:.5rem}
+.club-home .join-panel,.club-home .quiz-layout {grid-template-columns:minmax(0,1fr)}
+.club-home .join-contact fieldset {min-inline-size:0}
+.club-home .concert-home-content .primary-button {text-align:center}
+.header .menu-toggle[aria-expanded=true]+.navigation {max-height:calc(100dvh - 6rem);overscroll-behavior:contain}
+}
+@media(max-width:25rem){
+.club-home .hero-buttons a {font-size:.92rem}
+.club-home :is(.join-name,.quiz-options,.quiz-result-top) {grid-template-columns:minmax(0,1fr)}
+.club-home .quiz-actions button {max-width:100%}
+}

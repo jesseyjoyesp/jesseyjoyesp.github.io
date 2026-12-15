@@ -81,32 +81,37 @@ const recordParam=new URL(location.href).searchParams.get('disco');
 chooseRecord(Math.max(0,records.findIndex(r=>r.dataset.albumYear===recordParam)),false);
 const eras = [...document.querySelectorAll('.era')];
 const steps=document.querySelector('.eras');
-steps.className='stepper';
-steps.innerHTML='<button aria-label="Etapa anterior">←</button><span aria-live="polite"></span><button aria-label="Etapa siguiente">→</button>';
+steps.className='timeline';
+const milestones=eras.map((panel,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=panel.dataset.era;
+    button.onclick=()=>showEra(i);
+    steps.append(button);
+    return button;
+});
+let currentEra=0;
 function showEra(i){
-    eras.forEach((panel,j)=>panel.hidden=i!==j);
+    if(i<0||i>=eras.length)return;
+    currentEra=i;
+    eras.forEach((panel,j)=>{
+        panel.hidden=i!==j;
+        milestones[j].setAttribute('aria-pressed',String(i===j));
+    });
     const art=eras[i].querySelector('img');
     art.src=art.src.replace('-mini.webp','.webp');
-    steps.children[1].textContent=eras[i].dataset.era;
-    const dots=document.createElement('span');
-    dots.className='era-dots';
-    dots.setAttribute('aria-hidden','true');
-    eras.forEach((_,j)=>dots.append(document.createElement(i===j?'b':'i')));
-    steps.children[1].append(dots);
-    steps.firstChild.disabled=i===0;
-    steps.lastChild.disabled=i===eras.length-1;
-    steps.firstChild.onclick=()=>showEra(i-1);
-    steps.lastChild.onclick=()=>showEra(i+1);
+    const active=milestones[i];
+    steps.scrollLeft=active.offsetLeft-(steps.clientWidth-active.offsetWidth)/2;
 }
 showEra(0);
 let start;
 const historyPanel=document.querySelector('#historia');
 historyPanel.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
 historyPanel.addEventListener('touchend',e=>{
-    if(!start)return;
+    if(!start||e.target.closest('.timeline'))return;
     const end=e.changedTouches[0],dx=end.clientX-start.clientX;
     if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(end.clientY-start.clientY))
-        (dx>0?steps.firstChild:steps.lastChild).click();
+        showEra(currentEra+(dx>0?-1:1));
     start=null;
 },{passive:true});
 const nav = document.querySelector('.duo-nav');

@@ -164,3 +164,21 @@
  .calendar-page .concert a {font-size:.82rem}
  .calendar-page .calendar-filter-status {font-size:.82rem}
 }
+
+/* Agenda */
+.calendar-page .concert-list .month-heading button{border:0;border-radius:0;background:transparent;border-bottom:1px solid var(--filete);padding:.95rem .3rem;color:var(--burdeos)}
+.calendar-page .concert-list .month-heading button[aria-expanded=true]{border-bottom:2px solid var(--burdeos)}
+.calendar-page .concert-list .concert time{border:0;align-self:center}
+.calendar-page .concert-list .concert time b{font-size:1.6rem}
+.calendar-page .concert-list .concert .country-flag{display:none}
+.calendar-page .concert-list .concert h3{line-height:1.28;margin:0;font:600 clamp(.99rem,1.5vw,1.15rem)/1.35 system-ui}
+.calendar-page .concert-list .concert p{font-size:.86rem;color:#615158;line-height:1.4;margin-top:.2rem}
+.calendar-page .concert-list .concert>a{color:var(--burdeos);background:none;border:0;min-height:44px;display:inline-flex;align-items:center;font-weight:650;padding:.25rem;line-height:1.24;text-underline-offset:.25rem}
+.calendar-page .concert-list .concert>a:after{content:"↗";width:auto;height:auto;border:0;transform:none}
+.calendar-page .concert-list .concert>a:hover{text-decoration:underline}
+@media(min-width:24rem) and (max-width:44rem){
+ .calendar-page .concert-list .concert:not([hidden]){grid-template-columns:2.5rem minmax(0,1fr) auto;gap:.4rem;padding-block:.85rem}
+ .calendar-page .concert-list .concert>a[data-status=venta]{grid-column:3;grid-row:1;margin:0;gap:.15rem}
+ .calendar-page .concert-list .concert:not(:has(>a[data-status=venta]))>div{grid-column:2/-1}
+ .calendar-page .concert-list .concert>a:not([data-status=venta]){grid-column:2/-1;margin:0}
+}
